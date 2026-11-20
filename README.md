@@ -1,710 +1,447 @@
-# ፖሊ ግቢ ጉባኤ — PolyCampus Gibi Gubaye
+# ፖሊ ግቢ ጉባኤ — Developer Guide
 
-> **Ethiopian Orthodox Tewahedo Church · Poly Campus Fellowship Management System**
-> የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን · ፖሊ ካምፓስ ግቢ ጉባኤ አስተዳደር ሥርዓት
-
----
-
-## 📌 What Is This Project?
-
-**PolyCampus Gibi Gubaye** is a **website** that helps manage an Ethiopian Orthodox Tewahedo Church campus fellowship at Bahir Dar University – Poly Campus. Think of it like a small school management system, but for a church fellowship.
-
-**What the website does:**
-
-- **Courses (ትምህርቶች)** — Students can browse and register for fellowship courses (Bible Study, Mezmur, Ge'ez, etc.)
-- **Family System (ቤተሰብ)** — The fellowship organizes students into "families." Each family has a Father (leader), Mother (leader), and Children (members). Families are grouped under 8 Ancestors.
-- **News (ዜናዎች)** — Admins post news articles for students to read
-- **Student Members (ተማሪዎች)** — Students register, get assigned to a family, and can view their profile
-- **Admin Panel (አስተዳደር)** — Admins manage everything (courses, news, families, students) from a dashboard
-
-**Important:** The entire UI is in **Amharic (አማርኛ)**. Every button, label, heading, and message is written in Amharic using the Ge'ez/Fidel (ግዕዝ/ፊደል) script.
+> **Team Documentation** · Read this before writing any code.
 
 ---
 
-## ⚠️ Important — Read This First
+## ⚡ Quick Start — Get the Project Running
 
-### This is a UI-Only Prototype (No Real Database)
+```bash
+# 1. Clone the repo
+git clone https://github.com/ban-space/Poly-Gbi-Gubaye-System.git
+cd Poly-Gbi-Gubaye-System
 
-This project does **NOT** connect to any database. Instead, we use **mock data** — fake data stored as PHP arrays inside the `data/` folder. This means:
+# 2. Copy/move the project folder into XAMPP's htdocs folder
+#    Example: C:\xampp\htdocs\PolyCampus-Gibi-Gubaye\
 
-- ❌ No MySQL, no database setup needed
-- ❌ Forms don't actually save data (they just show the UI)
-- ❌ Login doesn't really authenticate (it uses demo accounts from arrays)
-- ✅ All pages display correctly with realistic-looking data
-- ✅ All navigation, filters, search, tabs, and modals work
-- ✅ The design is fully complete and responsive
+# 3. Open XAMPP Control Panel → Start Apache
 
-**Why PHP files instead of HTML?** PHP is used **only for templating** — it lets us:
-1. `include` a shared header/footer instead of copy-pasting into 20+ files
-2. `foreach` loop through data arrays instead of manually writing 64 family cards
-3. Use `$_SESSION` for a simple demo login system
+# 4. Open in browser
+http://localhost/PolyCampus-Gibi-Gubaye/
+```
 
-The browser **never sees PHP code** — it only receives pure HTML/CSS/JS.
-
----
-
-## ✨ Features
-
-| Feature | Description |
-|---------|-------------|
-| 🏠 Landing Page | Hero news carousel, stats counter, course cards, family banner |
-| 📚 Course Browser | Filter courses by status (open/soon/ongoing/closed), search by name |
-| 📰 News Section | News card grid with full article view |
-| 👨‍👩‍👧‍👦 Family System | Hierarchical: 8 Ancestors → 64 Families → Members (Father, Mother, Children) |
-| 🔐 Demo Login | 3 roles with quick-login buttons (Student, Leader, Admin) |
-| 📝 Registration | Student sign-up form (UI only — doesn't save to DB) |
-| 👑 Leader Dashboard | View and manage assigned family members |
-| ⚙️ Admin Panel | Full admin dashboard with course/news/family/student management |
-| 📱 Responsive | Works on mobile, tablet, and desktop |
-| 🇪🇹 100% Amharic UI | All text in Amharic — no English in the user interface |
+> **Why XAMPP?** Our `.php` files need Apache + PHP to run. A browser can't open `.php` files directly — it will show raw code. XAMPP provides the local server.
+>
+> **Why PHP instead of HTML?** We use PHP **only for templating** — to `include` the shared navbar/footer on every page and to `foreach` loop through data arrays. The browser never sees PHP — it receives pure HTML. Without PHP, we'd have to copy-paste the navbar into 20+ files manually.
 
 ---
 
-## 🛠️ Tech Stack
+## 🧪 Demo Login — Test All 3 Roles
 
-| Technology | What We Use It For |
-|------------|-------------------|
-| **HTML5** | Structure of every page (headings, forms, tables, cards) |
-| **CSS3** | All styling — colors, layout, animations, responsive design |
-| **JavaScript (vanilla)** | Interactivity — carousel slider, course filters, tabs, modals, search, mobile menu |
-| **PHP** | Templating only — `include` shared components, `foreach` loops for data, demo sessions |
+Go to `/pages/login.php` and click one of the quick-login buttons:
 
-> **We do NOT use:** React, Angular, Vue, Bootstrap, jQuery, Tailwind, MySQL, or any framework. Everything is hand-coded from scratch.
+| Role | Button Text | Username | Password | What Opens Up |
+|------|------------|----------|----------|---------------|
+| Student | `ተማሪ` | `student` | `password123` | Can view "My Family" page |
+| Leader | `የቤተሰብ መሪ` | `leader` | `password123` | Can view Leader Dashboard |
+| Admin | `አስተዳዳሪ` | `admin` | `password123` | Can access entire `/admin/` panel |
 
-### Design Colors & Fonts
+> Login is demo-only — it uses PHP sessions + mock user arrays. No real authentication.
 
-| Element | Value | Usage |
-|---------|-------|-------|
-| Deep Blue | `#1A237E` | Navbar, buttons, headings, sidebar |
+---
+
+## 🎨 Design Reference
+
+| Token | Value | Where It's Used |
+|-------|-------|-----------------|
+| Deep Blue | `#1A237E` | Navbar, buttons, headings, admin sidebar |
 | Brand Gold | `#C9A227` | Accents, highlights, icons, logo |
 | Cream Background | `#FFF8E7` | Page backgrounds |
 | Body Font | `Noto Sans Ethiopic` | All Amharic text |
 | Heading Font | `Noto Serif Ethiopic` | Page titles, card headings |
-| Icons | Lucide Icons | All icons (loaded from CDN) |
+| Icons | Lucide Icons (CDN) | All icons |
+
+The original Figma AI prototype is in the `design/` folder (React/TypeScript export). **Do not edit the design folder** — it's just a visual reference. Our project re-implements the design in PHP/HTML/CSS.
 
 ---
 
-## 📁 Project Structure — Full File Tree
+## 📁 Project Structure — What Every File Does
 
-Below is **every file** in the project. Read the description carefully to understand what each file does.
+> **Read this carefully.** Every file is listed below with what it does and why it exists.
 
 ```
 PolyCampus-Gibi-Gubaye/
 │
-├── index.php                        ← 🏠 LANDING PAGE (the homepage)
-│                                       Hero carousel, stats, course preview, family banner, news
-├── .gitignore                       ← Git ignore rules (what NOT to commit)
-├── README.md                        ← 📄 THIS FILE — project documentation
+├── index.php ·························· Landing page (homepage)
+├── .gitignore ························· Git ignore rules
+├── README.md ·························· THIS FILE — developer guide
+│
+├── includes/ ·························· SHARED COMPONENTS (not standalone pages)
+│   │                                    Every public page includes these files.
+│   │
+│   ├── config.php ····················· All site-wide constants:
+│   │                                      SITE_NAME ('ፖሊ ግቢ ጉባኤ')
+│   │                                      BASE_URL (auto-detected)
+│   │                                      CSS_URL, JS_URL, IMAGES_URL
+│   │                                      Status codes: STATUS_OPEN, STATUS_SOON, etc.
+│   │                                      Role codes: ROLE_STUDENT, ROLE_LEADER, ROLE_ADMIN
+│   │                                      Color palette: THEME_COLORS array
+│   │
+│   ├── db.php ························· EMPTY placeholder — for future MySQL connection
+│   │
+│   ├── auth.php ······················· Session helpers:
+│   │                                      isLoggedIn() → bool
+│   │                                      requireLogin() → redirects if not logged in
+│   │                                      requireAdmin() → redirects if not admin
+│   │                                      getCurrentUser() → returns user array
+│   │                                      loginUser($user) → sets session
+│   │                                      logoutUser() → destroys session
+│   │
+│   ├── functions.php ·················· Utility functions:
+│   │                                      getStatusLabel('open') → 'ምዝገባ ክፍት'
+│   │                                      getStatusColor('open') → '#2e7d32'
+│   │                                      getCourseById($id) → course array
+│   │                                      getAncestorById($id) → ancestor array
+│   │                                      getFamilyById($id) → family array
+│   │                                      truncateText($text, $len) → shortened text
+│   │
+│   ├── header.php ····················· TOP NAVBAR — included at top of every public page
+│   │                                    Contains: logo, nav links, login/signup buttons,
+│   │                                    mobile hamburger menu
+│   │                                    Usage: <?php require_once 'includes/header.php'; ?>
+│   │
+│   └── footer.php ····················· FOOTER — included at bottom of every public page
+│                                        Contains: Bible verse, links, contact, social icons
+│                                        Usage: <?php require_once 'includes/footer.php'; ?>
 │
 │
-├── includes/                        ← ⚙️ SHARED COMPONENTS (used by every page)
-│   │                                   These files are NOT standalone pages.
-│   │                                   They are "included" into other pages with require_once.
+├── data/ ······························ MOCK DATA (PHP arrays — replaces database)
+│   │                                    Each file returns a PHP array variable.
+│   │                                    Pages load them with require_once.
 │   │
-│   ├── config.php                   ← Site-wide settings: site name, colors, constants,
-│   │                                   status codes (open/soon/ongoing/closed), role names,
-│   │                                   auto-detected BASE_URL, file path constants
+│   │                                    ⚠️ To swap with real DB later:
+│   │                                    Replace require_once 'data/courses.php'
+│   │                                    with a MySQL query in each page.
 │   │
-│   ├── db.php                       ← Database placeholder (EMPTY — for future MySQL connection)
+│   ├── courses.php ···················· $courses → 9 courses
+│   │                                    Each: id, title, description, instructor,
+│   │                                    schedule, status, icon, color, lessons[], materials[]
 │   │
-│   ├── auth.php                     ← Login/logout session helpers:
-│   │                                   isLoggedIn(), requireLogin(), requireAdmin(),
-│   │                                   getCurrentUser(), loginUser(), logoutUser()
+│   ├── news.php ······················· $news → 6 news articles
+│   │                                    Each: id, title, body, excerpt, date, author, category
 │   │
-│   ├── functions.php                ← Utility functions used across pages:
-│   │                                   getStatusLabel(), getStatusColor(), getCourseById(),
-│   │                                   getAncestorById(), getFamilyById(), truncateText(),
-│   │                                   formatDate(), generateBreadcrumb()
+│   ├── ancestors.php ·················· $ancestors → 8 ancestor groups
+│   │                                    Each: id, name, icon, verse, saints[] (8 names)
 │   │
-│   ├── header.php                   ← 🔝 TOP NAVIGATION BAR — included at the top of every
-│   │                                   public page. Contains: logo, nav links (ትምህርቶች,
-│   │                                   ዜናዎች, ቤተሰብ, ስለ እኛ), login/signup buttons,
-│   │                                   mobile hamburger menu
+│   ├── families.php ··················· $families → 64 families (auto-generated)
+│   │                                    Each: id, name, ancestorId, father, mother,
+│   │                                    members[] (5-15 per family, each with name,
+│   │                                    gender, phone, department, year, joined, familyId)
 │   │
-│   └── footer.php                   ← 🔽 FOOTER — included at the bottom of every public page.
-│                                       Contains: Bible verse, quick links, contact info,
-│                                       social media icons, copyright
+│   ├── users.php ······················ $users → 3 demo accounts (student, leader, admin)
+│   │
+│   └── announcements.php ············· $announcements → 3 course announcements
 │
 │
-├── data/                            ← 📊 MOCK DATA (fake data that replaces a database)
-│   │                                   Each file exports a PHP array ($courses, $news, etc.)
-│   │                                   Pages load these arrays with require_once.
+├── pages/ ····························· PUBLIC PAGES
 │   │
-│   ├── courses.php                  ← 9 courses, each with: id, title, description, instructor,
-│   │                                   schedule, status, icon, color, lessons[], materials[]
+│   ├── courses.php ···················· Course listing — card grid + status filter + search
+│   ├── course-detail.php ·············· Single course — info + 3 tabs (Lessons|Materials|Announcements)
+│   │                                    URL: ?id=bible-study
 │   │
-│   ├── news.php                     ← 6 news articles, each with: id, title, body (full text),
-│   │                                   excerpt, date, author, category, image description
+│   ├── news.php ······················· News listing — card grid
+│   ├── news-detail.php ················ Full article — URL: ?id=news-1
 │   │
-│   ├── ancestors.php                ← 8 ancestor groups, each with: id, name, icon, verse,
-│   │                                   saints[] (8 saint names per ancestor)
+│   ├── family.php ····················· 8 ancestor cards (entry to family system)
+│   ├── ancestor.php ··················· 8 families under one ancestor — URL: ?id=negestat
+│   ├── family-detail.php ·············· Single family: father + mother + member table
+│   │                                    URL: ?id=negestat-1
 │   │
-│   ├── families.php                 ← 64 families auto-generated from ancestors × saints.
-│   │                                   Each family has: id, name, ancestorId, father, mother,
-│   │                                   members[] (5-15 members with name, gender, phone,
-│   │                                   department, year, joined date)
+│   ├── my-family.php ·················· Student's own family (requires login as Student)
+│   ├── leader.php ····················· Leader dashboard (requires login as Leader)
 │   │
-│   ├── users.php                    ← 3 demo accounts:
-│   │                                   Student: username "student" / password "password123"
-│   │                                   Leader:  username "leader"  / password "password123"
-│   │                                   Admin:   username "admin"   / password "password123"
-│   │
-│   └── announcements.php            ← 3 course announcements (title, body, courseId, date)
+│   ├── login.php ······················ Login form + 3 quick-demo buttons
+│   └── signup.php ····················· Registration form (name, phone, dept, year, password)
 │
 │
-├── pages/                           ← 📄 PUBLIC PAGES (what visitors and students see)
+├── admin/ ····························· ADMIN PANEL (requires admin login)
+│   │                                    Uses DIFFERENT layout than public pages:
+│   │                                    sidebar.php instead of header.php
+│   │                                    admin.css in addition to style.css
+│   │                                    admin.js instead of main.js
 │   │
-│   ├── courses.php                  ← COURSE LISTING — grid of course cards with:
-│   │                                   status filter buttons (All/Open/Soon/Ongoing/Closed),
-│   │                                   search bar, responsive card grid
-│   │
-│   ├── course-detail.php            ← SINGLE COURSE VIEW — accessed via ?id=bible-study
-│   │                                   Course hero banner, info grid (instructor, schedule,
-│   │                                   status, students), registration button,
-│   │                                   3 tabs: Lessons | Materials | Announcements
-│   │
-│   ├── news.php                     ← NEWS LISTING — grid of news article cards
-│   │
-│   ├── news-detail.php              ← SINGLE NEWS ARTICLE — accessed via ?id=news-1
-│   │                                   Full article with title, date, author, body text
-│   │
-│   ├── family.php                   ← FAMILY ENTRY PAGE — shows 8 Ancestor cards
-│   │                                   (ቤተ ነገስታት, ቤተ ሐዋርያት, etc.)
-│   │                                   Click an ancestor to see its families
-│   │
-│   ├── ancestor.php                 ← ANCESTOR PAGE — accessed via ?id=negestat
-│   │                                   Shows the 8 families under one ancestor
-│   │                                   Each family card shows father, mother, member count
-│   │
-│   ├── family-detail.php            ← SINGLE FAMILY — accessed via ?id=negestat-1
-│   │                                   Shows: Father card, Mother card, member table
-│   │                                   with name, gender, phone, department, year
-│   │
-│   ├── my-family.php                ← MY FAMILY (login required, role: Student)
-│   │                                   Shows the logged-in student's own family info
-│   │
-│   ├── leader.php                   ← LEADER DASHBOARD (login required, role: Leader)
-│   │                                   Shows the leader's assigned family with full
-│   │                                   member details and management controls
-│   │
-│   ├── login.php                    ← LOGIN PAGE — email/phone + password form
-│   │                                   Has 3 "quick demo login" buttons for fast testing:
-│   │                                   [ተማሪ] [የቤተሰብ መሪ] [አስተዳዳሪ]
-│   │
-│   └── signup.php                   ← REGISTRATION PAGE — full form with:
-│                                       name, gender, phone, email, department (dropdown),
-│                                       year (dropdown), password, confirm password
+│   ├── sidebar.php ···················· Dark blue vertical sidebar nav (included on every admin page)
+│   ├── index.php ······················ Dashboard — stat cards + recent tables
+│   ├── courses.php ···················· Course management table (edit/delete buttons)
+│   ├── course-form.php ················ Add/Edit course form
+│   ├── news.php ······················· News management table
+│   ├── news-form.php ·················· Add/Edit news form
+│   ├── families.php ··················· Family viewer — accordion (ancestor → families)
+│   ├── students.php ··················· Searchable student table
+│   └── student-detail.php ············· Full student profile cards
+│                                        URL: ?id=student-id&family=family-id
 │
 │
-├── admin/                           ← 🔒 ADMIN PANEL (requires admin login to access)
-│   │                                   Uses a different layout: sidebar + main content area
-│   │
-│   ├── sidebar.php                  ← ADMIN SIDEBAR — dark blue vertical nav with sections:
-│   │                                   Dashboard, Courses, News, Families, Students
-│   │                                   Included on every admin page
-│   │
-│   ├── index.php                    ← ADMIN DASHBOARD — stat cards (total students,
-│   │                                   families, courses, news), recent students table,
-│   │                                   recent news table
-│   │
-│   ├── courses.php                  ← COURSE LIST TABLE — all courses with status badge,
-│   │                                   student count, edit/delete buttons
-│   │
-│   ├── course-form.php              ← ADD/EDIT COURSE FORM — title, description,
-│   │                                   instructor, schedule, status dropdown, icon
-│   │
-│   ├── news.php                     ← NEWS LIST TABLE — all articles with date, category,
-│   │                                   edit/delete buttons
-│   │
-│   ├── news-form.php                ← ADD/EDIT NEWS FORM — title, body (textarea),
-│   │                                   category, image URL
-│   │
-│   ├── families.php                 ← FAMILY MANAGEMENT — accordion view:
-│   │                                   Ancestor name (click to expand) → family list
-│   │                                   with father, mother, member count
-│   │
-│   ├── students.php                 ← STUDENT LIST — searchable table with columns:
-│   │                                   Name, Gender, Phone, Department, Year, Family, Date
-│   │                                   Click "ዝርዝር" button → goes to student-detail.php
-│   │
-│   └── student-detail.php           ← STUDENT PROFILE — full info cards:
-│                                       Personal info, Academic info, Family info,
-│                                       Enrolled courses
-│
-│
-├── assets/                          ← 🎨 STATIC FILES (CSS, JavaScript, Images)
-│   │
+├── assets/ ···························· STATIC FILES
 │   ├── css/
-│   │   ├── style.css                ← 📐 MAIN STYLESHEET (52 KB) — the complete design system:
-│   │   │                               CSS variables (colors, fonts, spacing), reset/base,
-│   │   │                               navbar, hero, cards, buttons, forms, tables, badges,
-│   │   │                               modals, tabs, grids, footer — ALL pages use this
-│   │   │
-│   │   ├── admin.css                ← Admin-only styles: sidebar, dashboard cards,
-│   │   │                               admin tables, admin forms, admin header
-│   │   │
-│   │   └── responsive.css           ← Media queries for mobile (< 768px) and
-│   │                                   tablet (768px - 1024px) breakpoints
-│   │
+│   │   ├── style.css ·················· Main stylesheet (52 KB) — the ENTIRE design system
+│   │   ├── admin.css ·················· Admin-only styles (sidebar, dashboard, admin tables)
+│   │   └── responsive.css ············· Mobile (<768px) and tablet (768-1024px) breakpoints
 │   ├── js/
-│   │   ├── main.js                  ← Core JS used on all pages: mobile menu toggle,
-│   │   │                               smooth scrolling, navbar scroll effect, search
-│   │   │
-│   │   ├── carousel.js              ← Hero news carousel on the landing page:
-│   │   │                               auto-slide, prev/next buttons, dot indicators
-│   │   │
-│   │   ├── filter.js                ← Course filter buttons + search input on courses.php
-│   │   │
-│   │   ├── tabs.js                  ← Tab switching on course-detail.php
-│   │   │                               (Lessons | Materials | Announcements)
-│   │   │
-│   │   ├── modal.js                 ← Modal popup dialogs (member details in family pages)
-│   │   │
-│   │   └── admin.js                 ← Admin panel JS: sidebar toggle, table search,
-│   │                                   accordion expand/collapse, form validation
-│   │
+│   │   ├── main.js ···················· Mobile menu, smooth scroll, navbar scroll effect
+│   │   ├── carousel.js ················ Hero carousel (auto-slide, prev/next, dots)
+│   │   ├── filter.js ·················· Course status filter + search input
+│   │   ├── tabs.js ···················· Tab switching on course detail page
+│   │   ├── modal.js ··················· Modal popup dialogs (family member details)
+│   │   └── admin.js ··················· Sidebar toggle, table search, accordion, form validation
 │   └── images/
-│       └── logo-placeholder.svg     ← Placeholder cross logo (replace with real logo)
+│       └── logo-placeholder.svg ······· Placeholder cross logo (replace with real logo later)
 │
 │
-└── design/                          ← 🎨 DESIGN REFERENCE (DO NOT EDIT OR DEPLOY)
-    └── ...                             Figma AI prototype exported as React/TypeScript.
-                                        Use this as a visual reference only.
-                                        Our project re-implements the design in PHP/HTML/CSS.
+└── design/ ···························· DESIGN REFERENCE ONLY — DO NOT EDIT
+    └── ...                              Figma AI export (React/TypeScript)
 ```
 
-**Total: 44 project files** (not counting the design reference folder)
+**Total: 44 project files**
 
 ---
 
-## 🚀 How to Run the Project (Setup)
+## 🔗 How Files Connect — Page Loading Flow
 
-### What You Need
+Every page follows the same pattern. Here's what happens when a browser loads `pages/courses.php`:
 
-1. **XAMPP** — Download from [https://www.apachefriends.org](https://www.apachefriends.org)
-   - XAMPP gives you Apache (web server) + PHP — that's all we need
-   - We do **NOT** need MySQL from XAMPP (no database in this project)
-2. **A web browser** — Chrome, Firefox, or Edge
-3. **Git** — To clone the repository
-
-### Step-by-Step Setup
-
-**Step 1: Clone the repository**
-```bash
-git clone https://github.com/YOUR_USERNAME/PolyCampus-Gibi-Gubaye.git
+```
+Browser → http://localhost/.../pages/courses.php
+              │
+              ▼
+    ┌─── pages/courses.php ─────────────────────────────┐
+    │                                                     │
+    │  1. require_once '../includes/config.php'           │ ← loads constants
+    │  2. require_once '../includes/functions.php'        │ ← loads helper functions
+    │  3. require_once '../data/courses.php'              │ ← loads $courses array
+    │  4. require_once '../includes/header.php'           │ ← outputs navbar HTML
+    │                                                     │
+    │  5. <?php foreach ($courses as $c): ?>              │
+    │        <div class="course-card">                    │ ← generates cards from data
+    │            <?php echo $c['title']; ?>               │
+    │        </div>                                       │
+    │     <?php endforeach; ?>                            │
+    │                                                     │
+    │  6. require_once '../includes/footer.php'           │ ← outputs footer HTML
+    └─────────────────────────────────────────────────────┘
+              │
+              ▼
+    Browser receives → pure HTML + CSS + JS (no PHP visible)
 ```
 
-**Step 2: Copy the project folder into XAMPP's htdocs**
+### Admin pages follow a different pattern:
+
 ```
-Windows: C:\xampp\htdocs\PolyCampus-Gibi-Gubaye\
-Mac:     /Applications/XAMPP/htdocs/PolyCampus-Gibi-Gubaye/
+admin/courses.php
+    │
+    ├── require_once '../includes/config.php'
+    ├── require_once '../includes/auth.php'
+    ├── requireAdmin()  ← redirects to login if not admin
+    ├── require_once '../data/courses.php'
+    ├── require_once 'sidebar.php'  ← admin sidebar (NOT header.php)
+    │
+    └── <main class="admin-main"> ... </main>
 ```
-
-Or if you cloned directly into htdocs, you're already set.
-
-**Step 3: Start Apache**
-1. Open XAMPP Control Panel
-2. Click **Start** next to **Apache**
-3. Apache status should turn green
-
-**Step 4: Open in browser**
-```
-http://localhost/PolyCampus-Gibi-Gubaye/
-```
-
-You should see the landing page with the hero carousel, stats, and course cards.
-
-**Step 5: Test login**
-1. Click **ግባ** (Login) in the navbar
-2. Click one of the 3 demo buttons: **[ተማሪ]** or **[የቤተሰብ መሪ]** or **[አስተዳዳሪ]**
-3. You'll be logged in as that role
-
-> **Troubleshooting:** If you see PHP code instead of a rendered page, make sure Apache is running in XAMPP. PHP files must be served by Apache — they cannot be opened directly as local files.
 
 ---
 
-## 📄 All Pages — Where They Are and What They Show
+## 👨‍👩‍👧‍👦 Family Hierarchy — Data Structure
 
-### Public Pages (Anyone Can Visit)
-
-| # | Page Name (Amharic) | File Path | URL in Browser | What It Shows |
-|---|---------------------|-----------|----------------|---------------|
-| 1 | 🏠 ዋና ገጽ (Home) | `index.php` | `/` | Hero carousel, stats, course cards, family banner, news cards |
-| 2 | 📚 ትምህርቶች (Courses) | `pages/courses.php` | `/pages/courses.php` | All 9 courses in a grid. Filter by status, search by name |
-| 3 | 📖 ትምህርት ዝርዝር (Course Detail) | `pages/course-detail.php` | `/pages/course-detail.php?id=bible-study` | One course — info, tabs (Lessons, Materials, Announcements) |
-| 4 | 📰 ዜናዎች (News) | `pages/news.php` | `/pages/news.php` | All 6 news articles in a card grid |
-| 5 | 📄 ዜና ዝርዝር (News Detail) | `pages/news-detail.php` | `/pages/news-detail.php?id=news-1` | Full news article text |
-| 6 | 👨‍👩‍👧‍👦 ቤተሰብ (Family) | `pages/family.php` | `/pages/family.php` | 8 Ancestor cards (ቤተ ነገስታት, ቤተ ሐዋርያት...) |
-| 7 | 🏛️ አያት (Ancestor) | `pages/ancestor.php` | `/pages/ancestor.php?id=negestat` | 8 families under one ancestor |
-| 8 | 👪 ቤተሰብ ዝርዝር (Family Detail) | `pages/family-detail.php` | `/pages/family-detail.php?id=negestat-1` | Father, Mother, member table |
-| 9 | 🔑 ግባ (Login) | `pages/login.php` | `/pages/login.php` | Login form + 3 demo quick-login buttons |
-| 10 | ✍️ ተመዝገብ (Sign Up) | `pages/signup.php` | `/pages/signup.php` | Registration form (name, phone, department, etc.) |
-
-### Protected Pages (Login Required)
-
-| # | Page Name | File Path | Required Role | What It Shows |
-|---|-----------|-----------|---------------|---------------|
-| 11 | 🏠 የኔ ቤተሰብ (My Family) | `pages/my-family.php` | ተማሪ (Student) | The student's own family — father, mother, siblings |
-| 12 | 👑 መሪ ዳሽቦርድ (Leader Dashboard) | `pages/leader.php` | የቤተሰብ መሪ (Leader) | Full list of family members with management controls |
-
-### Admin Pages (Admin Login Required)
-
-| # | Page Name | File Path | What It Shows |
-|---|-----------|-----------|---------------|
-| 13 | 📊 ዳሽቦርድ (Dashboard) | `admin/index.php` | Stat cards (totals), recent students table, recent news |
-| 14 | 📚 ትምህርቶች (Courses) | `admin/courses.php` | Table of all courses with edit/delete buttons |
-| 15 | ➕ ትምህርት ቅጽ (Course Form) | `admin/course-form.php` | Add or edit a course (form UI) |
-| 16 | 📰 ዜናዎች (News) | `admin/news.php` | Table of all news articles with edit/delete |
-| 17 | ➕ ዜና ቅጽ (News Form) | `admin/news-form.php` | Add or edit a news article (form UI) |
-| 18 | 👨‍👩‍👧‍👦 ቤተሰቦች (Families) | `admin/families.php` | Accordion: click ancestor → see families |
-| 19 | 👤 ተማሪዎች (Students) | `admin/students.php` | Searchable student table |
-| 20 | 👤 ተማሪ ዝርዝር (Student Detail) | `admin/student-detail.php` | Full student profile (personal, academic, family, courses) |
-
----
-
-## 👤 User Roles & Demo Accounts
-
-There are 3 user roles. To test, go to the login page and click the demo buttons:
-
-| Role | Amharic Name | Demo Username | Demo Password | What They Can Do |
-|------|-------------|---------------|---------------|------------------|
-| **Student** | ተማሪ | `student` or `meron` | `password123` | Browse courses, view own family, register for courses |
-| **Leader** | የቤተሰብ መሪ | `leader` | `password123` | Everything a student can do + manage their assigned family |
-| **Admin** | አስተዳዳሪ | `admin` | `password123` | Full admin panel — manage courses, news, families, students |
-
-**How login works (demo):**
-1. User clicks a demo button → `auth.php` sets `$_SESSION` variables
-2. Protected pages call `requireLogin()` or `requireAdmin()` to check the session
-3. This is **not secure** — it's just for demonstration purposes
-
----
-
-## 👨‍👩‍👧‍👦 Family Hierarchy System — How It Works
-
-The fellowship organizes all students into a **family structure**. Here's how it works from top to bottom:
+This is how the family system is organized. Understand this before working on family pages:
 
 ```
 ግቢ ጉባኤ (Campus Fellowship)
 │
-├── 🏛️ ቤተ ነገስታት (House of Kings) ← "Ancestor" — 1 of 8 groups
+├── 🏛️ Ancestor (አያት) — 8 total
+│   │   Example: ቤተ ነገስታት (House of Kings)
+│   │   Data: data/ancestors.php → $ancestors array
+│   │   Page: pages/family.php shows all 8
 │   │
-│   ├── 👪 ቅዱስ ላሊበላ ← "Family" — named after a saint
-│   │   ├── 👨 አባት (Father) — male student leader
-│   │   ├── 👩 እናት (Mother) — female student leader
-│   │   ├── 👦 ልጅ 1 (Member) — student member
-│   │   ├── 👧 ልጅ 2 (Member)
-│   │   └── ... (5-15 members per family)
-│   │
-│   ├── 👪 አፄ ካሌብ ← another family under the same ancestor
-│   ├── 👪 ቅዱስ ገብረ መስቀል
-│   ├── 👪 አብርሃ ወአጽብሐ
-│   ├── 👪 ቅዱስ ይምርሐነ ክርስቶስ
-│   ├── 👪 ቅዱስ ነአኲቶ ለአብ
-│   ├── 👪 አፄ ዘርዐ ያዕቆብ
-│   └── 👪 ቅዱስ ሐርቤ
-│
-├── 🏛️ ቤተ ቅዱሳን አንስት (House of Holy Women) — 8 families
-├── 🏛️ ቤተ ሐዋርያት (House of Apostles) — 8 families
-├── 🏛️ ቤተ ሰማዕታት (House of Martyrs) — 8 families
-├── 🏛️ ቤተ መላዕክት (House of Angels) — 8 families
-├── 🏛️ ቤተ ጻድቃን (House of Righteous) — 8 families
-├── 🏛️ ቤተ ነቢያት (House of Prophets) — 8 families
-└── 🏛️ ቤተ ሊቃውንት (House of Scholars) — 8 families
+│   └── 👪 Family (ቤተሰብ) — 8 per ancestor = 64 total
+│       │   Named after saints (e.g., ቅዱስ ላሊበላ)
+│       │   Data: data/families.php → $families array
+│       │   Page: pages/ancestor.php?id=negestat shows 8 families
+│       │
+│       ├── 👨 Father (አባት) — 1 male student leader
+│       ├── 👩 Mother (እናት) — 1 female student leader
+│       └── 👦👧 Members (ልጆች) — 5-15 student members
+│               Each has: name, gender, phone, department, year, joined
+│               Page: pages/family-detail.php?id=negestat-1
 ```
 
-**Summary: 8 Ancestors × 8 Families each = 64 Families total**
+**The 8 Ancestors:**
 
-Each family has:
-- **1 አባት (Father)** — a male student who leads the family
-- **1 እናት (Mother)** — a female student who leads the family
-- **5-15 ልጆች (Members/Children)** — regular student members
-
-**How it appears in the website:**
-1. `pages/family.php` → Shows 8 ancestor cards
-2. Click an ancestor → `pages/ancestor.php?id=negestat` → Shows 8 family cards
-3. Click a family → `pages/family-detail.php?id=negestat-1` → Shows father, mother, and member table
+| # | Amharic Name | English Name | ID in code |
+|---|-------------|-------------|------------|
+| 1 | ቤተ ነገስታት | House of Kings | `negestat` |
+| 2 | ቤተ ቅዱሳን አንስት | House of Holy Women | `anst` |
+| 3 | ቤተ ሐዋርያት | House of Apostles | `hawaryat` |
+| 4 | ቤተ ሰማዕታት | House of Martyrs | `semaetat` |
+| 5 | ቤተ መላዕክት | House of Angels | `melaekt` |
+| 6 | ቤተ ጻድቃን | House of Righteous | `tsadqan` |
+| 7 | ቤተ ነቢያት | House of Prophets | `nebiyat` |
+| 8 | ቤተ ሊቃውንት | House of Scholars | `liqawnt` |
 
 ---
 
-## 📊 Mock Data — What's Inside Each Data File
+## 📚 Courses — Data Reference
 
-Since we have no database, all data lives in the `data/` folder as PHP arrays:
+| # | ID in code | Amharic Title | Status |
+|---|-----------|---------------|--------|
+| 1 | `bible-study` | የመጽሐፍ ቅዱስ ጥናት | ✅ open |
+| 2 | `mezmur` | መዝሙር | ✅ open |
+| 3 | `geez` | ግዕዝ | 🔵 ongoing |
+| 4 | `timket` | ጥምቀት | 🟡 soon |
+| 5 | `begena` | በገና | 🟡 soon |
+| 6 | `kidase` | ቅዳሴ | 🔵 ongoing |
+| 7 | `dogma` | ዶግማ | 🔴 closed |
+| 8 | `church-history` | የቤተ ክርስቲያን ታሪክ | 🔴 closed |
+| 9 | `sibket` | ስብከት | ✅ open |
 
-### `data/courses.php` — 9 Courses
-
-| # | Amharic Name | English | Status |
-|---|-------------|---------|--------|
-| 1 | የመጽሐፍ ቅዱስ ጥናት | Bible Study | ✅ ምዝገባ ክፍት (Open) |
-| 2 | መዝሙር | Mezmur (Hymns) | ✅ ምዝገባ ክፍት (Open) |
-| 3 | ግዕዝ | Ge'ez Language | 🔵 በመካሄድ ላይ (Ongoing) |
-| 4 | ጥምቀት | Timket (Epiphany) | 🟡 በቅርብ ይጀምራል (Coming Soon) |
-| 5 | በገና | Begena (Harp) | 🟡 በቅርብ ይጀምራል (Coming Soon) |
-| 6 | ቅዳሴ | Kidase (Liturgy) | 🔵 በመካሄድ ላይ (Ongoing) |
-| 7 | ዶግማ | Dogma (Doctrine) | 🔴 ምዝገባ ተዘግቷል (Closed) |
-| 8 | የቤተ ክርስቲያን ታሪክ | Church History | 🔴 ምዝገባ ተዘግቷል (Closed) |
-| 9 | ስብከት | Sibket (Preaching) | ✅ ምዝገባ ክፍት (Open) |
-
-Each course includes: `id`, `title`, `description`, `instructor`, `schedule`, `status`, `icon`, `color`, `lessons[]`, `materials[]`
-
-### `data/ancestors.php` — 8 Ancestors
-
-Each ancestor has: `id`, `name`, `icon`, `verse`, `saints[]` (8 saint names)
-
-### `data/families.php` — 64 Families
-
-Auto-generated from ancestors × saints. Each family has:
-- `id` (e.g., `negestat-1`)
-- `name` (saint name, e.g., `ቅዱስ ላሊበላ`)
-- `ancestorId` (links to ancestor)
-- `father` (Amharic name)
-- `mother` (Amharic name)
-- `members[]` — each member has: `id`, `name`, `gender`, `phone`, `email`, `department`, `year`, `joined`, `familyId`
-
-### `data/users.php` — 3 Demo Users
-### `data/announcements.php` — 3 Announcements
+**4 possible statuses:** `open`, `soon`, `ongoing`, `closed` — defined in `includes/config.php`
 
 ---
 
-## 🔧 How the Code Connects — Architecture
+## 📋 Task Assignment — Who Works on What
 
-Here's how a typical page loads (example: `pages/courses.php`):
+> **Rule: Only edit your assigned files.** This prevents merge conflicts.
 
+---
+
+### 👤 Member 1 — Landing Page & Layout · 7 files
+
+| File | What To Work On |
+|------|----------------|
+| `index.php` | Landing page sections (hero, stats, courses, family, news) |
+| `includes/header.php` | Navbar links, logo, mobile menu |
+| `includes/footer.php` | Footer content, links, verse |
+| `assets/css/style.css` | Main stylesheet ⚠️ *coordinate with team — everyone's pages use this* |
+| `assets/css/responsive.css` | Mobile and tablet breakpoints |
+| `assets/js/main.js` | Mobile menu toggle, smooth scroll, navbar effects |
+| `assets/js/carousel.js` | Hero carousel auto-slide, prev/next, dot navigation |
+
+---
+
+### 👤 Member 2 — Courses · 5 files
+
+| File | What To Work On |
+|------|----------------|
+| `pages/courses.php` | Course card grid, status filter buttons, search bar |
+| `pages/course-detail.php` | Course info display, 3-tab content (Lessons/Materials/Announcements) |
+| `data/courses.php` | Course data array — add/modify courses here |
+| `assets/js/filter.js` | Filter button click logic, search input matching |
+| `assets/js/tabs.js` | Tab switching behavior on course detail page |
+
+---
+
+### 👤 Member 3 — News & Authentication · 7 files
+
+| File | What To Work On |
+|------|----------------|
+| `pages/news.php` | News card grid layout |
+| `pages/news-detail.php` | Full article display |
+| `pages/login.php` | Login form UI, demo quick-login buttons |
+| `pages/signup.php` | Registration form with field validation |
+| `includes/auth.php` | Session handling — login, logout, role checks |
+| `data/news.php` | News data array — add/modify articles here |
+| `data/users.php` | Demo user accounts data |
+
+---
+
+### 👤 Member 4 — Family System · 8 files
+
+| File | What To Work On |
+|------|----------------|
+| `pages/family.php` | 8 ancestor cards layout |
+| `pages/ancestor.php` | 8 family cards under one ancestor |
+| `pages/family-detail.php` | Father card, Mother card, member table |
+| `pages/my-family.php` | Student's own family view (login required) |
+| `pages/leader.php` | Leader dashboard with member management |
+| `data/ancestors.php` | Ancestor data array |
+| `data/families.php` | Family + member data array |
+| `assets/js/modal.js` | Modal popup for viewing member details |
+
+---
+
+### 👤 Member 5 — Admin Panel · 11 files
+
+| File | What To Work On |
+|------|----------------|
+| `admin/index.php` | Dashboard stat cards + recent data tables |
+| `admin/sidebar.php` | Sidebar navigation links |
+| `admin/courses.php` | Course management table |
+| `admin/course-form.php` | Add/edit course form UI |
+| `admin/news.php` | News management table |
+| `admin/news-form.php` | Add/edit news form UI |
+| `admin/families.php` | Family accordion viewer |
+| `admin/students.php` | Student list with search |
+| `admin/student-detail.php` | Student profile detail cards |
+| `assets/css/admin.css` | Admin-specific styles |
+| `assets/js/admin.js` | Admin-specific JS (sidebar toggle, search, accordion) |
+
+---
+
+## 🔀 Git Workflow
+
+### Setting Up Your Branch
+
+```bash
+# Clone the repo
+git clone https://github.com/ban-space/Poly-Gbi-Gubaye-System.git
+cd Poly-Gbi-Gubaye-System
+
+# Create YOUR branch (pick only yours)
+git checkout -b feature/member-1-landing      # ← Member 1
+git checkout -b feature/member-2-courses      # ← Member 2
+git checkout -b feature/member-3-news-auth    # ← Member 3
+git checkout -b feature/member-4-family       # ← Member 4
+git checkout -b feature/member-5-admin        # ← Member 5
 ```
-Browser requests → http://localhost/PolyCampus-Gibi-Gubaye/pages/courses.php
-                                     │
-                                     ▼
-                        ┌─── courses.php ───┐
-                        │                    │
-                        │  require_once      │
-                        │  '../includes/     │
-                        │   config.php'      │──→ Loads constants (SITE_NAME, colors, paths)
-                        │                    │
-                        │  require_once      │
-                        │  '../data/         │
-                        │   courses.php'     │──→ Loads $courses array (9 courses)
-                        │                    │
-                        │  require_once      │
-                        │  '../includes/     │
-                        │   header.php'      │──→ Outputs the navbar HTML
-                        │                    │
-                        │  foreach($courses) │──→ Loops through data, generates course cards
-                        │                    │
-                        │  require_once      │
-                        │  '../includes/     │
-                        │   footer.php'      │──→ Outputs the footer HTML
-                        │                    │
-                        └────────────────────┘
-                                     │
-                                     ▼
-                        Browser receives pure HTML + CSS + JS
-                        (no PHP code is visible to the user)
+
+### Daily Workflow
+
+```bash
+# Before starting work — get latest changes
+git checkout main
+git pull origin main
+git checkout feature/your-branch
+git merge main
+
+# Work on your files...
+
+# Save and push your changes
+git add .
+git commit -m "Member 2: add course filter and search functionality"
+git push origin feature/your-branch
+
+# Then go to GitHub → Create Pull Request → Team lead merges
 ```
 
-### Key `includes/` files every page uses:
+### ⚠️ Rules
 
-| File | What It Provides | Used By |
-|------|-----------------|---------|
-| `config.php` | `SITE_NAME`, `BASE_URL`, `CSS_URL`, `JS_URL`, status/role constants | Every page |
-| `header.php` | The top navbar HTML | All public pages |
-| `footer.php` | The footer HTML | All public pages |
-| `auth.php` | `isLoggedIn()`, `requireLogin()`, `requireAdmin()` | Protected pages |
-| `functions.php` | Helper functions like `getStatusLabel()`, `getCourseById()` | Pages that need lookups |
-
-### Admin pages use a different layout:
-
-| Instead of... | Admin uses... |
-|---------------|--------------|
-| `header.php` (navbar) | `admin/sidebar.php` (vertical sidebar) |
-| `style.css` only | `style.css` + `admin.css` |
-| `main.js` | `admin.js` |
+| Rule | Why |
+|------|-----|
+| **Never push directly to `main`** | Use feature branches + Pull Requests |
+| **Only edit your assigned files** | Prevents merge conflicts |
+| **Pull latest before starting work** | Avoids working on outdated code |
+| **Write clear commit messages** | Team can understand what changed |
 
 ---
 
 ## 👥 Team Members
 
-| # | Name | Student ID | Assigned Area |
-|---|------|------------|---------------|
+| # | Name | Student ID | Assignment |
+|---|------|------------|------------|
 | 1 | _________________ | ____________ | Landing Page & Layout |
-| 2 | _________________ | ____________ | Courses Pages |
+| 2 | _________________ | ____________ | Courses |
 | 3 | _________________ | ____________ | News & Authentication |
 | 4 | _________________ | ____________ | Family System |
 | 5 | _________________ | ____________ | Admin Panel |
 
 ---
 
-## 📋 Task Assignment — Who Works on Which Files
+## 📜 Project Info
 
-Each member works **only** on their assigned files. This prevents merge conflicts when everyone pushes to Git.
-
-### 👤 Member 1 — Landing Page & Layout (7 files)
-
-Responsible for the homepage and shared layout components.
-
-| File | What To Do |
-|------|-----------|
-| `index.php` | Build/refine the landing page content and sections |
-| `includes/header.php` | Navbar links, mobile menu, logo |
-| `includes/footer.php` | Footer content, links, verse |
-| `assets/css/style.css` | Main stylesheet — shared by all pages (coordinate with team) |
-| `assets/css/responsive.css` | Mobile and tablet breakpoints |
-| `assets/js/main.js` | Mobile menu, smooth scroll, navbar effects |
-| `assets/js/carousel.js` | Hero carousel auto-slide, navigation |
-
-### 👤 Member 2 — Courses (5 files)
-
-Responsible for the course browsing and detail experience.
-
-| File | What To Do |
-|------|-----------|
-| `pages/courses.php` | Course card grid layout, filter buttons, search |
-| `pages/course-detail.php` | Course info display, tab content (lessons, materials) |
-| `data/courses.php` | Course data — add/modify course entries |
-| `assets/js/filter.js` | Filter buttons logic, search input matching |
-| `assets/js/tabs.js` | Tab switching on course detail page |
-
-### 👤 Member 3 — News & Authentication (7 files)
-
-Responsible for news pages and the login/signup system.
-
-| File | What To Do |
-|------|-----------|
-| `pages/news.php` | News card grid layout |
-| `pages/news-detail.php` | Full article display |
-| `pages/login.php` | Login form UI, demo button behavior |
-| `pages/signup.php` | Registration form with validation |
-| `includes/auth.php` | Session logic — login, logout, role checks |
-| `data/news.php` | News data — add/modify articles |
-| `data/users.php` | User account data |
-
-### 👤 Member 4 — Family System (8 files)
-
-Responsible for the entire family hierarchy browsing experience.
-
-| File | What To Do |
-|------|-----------|
-| `pages/family.php` | 8 ancestor cards layout |
-| `pages/ancestor.php` | 8 family cards under one ancestor |
-| `pages/family-detail.php` | Father, Mother cards + member table |
-| `pages/my-family.php` | Student's own family view (requires login) |
-| `pages/leader.php` | Leader dashboard with member management |
-| `data/ancestors.php` | Ancestor data |
-| `data/families.php` | Family and member data |
-| `assets/js/modal.js` | Modal popup for member details |
-
-### 👤 Member 5 — Admin Panel (11 files)
-
-Responsible for the entire admin dashboard and management pages.
-
-| File | What To Do |
-|------|-----------|
-| `admin/index.php` | Dashboard stats, recent tables |
-| `admin/sidebar.php` | Sidebar navigation |
-| `admin/courses.php` | Course management table |
-| `admin/course-form.php` | Add/edit course form |
-| `admin/news.php` | News management table |
-| `admin/news-form.php` | Add/edit news form |
-| `admin/families.php` | Family management accordion |
-| `admin/students.php` | Student list with search |
-| `admin/student-detail.php` | Student profile cards |
-| `assets/css/admin.css` | Admin-specific styles |
-| `assets/js/admin.js` | Admin-specific JavaScript |
+**Course:** Web Design — 3rd Year
+**University:** Bahir Dar University — Institute of Technology, Software Engineering
+**Tech Stack:** HTML5, CSS3, JavaScript (vanilla), PHP (templating only — no database)
 
 ---
-
-## 🔀 Git Workflow — How to Collaborate
-
-### Step 1: One person pushes the initial project (already done)
-
-```bash
-git init
-git add .
-git commit -m "Initial project structure with mock data"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/PolyCampus-Gibi-Gubaye.git
-git push -u origin main
-```
-
-### Step 2: Each team member clones and creates their branch
-
-```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/PolyCampus-Gibi-Gubaye.git
-cd PolyCampus-Gibi-Gubaye
-
-# Create YOUR branch (pick the one that matches your assignment)
-git checkout -b feature/member-1-landing      # Member 1
-git checkout -b feature/member-2-courses      # Member 2
-git checkout -b feature/member-3-news-auth    # Member 3
-git checkout -b feature/member-4-family       # Member 4
-git checkout -b feature/member-5-admin        # Member 5
-```
-
-### Step 3: Work on your files, commit, and push
-
-```bash
-# After making changes to your assigned files
-git add .
-git commit -m "Member 2: Added course filter functionality"
-git push origin feature/member-2-courses
-```
-
-### Step 4: Create a Pull Request on GitHub
-
-1. Go to the repository on GitHub
-2. Click "Pull requests" → "New pull request"
-3. Select your branch → Click "Create pull request"
-4. Team lead reviews and merges
-
-### ⚠️ Important Git Rules
-
-1. **NEVER push directly to `main`** — always use your feature branch
-2. **ONLY edit your assigned files** — this avoids merge conflicts
-3. **Pull latest changes before starting work:**
-   ```bash
-   git checkout main
-   git pull origin main
-   git checkout feature/your-branch
-   git merge main
-   ```
-4. **Write clear commit messages** — describe what you changed
-
----
-
-## 🔮 Future Improvements (Phase 2)
-
-After the UI is complete and graded, these are the next steps to make it a real working system:
-
-| # | Improvement | What To Do |
-|---|-------------|-----------|
-| 1 | 🗄️ MySQL Database | Create tables for courses, news, families, students. Replace `data/*.php` arrays with SQL queries |
-| 2 | 🔐 Real Authentication | Use `password_hash()` and `password_verify()`. Validate against database |
-| 3 | 📸 File Uploads | Let admins upload news images, course materials, profile photos |
-| 4 | 📧 Email Notifications | Send confirmation on registration, announcement notifications |
-| 5 | 📊 Attendance | Track course and meeting attendance |
-| 6 | 📋 Reports | Generate PDF reports for leaders and admins |
-| 7 | 📱 Mobile App | Build a mobile version using the same API |
-| 8 | 🌐 Multi-language | Add English language toggle alongside Amharic |
-
----
-
-## 📜 License
-
-This project is developed as a class assignment for:
-
-**Bahir Dar University — Institute of Technology**
-Software Engineering Department
-Web Design Course — 3rd Year
-
----
-
-## 🙏 Acknowledgement
 
 > "ወንድሞች በአንድነት ቢኖሩ እነሆ መልካም ነው፤ እነሆም ያማረ ነው።"
->
-> "How good and pleasant it is when God's people live together in unity!"
->
-> — መዝሙረ ዳዊት 133፥1 (Psalm 133:1)
-
----
-
-**Built with ❤️ for ፖሊ ግቢ ጉባኤ**
+> — መዝሙረ ዳዊት 133፥1

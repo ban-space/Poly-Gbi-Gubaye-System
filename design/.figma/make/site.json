@@ -1,0 +1,12 @@
+{
+  "title": "ፖሊ ካምፓስ ግቢ ጉባኤ",
+  "language": "am",
+  "description": "An Amharic church management platform for Ethiopian Orthodox campus fellowships to organize courses, news, student families, registrations, and community administration.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

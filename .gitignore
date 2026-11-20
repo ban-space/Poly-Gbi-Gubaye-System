@@ -1,0 +1,11 @@
+/vendor/
+.env
+*.log
+/uploads/*
+!uploads/.gitkeep
+.DS_Store
+Thumbs.db
+/design/node_modules/
+*.swp
+*.swo
+*~

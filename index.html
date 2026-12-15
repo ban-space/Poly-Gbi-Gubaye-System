@@ -8,17 +8,18 @@
     <title>ፖሊ ግቢ ጉባኤ</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/home.css">
     <link rel="stylesheet" href="assets/css/footer.css">
+    <script src="assets/js/carousel.js" defer></script>
 </head>
 <body>
-    <header class="site-header">
+    <header class="site-header site-header--over-hero">
         <div class="container site-header__inner">
             <a class="site-brand" href="index.html" aria-label="የፖሊ ግቢ ጉባኤ መነሻ">
                 <img class="site-brand__mark" src="assets/images/logo-mark.svg" alt="" width="40" height="40">
                 <span class="site-brand__words">
                     <span class="site-brand__name">ፖሊ ግቢ ጉባኤ</span>
                     <span class="site-brand__subtitle">ኢ.ኦ.ተ.ቤ.ክ · ፖሊ ካምፓስ</span>
-                </span>
                 </span>
             </a>
 
@@ -57,7 +58,83 @@
     </header>
 
     <main id="main-content">
-        <!-- Build the home page sections here. -->
+        <section class="home-hero" aria-label="የቅርብ ጊዜ ዜና" data-hero-carousel>
+            <div class="home-hero__slides">
+                <article class="home-hero__slide" data-hero-slide aria-hidden="false">
+                    <img class="home-hero__image" src="https://images.unsplash.com/photo-1608634013625-19c992625141?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1800" alt="" fetchpriority="high">
+                    <div class="home-hero__shade" aria-hidden="true"></div>
+                    <div class="container home-hero__content">
+                        <div class="home-hero__story">
+                            <div class="home-hero__meta"><span class="home-hero__tag">በዓላት</span><time>መስከረም 17, 2017</time></div>
+                            <h1>የመስቀል ደመራ በዓል በግቢያችን በድምቀት ተከበረ</h1>
+                            <p>ከ800 በላይ ተማሪዎች በተገኙበት የደመራ ሥነ ሥርዓት በዝማሬና በትምህርተ ወንጌል ታጅቦ ተከብሯል።</p>
+                            <div class="home-hero__actions">
+                                <a class="home-hero__button home-hero__button--primary" href="pages/news.html">ተጨማሪ ያንብቡ <span aria-hidden="true">→</span></a>
+                                <a class="home-hero__button home-hero__button--light" href="pages/courses.html">ኮርሶችን ይመልከቱ</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-hero__slide" data-hero-slide aria-hidden="true" hidden>
+                    <img class="home-hero__image" src="https://images.unsplash.com/photo-1648301033733-44554c74ec50?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200" alt="">
+                    <div class="home-hero__shade" aria-hidden="true"></div>
+                    <div class="container home-hero__content">
+                        <div class="home-hero__story">
+                            <div class="home-hero__meta"><span class="home-hero__tag">አገልግሎት</span><time>መስከረም 28, 2017</time></div>
+                            <h2>ለአዲስ ገቢ ተማሪዎች የአቀባበል መርሐ ግብር ተካሄደ</h2>
+                            <p>አዲስ ገቢ ተማሪዎች ከግቢ ጉባኤው አገልግሎቶችና ከቤተሰብ አደረጃጀት ጋር የተዋወቁበት ደማቅ ዝግጅት።</p>
+                            <div class="home-hero__actions"><a class="home-hero__button home-hero__button--primary" href="pages/news.html">ተጨማሪ ያንብቡ <span aria-hidden="true">→</span></a><a class="home-hero__button home-hero__button--light" href="pages/courses.html">ኮርሶችን ይመልከቱ</a></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-hero__slide" data-hero-slide aria-hidden="true" hidden>
+                    <img class="home-hero__image" src="https://images.unsplash.com/photo-1542006383803-533e12bdc13b?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200" alt="">
+                    <div class="home-hero__shade" aria-hidden="true"></div>
+                    <div class="container home-hero__content">
+                        <div class="home-hero__story">
+                            <div class="home-hero__meta"><span class="home-hero__tag">ጉባኤ</span><time>ጥቅምት 5, 2017</time></div>
+                            <h2>ዓመታዊ የጸሎትና የንስሐ ጉባኤ ይካሄዳል</h2>
+                            <p>በታላላቅ መምህራን የሚሰጡ ትምህርቶች፣ የንስሐ አባቶች አገልግሎትና የቅዳሴ ሥርዓት የሚኖሩበት የሦስት ቀናት ጉባኤ።</p>
+                            <div class="home-hero__actions"><a class="home-hero__button home-hero__button--primary" href="pages/news.html">ተጨማሪ ያንብቡ <span aria-hidden="true">→</span></a><a class="home-hero__button home-hero__button--light" href="pages/courses.html">ኮርሶችን ይመልከቱ</a></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-hero__slide" data-hero-slide aria-hidden="true" hidden>
+                    <img class="home-hero__image" src="https://images.unsplash.com/photo-1703292227601-d57b5b845c14?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200" alt="">
+                    <div class="home-hero__shade" aria-hidden="true"></div>
+                    <div class="container home-hero__content">
+                        <div class="home-hero__story">
+                            <div class="home-hero__meta"><span class="home-hero__tag">ትምህርት</span><time>ጥቅምት 12, 2017</time></div>
+                            <h2>የግቢ ጉባኤው ቤተ መጻሕፍት ከ500 በላይ አዳዲስ መጻሕፍት ተበረከቱለት</h2>
+                            <p>በበጎ አድራጊ ምእመናን የተበረከቱ የሃይማኖት፣ የታሪክና የግዕዝ መጻሕፍት ለተማሪዎች ክፍት ሆነዋል።</p>
+                            <div class="home-hero__actions"><a class="home-hero__button home-hero__button--primary" href="pages/news.html">ተጨማሪ ያንብቡ <span aria-hidden="true">→</span></a><a class="home-hero__button home-hero__button--light" href="pages/courses.html">ኮርሶችን ይመልከቱ</a></div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <svg class="home-hero__cross" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width=".5" aria-hidden="true">
+                <path d="M24 17V10.5M24 16.5 31.5 24 24 31.5 16.5 24Z"/><circle cx="24" cy="7" r="2.6"/><circle cx="20.2" cy="10" r="1.9"/><circle cx="27.8" cy="10" r="1.9"/><circle cx="24" cy="24" r="2.2"/>
+                <path d="M24 16.5v-3M24 11.6l1 1M24 11.6l-1 1"/>
+            </svg>
+
+            <div class="container home-hero__controls" data-hero-controls hidden>
+                <div class="home-hero__pagination" role="group" aria-label="የዜና ስላይዶች">
+                    <button class="home-hero__indicator is-active" type="button" data-hero-go="0" aria-label="ስላይድ 1" aria-current="true"></button>
+                    <button class="home-hero__indicator" type="button" data-hero-go="1" aria-label="ስላይድ 2"></button>
+                    <button class="home-hero__indicator" type="button" data-hero-go="2" aria-label="ስላይድ 3"></button>
+                    <button class="home-hero__indicator" type="button" data-hero-go="3" aria-label="ስላይድ 4"></button>
+                    <span class="home-hero__count"><span data-hero-current>01</span> / 04</span>
+                </div>
+                <div class="home-hero__arrows">
+                    <button type="button" data-hero-previous aria-label="ቀዳሚ ዜና">‹</button>
+                    <button type="button" data-hero-next aria-label="ቀጣይ ዜና">›</button>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">

@@ -1,1 +1,40 @@
-/* Add shared site styles: colors, typography, page layout, navigation, buttons, cards, and common components. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;500;600;700;800&family=Noto+Serif+Ethiopic:wght@500;600;700;800&display=swap');
+
+/* Design tokens: use these variables instead of repeating raw values. */
+:root {
+    --royal-950: #0b0f3d;
+    --royal-900: #121863;
+    --royal-800: #1a237e;
+    --royal-700: #283593;
+    --royal-600: #3949ab;
+    --royal-100: #e8eaf6;
+    --royal-50: #f3f4fb;
+
+    --gold-700: #9a7414;
+    --gold-600: #b8901a;
+    --gold-500: #c9a227;
+    --gold-400: #d4b04a;
+    --gold-200: #efdfa8;
+    --gold-100: #f8efd2;
+
+    --cream: #fff8e7;
+    --cream-dark: #f6ecd2;
+    --ink: #1e1e1e;
+    --muted: #6b7280;
+    --line: #e7e5e4;
+    --white: #fff;
+
+    --status-open: #2e7d32;
+    --status-soon: #f9a825;
+    --status-ongoing: #1565c0;
+    --status-closed: #c62828;
+
+    --font-body: 'Noto Sans Ethiopic', Nyala, 'Abyssinica SIL', system-ui, sans-serif;
+    --font-heading: 'Noto Serif Ethiopic', Nyala, 'Noto Sans Ethiopic', serif;
+
+    --content-width: 1280px;
+    --page-gutter: 20px;
+    --radius-card: 16px;
+    --radius-control: 10px;
+    --shadow-card: 0 14px 36px -24px rgb(26 35 126 / 28%);
+}

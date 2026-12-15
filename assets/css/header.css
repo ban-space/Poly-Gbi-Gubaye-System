@@ -99,10 +99,10 @@
 .site-navigation__links a[aria-current="page"]::after {
     position: absolute;
     right: 16px;
-    bottom: -2px;
+    bottom: 3px;
     left: 16px;
-    height: 2px;
-    border-radius: 2px;
+    height: 3px;
+    border-radius: 3px;
     background: var(--gold-500);
     content: "";
 }
@@ -115,10 +115,11 @@
 
 .header-button {
     display: inline-flex;
+    height: 36px;
     min-height: 36px;
     align-items: center;
     justify-content: center;
-    padding: 8px 14px;
+    padding: 0 14px;
     border: 1px solid transparent;
     border-radius: 10px;
     font-size: 14px;
@@ -242,6 +243,7 @@
 }
 
 .mobile-navigation__actions .header-button {
+    height: 44px;
     min-height: 44px;
     flex: 1;
 }
@@ -272,6 +274,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .site-navigation__links a,
     .header-button,
     .mobile-navigation__button span {

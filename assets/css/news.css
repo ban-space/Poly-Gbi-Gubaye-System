@@ -20,6 +20,17 @@ a {
   background-color: var(--royal-800);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M28 18v20M18 28h20M24 18h8M24 38h8M18 24v8M38 24v8'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E");
 }
+.decorative-cross {
+  position: absolute;
+  top: 50%;
+  right: 40px;
+  width: 180px;
+  height: 180px;
+  transform: translateY(-50%);
+  color: #c6a13a;
+  opacity: 0.18;
+  pointer-events: none;
+}
 .page-banner::before {
   position: absolute;
   inset: 0 0 auto;
@@ -59,6 +70,13 @@ h1 {
   margin: 0;
   color: var(--royal-100);
   font-size: 12px;
+}
+@media (max-width: 640px) {
+  .decorative-cross {
+    right: 16px;
+    width: 110px;
+    height: 110px;
+  }
 }
 @media (min-width: 768px) {
   .container {

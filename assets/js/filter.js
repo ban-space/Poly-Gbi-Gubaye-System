@@ -26,7 +26,7 @@
 
     /* Text searched: title + description + instructor (data-instructor) of each card */
     cards.forEach(function (card) {
-        var parts = [".course-card__title", ".course-card__desc"];
+        var parts = [".course-card__body h3", ".course-card__body > p"];
         card.searchText = parts
             .map(function (sel) {
                 var el = card.querySelector(sel);
@@ -125,6 +125,23 @@
         render();
         searchInput.focus();
     });
+
+    /* Header turns white after scrolling (same behavior as index.html) */
+    var landingHeader = document.querySelector(".site-header--over-hero");
+    if (landingHeader) {
+        var updateHeaderStyle = function () {
+            landingHeader.classList.toggle("site-header--scrolled", window.scrollY > 40);
+        };
+        updateHeaderStyle();
+        window.addEventListener("scroll", updateHeaderStyle, { passive: true });
+
+        var mobileMenu = landingHeader.querySelector(".mobile-navigation");
+        if (mobileMenu) {
+            mobileMenu.addEventListener("toggle", function () {
+                landingHeader.classList.toggle("site-header--menu-open", mobileMenu.open);
+            });
+        }
+    }
 
     /* Footer year (the footer markup has <span id="current-year">) */
     var year = document.getElementById("current-year");

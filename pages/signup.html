@@ -1,1 +1,134 @@
-<!-- Build the account registration form with the required student details and password fields. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የተጠቃሚ ምዝገባ</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
+    <link rel="stylesheet" href="../assets/css/signup.css">
+</head>
+<body>
+        <header class="site-header site-header--over-hero">
+        <div class="container site-header__inner">
+            <a class="site-brand" href="index.html" aria-label="የፖሊ ግቢ ጉባኤ መነሻ">
+                <img class="site-brand__mark" src="assets/images/logo-mark.svg" alt="" width="40" height="40">
+                <span class="site-brand__words">
+                    <span class="site-brand__name">ፖሊ ግቢ ጉባኤ</span>
+                    <span class="site-brand__subtitle">ኢ.ኦ.ተ.ቤ.ክ · ፖሊ ካምፓስ</span>
+                </span>
+            </a>
+
+            <nav class="site-navigation" aria-label="ዋና ማውጫ">
+                <ul class="site-navigation__links">
+                    <li><a href="index.html" aria-current="page">መነሻ</a></li>
+                    <li><a href="pages/courses.html">ኮርሶች</a></li>
+                    <li><a href="pages/news.html">ዜና</a></li>
+                    <li><a href="pages/family.html">ቤተሰብ</a></li>
+                </ul>
+            </nav>
+
+            <div class="site-header__actions">
+                <a class="header-button header-button--quiet" href="pages/login.html">ግባ</a>
+                <a class="header-button header-button--primary" href="pages/signup.html">ተመዝገብ</a>
+            </div>
+
+            <details class="mobile-navigation">
+                <summary class="mobile-navigation__button" aria-label="ማውጫውን ክፈት">
+                    <span></span><span></span><span></span>
+                </summary>
+                <nav class="mobile-navigation__panel" aria-label="የሞባይል ማውጫ">
+                    <ul>
+                        <li><a href="index.html" aria-current="page">መነሻ</a></li>
+                        <li><a href="pages/courses.html">ኮርሶች</a></li>
+                        <li><a href="pages/news.html">ዜና</a></li>
+                        <li><a href="pages/family.html">ቤተሰብ</a></li>
+                        <li class="mobile-navigation__actions">
+                            <a class="header-button header-button--quiet" href="pages/login.html">ግባ</a>
+                            <a class="header-button header-button--primary" href="pages/signup.html">ተመዝገብ</a>
+                        </li>
+                    </ul>
+                </nav>
+            </details>
+    </header>
+    <div class="page-container">
+        <div class="register-card">
+            <form>
+                <div class="form-group">
+                    <label>ሙሉ ስም</label>
+                    <input type="text" id="name" name="name" placeholder="ለምሳሌ፡ አበበ ከበደ" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ስልክ ቁጥር</label>
+                        <input type="tel" placeholder="09xxxxxxxx" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ኢሜይል<span class="optional">አማራጭ</span></label>
+                        <input type="email" id="email" name="email" placeholder="ኢሜይል አድራሻ">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ጾታ</label>
+                        <select required>
+                            <option value="">ጾታ ይምረጡ</option>
+                            <option value="male">ወንድ</option>
+                            <option value="female">ሴት</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ዲፓርትመንት</label>
+                        <select required>
+                            <option value="">ዲፓርትመንት ይምረጡ</option>
+                            <option>ሶፍትዌር ምህንድስና</option>
+                            <option>ኤሌክትሪካል ምህንድስና</option>
+                            <option>ሲቪል ምህንድስና</option>
+                            <option>ሜካኒካል ምህንድስና</option>
+                            <option>ኮምፒውተር ሳይንስ</option>
+                            <option>ኬሚካል ምህንድስና</option>
+                            <option>አርክቴክቸር</option>
+                            <option>የውሃ ሃብት ምህንድስና</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="year-selection">
+                    <label>የትምህርት ዘመን/ዓመት</label>
+                    <div class="year-options">
+                        <button type="button" class="year-option">1ኛ</button>
+                        <button type="button" class="year-option">2ኛ</button>
+                        <button type="button" class="year-option">3ኛ</button>
+                        <button type="button" class="year-option">4ኛ</button>
+                        <button type="button" class="year-option">5ኛ</button>
+                    </div>
+                    <input type="hidden" name="year" id="year" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>የይለፍ ቃል</label>
+                        <div class="password-input">
+                            <input type="password" id="password" name="password" placeholder="ቢያንስ 6 ቁልፎች" minlength="6" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>የይለፍ ቃል ያረጋግጡ</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmPassword" name="confirm-password" placeholder="የይለፍ ቃሉን ይድገሙ" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button">ተመዝገብ</button>
+                
+            </form>
+        </div>
+    </div>
+</body>
+</html>

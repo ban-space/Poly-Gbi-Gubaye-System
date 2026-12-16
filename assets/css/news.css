@@ -2,7 +2,7 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--ink);
-  font-family: "Noto Sans Ethopic", sans-serif;
+  font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.65;
 }
@@ -11,15 +11,30 @@ a {
   text-decoration: none;
 }
 .container {
-  width: 80%;
+  width: min(calc(100% - 40px), var(--content-width));
   margin-inline: auto;
 }
 .page-banner {
-  height: 192px;
-  background: var(--royal-800);
+  position: relative;
+  min-height: 192px;
+  background-color: var(--royal-800);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M28 18v20M18 28h20M24 18h8M24 38h8M18 24v8M38 24v8'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.page-banner::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--gold-700),
+    var(--gold-400),
+    var(--gold-700)
+  );
+  content: "";
 }
 .page-banner .container {
-  padding-top: 35px;
+  padding-top: 39px;
+  padding-bottom: 35px;
 }
 .top-nav {
   display: flex;
@@ -44,6 +59,11 @@ h1 {
   margin: 0;
   color: var(--royal-100);
   font-size: 12px;
+}
+@media (min-width: 768px) {
+  .container {
+    width: min(calc(100% - 64px), var(--content-width));
+  }
 }
 .news-area {
   padding: 38px 0 220px;

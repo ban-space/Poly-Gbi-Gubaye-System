@@ -19,6 +19,10 @@ body.family-page {
     color: var(--white);
 }
 
+.ancestor-page .page-banner {
+    border-bottom: none;
+}
+
 .page-banner h1 {
     margin: 14px 0 10px;
     font-family: var(--font-heading);
@@ -259,13 +263,14 @@ body.family-page {
     font-weight: 500;
     white-space: nowrap;
     color: var(--ink);
+    text-decoration: none;
 }
 
-.tab svg {
-    width: 16px;
-    height: 16px;
-    stroke: var(--gold-500);
-    stroke-width: 2;
+.tab-image {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .tab:hover {

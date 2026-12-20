@@ -34,7 +34,7 @@ $families = array_filter($familyData, function ($family) use ($currentId) {
   <link rel="stylesheet" href="../assets/css/footer.css">
     <script src="../assets/js/header.js" defer></script>
 </head>
-<body class="family-page">
+<body class="family-page ancestor-page">
 
   <!-- ============ HEADER ============ -->
   <?php $activePage = "ancestor.php"; $basePath = "../"; include __DIR__ . "/../components/header.php"; ?>
@@ -70,10 +70,15 @@ $families = array_filter($familyData, function ($family) use ($currentId) {
       <div class="container">
         <div class="tabs-inner">
           <?php foreach ($ancestors as $ancestor): ?>
-            <a href="ancestor.php?id=<?= htmlspecialchars($ancestor['id']) ?>" class="tab<?= $ancestor['id'] === $currentId ? ' active' : '' ?>">
-              <?= getIcon($ancestor['icon']) ?>
-              <?= htmlspecialchars($ancestor['name']) ?>
-            </a>
+            <?php
+            $filter = [
+                'link' => 'ancestor.php?id=' . $ancestor['id'],
+                'image' => $ancestor['image'],
+                'label' => $ancestor['name'],
+                'active' => $ancestor['id'] === $currentId,
+            ];
+            include __DIR__ . '/../components/filter-button.php';
+            ?>
           <?php endforeach; ?>
         </div>
       </div>

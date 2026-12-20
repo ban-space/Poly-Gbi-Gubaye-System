@@ -99,7 +99,8 @@ PolyCampus-Gibi-Gubaye/
 │   ├── course-card.php                Reusable course card
 │   ├── news-card.php                  Reusable news card
 │   ├── ancestor-card.php              Reusable ancestor card
-│   └── family-card.php                Reusable family card
+│   ├── family-card.php                Reusable family card
+│   └── filter-button.php             Course filters and ancestor tabs
 ├── utils/                             Reusable helper functions
 │   └── icons.php                      Returns reusable SVG icons by name
 ├── design/                            Figma design reference
@@ -130,7 +131,9 @@ PolyCampus-Gibi-Gubaye/
 
 The family page uses `data/ancestors.php` for the eight ancestor cards. The ancestor page uses the same data for its tabs.
 
-Family cards use `data/families.php` and `components/family-card.php`. Family cards use the photo path in each entry. The current photos are placeholders. Only the first ancestor has family data so far. Add entries with the matching ancestor ID as the team fills in the rest.
+Family cards use `data/families.php` and `components/family-card.php`. Family cards use the photo path in each entry. The current photos are placeholders. All eight ancestors have eight family entries. The remaining parent names and member counts are placeholders until the team supplies them.
+
+The course filters and ancestor tabs use `components/filter-button.php`. Course buttons filter cards with JavaScript. Ancestor tabs use the same images as the ancestor cards and link to the selected ancestor page.
 
 ## What belongs in the main sections
 

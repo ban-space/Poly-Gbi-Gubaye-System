@@ -37,21 +37,27 @@
         <div class="filter-bar">
             <div class="filter-bar__inner">
                 <div class="filter-tabs">
-                    <button type="button" class="filter-tab is-active" data-filter="all">
-                        ሁሉም <span class="filter-tab__count" data-count="all">9</span>
-                    </button>
-                    <button type="button" class="filter-tab" data-filter="open">
-                        <span class="dot dot--open"></span>ምዝገባ ክፍት <span class="filter-tab__count" data-count="open">3</span>
-                    </button>
-                    <button type="button" class="filter-tab" data-filter="soon">
-                        <span class="dot dot--soon"></span>በቅርብ ይጀምራል <span class="filter-tab__count" data-count="soon">2</span>
-                    </button>
-                    <button type="button" class="filter-tab" data-filter="ongoing">
-                        <span class="dot dot--ongoing"></span>በመካሄድ ላይ <span class="filter-tab__count" data-count="ongoing">2</span>
-                    </button>
-                    <button type="button" class="filter-tab" data-filter="closed">
-                        <span class="dot dot--closed"></span>ምዝገባ ተዘግቷል <span class="filter-tab__count" data-count="closed">2</span>
-                    </button>
+                    <?php
+                    $filters = [
+                        'all' => 'ሁሉም',
+                        'open' => 'ምዝገባ ክፍት',
+                        'soon' => 'በቅርብ ይጀምራል',
+                        'ongoing' => 'በመካሄድ ላይ',
+                        'closed' => 'ምዝገባ ተዘግቷል',
+                    ];
+                    foreach ($filters as $value => $label):
+                        $count = $value === 'all' ? count($courseData) : count(array_filter($courseData, function ($course) use ($value) {
+                            return $course['status'] === $value;
+                        }));
+                        $filter = [
+                            'value' => $value,
+                            'label' => $label,
+                            'count' => $count,
+                            'active' => $value === 'all',
+                        ];
+                        include __DIR__ . '/../components/filter-button.php';
+                    endforeach;
+                    ?>
                 </div>
 
                 <div class="search">

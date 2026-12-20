@@ -19,7 +19,7 @@ $link = $newsStyle === 'home' ? $basePath . 'pages/news.php' : ($news['link'] ==
             <p><?= htmlspecialchars($news['summary']) ?></p>
         </div>
     </article>
-<?php elseif ($newsStyle === 'home'): ?>
+<?php else: ?>
     <article class="news-card">
         <a class="news-card__image-link" href="<?= htmlspecialchars($link) ?>">
             <img src="<?= htmlspecialchars($image) ?>" alt="<?= htmlspecialchars($news['alt']) ?>" loading="lazy">
@@ -30,18 +30,6 @@ $link = $newsStyle === 'home' ? $basePath . 'pages/news.php' : ($news['link'] ==
             <h3><?= htmlspecialchars($news['title']) ?></h3>
             <p><?= htmlspecialchars($news['summary']) ?></p>
             <a class="news-card__read-more" href="<?= htmlspecialchars($link) ?>">ተጨማሪ ያንብቡ <span>→</span></a>
-        </div>
-    </article>
-<?php else: ?>
-    <article class="news-card">
-        <a class="card-image image-link" href="<?= htmlspecialchars($link) ?>">
-            <img src="<?= htmlspecialchars($image) ?>" alt="<?= htmlspecialchars($news['alt']) ?>">
-            <span class="category"><?= htmlspecialchars($news['category']) ?></span>
-        </a>
-        <div class="card-content">
-            <div class="date"><?= htmlspecialchars($news['date']) ?></div>
-            <h3><?= htmlspecialchars($news['title']) ?></h3>
-            <p><?= htmlspecialchars($news['summary']) ?></p>
         </div>
     </article>
 <?php endif; ?>

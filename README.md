@@ -109,6 +109,7 @@ PolyCampus-Gibi-Gubaye/
     │   ├── family.css                 Family pages
     │   ├── ancestor.css               Ancestor pages
     │   ├── news.css                   News pages
+│   ├── news-card.css              Shared news card styles
     │   ├── signup.css                 Account screens
     │   ├── responsive.css             Responsive adjustments
     │   └── admin.css                  Admin interface styles

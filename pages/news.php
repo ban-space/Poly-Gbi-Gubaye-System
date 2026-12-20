@@ -11,7 +11,7 @@
     <title>ፖሊ ግቢ ጉባኤ</title>
     <link rel="stylesheet" href="../assets/css/style.css" />
     <link rel="stylesheet" href="../assets/css/header.css" />
-    <link rel="stylesheet" href="../assets/css/home.css" />
+    <link rel="stylesheet" href="../assets/css/news-card.css" />
     <link rel="stylesheet" href="../assets/css/footer.css" />
     <link rel="stylesheet" href="../assets/css/news.css" />
     <script src="../assets/js/carousel.js" defer></script>

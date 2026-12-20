@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/header.css">
     <link rel="stylesheet" href="../assets/css/signup.css">
-    <link rel="stylesheet" href="../assets/css/footer.css">
     <script src="../assets/js/header.js" defer></script>
 </head>
 <body class="signup-page">
@@ -91,6 +90,5 @@
             </form>
         </div>
     </div>
-<?php include __DIR__ . "/../components/footer.php"; ?>
 </body>
 </html>

@@ -9,29 +9,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    background-color: var(--cream);
-
-    background-image:
-        radial-gradient(
-            circle,
-            transparent 4px,
-            var(--gold-200) 4.5px,
-            transparent 5px
-        ),
-        linear-gradient(var(--gold-200), var(--gold-200)),
-        linear-gradient(90deg, var(--gold-200), var(--gold-200));
-
-    background-size:
-        84px 84px,
-        2px 30px,
-        30px 2px;
-
-    background-position:
-        0 0,
-        41px 20px,
-        27px 34px;
-
-    background-repeat: repeat;
+    background-color: var(--cream-dark);
 }
 .register-card {
     width: 55%;

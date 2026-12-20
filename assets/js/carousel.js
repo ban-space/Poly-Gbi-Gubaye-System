@@ -21,18 +21,11 @@ if (heroCarousel) {
             slide.hidden = false;
             slide.inert = !isCurrentSlide;
             slide.classList.toggle("is-active", isCurrentSlide);
-            slide.setAttribute("aria-hidden", String(!isCurrentSlide));
         });
 
         slideIndicators.forEach((indicator, index) => {
             const isCurrentSlide = index === currentSlide;
             indicator.classList.toggle("is-active", isCurrentSlide);
-
-            if (isCurrentSlide) {
-                indicator.setAttribute("aria-current", "true");
-            } else {
-                indicator.removeAttribute("aria-current");
-            }
         });
 
         if (currentSlideNumber) {

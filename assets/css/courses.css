@@ -79,7 +79,7 @@
     text-decoration: underline;
 }
 
-.breadcrumb [aria-current="page"] {
+.breadcrumb li:last-child {
     color: var(--gold-200);
 }
 

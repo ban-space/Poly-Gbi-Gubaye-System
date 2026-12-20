@@ -22,7 +22,6 @@
         class="decorative-cross"
         viewBox="0 0 240 240"
         xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
       >
         <g
           fill="none"

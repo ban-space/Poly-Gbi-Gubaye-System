@@ -92,7 +92,6 @@
             tabs.forEach(function (t) {
                 var active = t === tab;
                 t.classList.toggle("is-active", active);
-                t.setAttribute("aria-pressed", active ? "true" : "false");
             });
             render();
         });
@@ -120,7 +119,6 @@
         tabs.forEach(function (t) {
             var isAll = t.dataset.filter === "all";
             t.classList.toggle("is-active", isAll);
-            t.setAttribute("aria-pressed", isAll ? "true" : "false");
         });
         render();
         searchInput.focus();

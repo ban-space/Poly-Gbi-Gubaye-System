@@ -17,16 +17,16 @@
     <?php $activePage = "index.php"; $basePath = ""; include __DIR__ . "/components/header.php"; ?>
 
     <main id="main-content">
-      <section class="home-hero" aria-label="የቅርብ ጊዜ ዜና" data-hero-carousel>
+      <section class="home-hero" data-hero-carousel>
         <div class="home-hero__slides">
-          <article class="home-hero__slide" data-hero-slide aria-hidden="false">
+          <article class="home-hero__slide" data-hero-slide>
             <img
               class="home-hero__image"
               src="https://images.unsplash.com/photo-1608634013625-19c992625141?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1800"
               alt=""
               fetchpriority="high"
             />
-            <div class="home-hero__shade" aria-hidden="true"></div>
+            <div class="home-hero__shade"></div>
             <div class="container home-hero__content">
               <div class="home-hero__story">
                 <div class="home-hero__meta">
@@ -42,7 +42,7 @@
                   <a
                     class="home-hero__button home-hero__button--primary"
                     href="pages/news.php"
-                    >ተጨማሪ ያንብቡ <span aria-hidden="true">→</span></a
+                    >ተጨማሪ ያንብቡ <span>→</span></a
                   >
                   <a
                     class="home-hero__button home-hero__button--light"
@@ -57,7 +57,6 @@
           <article
             class="home-hero__slide"
             data-hero-slide
-            aria-hidden="true"
             hidden
           >
             <img
@@ -65,7 +64,7 @@
               src="https://images.unsplash.com/photo-1648301033733-44554c74ec50?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
               alt=""
             />
-            <div class="home-hero__shade" aria-hidden="true"></div>
+            <div class="home-hero__shade"></div>
             <div class="container home-hero__content">
               <div class="home-hero__story">
                 <div class="home-hero__meta">
@@ -81,7 +80,7 @@
                   <a
                     class="home-hero__button home-hero__button--primary"
                     href="pages/news.php"
-                    >ተጨማሪ ያንብቡ <span aria-hidden="true">→</span></a
+                    >ተጨማሪ ያንብቡ <span>→</span></a
                   ><a
                     class="home-hero__button home-hero__button--light"
                     href="pages/courses.php"
@@ -95,7 +94,6 @@
           <article
             class="home-hero__slide"
             data-hero-slide
-            aria-hidden="true"
             hidden
           >
             <img
@@ -103,7 +101,7 @@
               src="https://images.unsplash.com/photo-1542006383803-533e12bdc13b?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
               alt=""
             />
-            <div class="home-hero__shade" aria-hidden="true"></div>
+            <div class="home-hero__shade"></div>
             <div class="container home-hero__content">
               <div class="home-hero__story">
                 <div class="home-hero__meta">
@@ -119,7 +117,7 @@
                   <a
                     class="home-hero__button home-hero__button--primary"
                     href="pages/news.php"
-                    >ተጨማሪ ያንብቡ <span aria-hidden="true">→</span></a
+                    >ተጨማሪ ያንብቡ <span>→</span></a
                   ><a
                     class="home-hero__button home-hero__button--light"
                     href="pages/courses.php"
@@ -133,7 +131,6 @@
           <article
             class="home-hero__slide"
             data-hero-slide
-            aria-hidden="true"
             hidden
           >
             <img
@@ -141,7 +138,7 @@
               src="https://images.unsplash.com/photo-1703292227601-d57b5b845c14?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
               alt=""
             />
-            <div class="home-hero__shade" aria-hidden="true"></div>
+            <div class="home-hero__shade"></div>
             <div class="container home-hero__content">
               <div class="home-hero__story">
                 <div class="home-hero__meta">
@@ -157,7 +154,7 @@
                   <a
                     class="home-hero__button home-hero__button--primary"
                     href="pages/news.php"
-                    >ተጨማሪ ያንብቡ <span aria-hidden="true">→</span></a
+                    >ተጨማሪ ያንብቡ <span>→</span></a
                   ><a
                     class="home-hero__button home-hero__button--light"
                     href="pages/courses.php"
@@ -175,7 +172,6 @@
           fill="none"
           stroke="currentColor"
           stroke-width=".5"
-          aria-hidden="true"
         >
           <path d="M24 17V10.5M24 16.5 31.5 24 24 31.5 16.5 24Z" />
           <circle cx="24" cy="7" r="2.6" />
@@ -188,51 +184,44 @@
         <div class="container home-hero__controls" data-hero-controls hidden>
           <div
             class="home-hero__pagination"
-            role="group"
-            aria-label="የዜና ስላይዶች"
           >
             <button
               class="home-hero__indicator is-active"
               type="button"
               data-hero-go="0"
-              aria-label="ስላይድ 1"
-              aria-current="true"
             ></button>
             <button
               class="home-hero__indicator"
               type="button"
               data-hero-go="1"
-              aria-label="ስላይድ 2"
             ></button>
             <button
               class="home-hero__indicator"
               type="button"
               data-hero-go="2"
-              aria-label="ስላይድ 3"
             ></button>
             <button
               class="home-hero__indicator"
               type="button"
               data-hero-go="3"
-              aria-label="ስላይድ 4"
             ></button>
             <span class="home-hero__count"
               ><span data-hero-current>01</span> / 04</span
             >
           </div>
           <div class="home-hero__arrows">
-            <button type="button" data-hero-previous aria-label="ቀዳሚ ዜና">
+            <button type="button" data-hero-previous>
               ‹
             </button>
-            <button type="button" data-hero-next aria-label="ቀጣይ ዜና">›</button>
+            <button type="button" data-hero-next>›</button>
           </div>
         </div>
       </section>
 
-      <section class="home-stats" aria-label="ግቢ ጉባኤ በቁጥር">
+      <section class="home-stats">
         <div class="home-stats__list">
           <article class="home-stat">
-            <span class="home-stat__icon" aria-hidden="true"
+            <span class="home-stat__icon"
               ><svg viewBox="0 0 24 24">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                 <circle cx="10" cy="7" r="4" />
@@ -245,7 +234,7 @@
             >
           </article>
           <article class="home-stat">
-            <span class="home-stat__icon" aria-hidden="true"
+            <span class="home-stat__icon"
               ><svg viewBox="0 0 24 24">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                 <path
@@ -258,7 +247,7 @@
             >
           </article>
           <article class="home-stat">
-            <span class="home-stat__icon" aria-hidden="true"
+            <span class="home-stat__icon"
               ><svg viewBox="0 0 24 24">
                 <path
                   d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
@@ -269,7 +258,7 @@
             >
           </article>
           <article class="home-stat">
-            <span class="home-stat__icon" aria-hidden="true"
+            <span class="home-stat__icon"
               ><svg viewBox="0 0 24 24">
                 <path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg
             ></span>
@@ -282,12 +271,11 @@
 
       <section
         class="featured-courses"
-        aria-labelledby="featured-courses-title"
       >
         <div class="featured-courses__heading">
           <div>
             <h2 id="featured-courses-title">ትምህርቶች</h2>
-            <div class="section-ornament" aria-hidden="true">
+            <div class="section-ornament">
               <span></span
               ><svg viewBox="0 0 48 48">
                 <path d="M24 17V10.5M24 16.5 31.5 24 24 31.5 16.5 24Z" />
@@ -303,7 +291,7 @@
             </p>
           </div>
           <a class="featured-courses__all-link" href="pages/courses.php"
-            >ሁሉንም ኮርሶች ይመልከቱ <span aria-hidden="true">→</span></a
+            >ሁሉንም ኮርሶች ይመልከቱ <span>→</span></a
           >
         </div>
 
@@ -312,7 +300,6 @@
             <a
               class="course-card__image-link"
               href="pages/courses.php"
-              aria-label="የመጽሐፍ ቅዱስ ጥናት ኮርስ ይመልከቱ"
             >
               <img
                 src="https://images.unsplash.com/photo-1703292227601-d57b5b845c14?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
@@ -354,7 +341,7 @@
                 <span class="course-progress"><i style="width: 75%"></i></span>
               </div>
               <a class="course-card__button" href="pages/courses.php"
-                >ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a
+                >ዝርዝር ይመልከቱ <span>→</span></a
               >
             </div>
           </article>
@@ -363,7 +350,6 @@
             <a
               class="course-card__image-link"
               href="pages/courses.php"
-              aria-label="የመዝሙር ስልጠና ኮርስ ይመልከቱ"
             >
               <img
                 src="https://images.unsplash.com/photo-1787374813571-cba90abd1705?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
@@ -410,7 +396,7 @@
                 ></span>
               </div>
               <a class="course-card__button" href="pages/courses.php"
-                >ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a
+                >ዝርዝር ይመልከቱ <span>→</span></a
               >
             </div>
           </article>
@@ -419,7 +405,6 @@
             <a
               class="course-card__image-link"
               href="pages/courses.php"
-              aria-label="የግዕዝ ትምህርት ኮርስ ይመልከቱ"
             >
               <img
                 src="https://images.unsplash.com/photo-1608476268330-4d92ca748034?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
@@ -461,7 +446,7 @@
                 <span class="course-progress"><i style="width: 45%"></i></span>
               </div>
               <a class="course-card__button" href="pages/courses.php"
-                >ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a
+                >ዝርዝር ይመልከቱ <span>→</span></a
               >
             </div>
           </article>
@@ -470,7 +455,6 @@
             <a
               class="course-card__image-link"
               href="pages/courses.php"
-              aria-label="የጥምቀት ስልጠና ኮርስ ይመልከቱ"
             >
               <img
                 src="https://images.unsplash.com/photo-1564101183558-eacfd7e02d4f?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1800"
@@ -512,7 +496,7 @@
                 <span class="course-progress"><i style="width: 39%"></i></span>
               </div>
               <a class="course-card__button" href="pages/courses.php"
-                >ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a
+                >ዝርዝር ይመልከቱ <span>→</span></a
               >
             </div>
           </article>
@@ -521,7 +505,6 @@
             <a
               class="course-card__image-link"
               href="pages/courses.php"
-              aria-label="የበገና ስልጠና ኮርስ ይመልከቱ"
             >
               <img
                 src="https://images.unsplash.com/photo-1768590284565-e9f67a7c4205?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
@@ -565,7 +548,7 @@
                 ></span>
               </div>
               <a class="course-card__button" href="pages/courses.php"
-                >ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a
+                >ዝርዝር ይመልከቱ <span>→</span></a
               >
             </div>
           </article>
@@ -574,7 +557,6 @@
             <a
               class="course-card__image-link"
               href="pages/courses.php"
-              aria-label="የቅዳሴ ትምህርት ኮርስ ይመልከቱ"
             >
               <img
                 src="https://images.unsplash.com/photo-1784708227096-17b95c01dc50?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
@@ -616,7 +598,7 @@
                 <span class="course-progress"><i style="width: 76%"></i></span>
               </div>
               <a class="course-card__button" href="pages/courses.php"
-                >ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a
+                >ዝርዝር ይመልከቱ <span>→</span></a
               >
             </div>
           </article>
@@ -624,15 +606,15 @@
 
         <div class="featured-courses__footer">
           <a href="pages/courses.php"
-            >ሁሉንም ኮርሶች ይመልከቱ <span aria-hidden="true">→</span></a
+            >ሁሉንም ኮርሶች ይመልከቱ <span>→</span></a
           >
         </div>
       </section>
 
-      <section class="family-overview" aria-labelledby="family-overview-title">
+      <section class="family-overview">
         <div class="family-overview__panel">
-          <div class="family-overview__pattern" aria-hidden="true"></div>
-          <div class="family-overview__glow" aria-hidden="true"></div>
+          <div class="family-overview__pattern"></div>
+          <div class="family-overview__glow"></div>
           <div class="family-overview__content">
             <div class="family-overview__introduction">
               <span class="family-overview__eyebrow">የቤተሰብ አደረጃጀት</span>
@@ -642,17 +624,16 @@
                 ይቃኙ፤ የራስዎን ቤተሰብ ያግኙ።
               </p>
               <a class="family-overview__button" href="pages/family.php"
-                >የቤተሰብ ዛፉን ይቃኙ <span aria-hidden="true">→</span></a
+                >የቤተሰብ ዛፉን ይቃኙ <span>→</span></a
               >
             </div>
 
-            <nav class="ancestor-grid" aria-label="ስምንቱ አያቶች">
+            <nav class="ancestor-grid">
               <a
                 class="ancestor-tile"
                 href="pages/family.php"
-                aria-label="ቤተ ነገስታት ቤተሰቦችን ይመልከቱ"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
                   <path d="m3 7 5 4 4-7 4 7 5-4-2 11H5L3 7Z" />
                   <path d="M5 21h14M7 15h10" /></svg
                 ><span>ቤተ ነገስታት</span>
@@ -660,9 +641,8 @@
               <a
                 class="ancestor-tile"
                 href="pages/family.php"
-                aria-label="ቤተ ቅዱሳን አንስት ቤተሰቦችን ይመልከቱ"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
                   <path
                     d="M12 7c-1.4-3.6-5-3.1-5 0 0 1.5 1.1 2.3 2.4 2.9C6 9.6 4 12 5.4 14.3c1.3 2.1 4.1 1.6 6.6-.7 2.5 2.3 5.3 2.8 6.6.7 1.4-2.3-.6-4.7-4-4.4C16 9.3 17 8.5 17 7c0-3.1-3.6-3.6-5 0Z"
                   />
@@ -672,9 +652,8 @@
               <a
                 class="ancestor-tile"
                 href="pages/family.php"
-                aria-label="ቤተ ሐዋርያት ቤተሰቦችን ይመልከቱ"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
                   <path
                     d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z"
                   />
@@ -684,9 +663,8 @@
               <a
                 class="ancestor-tile"
                 href="pages/family.php"
-                aria-label="ቤተ ሰማዕታት ቤተሰቦችን ይመልከቱ"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
                   <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
                   <path d="M12 7v10M8.5 10.5h7" /></svg
                 ><span>ቤተ ሰማዕታት</span>
@@ -694,9 +672,8 @@
               <a
                 class="ancestor-tile"
                 href="pages/family.php"
-                aria-label="ቤተ መላዕክት ቤተሰቦችን ይመልከቱ"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
                   <path
                     d="M12 12c-2-4-6-6-9-5 1 4 4 7 9 7M12 12c2-4 6-6 9-5-1 4-4 7-9 7M12 12v9M8 21h8"
                   /></svg
@@ -705,9 +682,8 @@
               <a
                 class="ancestor-tile"
                 href="pages/family.php"
-                aria-label="ቤተ ጻድቃን ቤተሰቦችን ይመልከቱ"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="4" />
                   <path
                     d="M12 2v3M12 19v3M4.9 4.9 7 7m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"
@@ -717,9 +693,8 @@
               <a
                 class="ancestor-tile"
                 href="pages/family.php"
-                aria-label="ቤተ ነቢያት ቤተሰቦችን ይመልከቱ"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
                   <path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5" />
                   <path d="M8 3v18" /></svg
                 ><span>ቤተ ነቢያት</span>
@@ -727,9 +702,8 @@
               <a
                 class="ancestor-tile"
                 href="pages/family.php"
-                aria-label="ቤተ ሊቃውንት ቤተሰቦችን ይመልከቱ"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
                   <path d="M9 18V5l12-2v13" />
                   <circle cx="6" cy="18" r="3" />
                   <circle cx="18" cy="16" r="3" /></svg
@@ -740,11 +714,11 @@
         </div>
       </section>
 
-      <section class="recent-news" aria-labelledby="recent-news-title">
+      <section class="recent-news">
         <div class="recent-news__heading">
           <div>
             <h2 id="recent-news-title">የቅርብ ጊዜ ዜናዎች</h2>
-            <div class="section-ornament" aria-hidden="true">
+            <div class="section-ornament">
               <span></span
               ><svg viewBox="0 0 48 48">
                 <path d="M24 17V10.5M24 16.5 31.5 24 24 31.5 16.5 24Z" />
@@ -756,7 +730,7 @@
             </div>
           </div>
           <a class="recent-news__all-link" href="pages/news.php"
-            >ሁሉም ዜናዎች <span aria-hidden="true">→</span></a
+            >ሁሉም ዜናዎች <span>→</span></a
           >
         </div>
 
@@ -765,7 +739,6 @@
             <a
               class="news-card__image-link"
               href="pages/news.php"
-              aria-label="የአዲስ ገቢ ተማሪዎች አቀባበል ዜናን ያንብቡ"
             >
               <img
                 src="https://images.unsplash.com/photo-1648301033733-44554c74ec50?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
@@ -781,7 +754,7 @@
                 አዲስ ገቢ ተማሪዎች ከግቢ ጉባኤው አገልግሎቶችና ከቤተሰብ አደረጃጀት ጋር የተዋወቁበት ደማቅ ዝግጅት።
               </p>
               <a class="news-card__read-more" href="pages/news.php"
-                >ተጨማሪ ያንብቡ <span aria-hidden="true">→</span></a
+                >ተጨማሪ ያንብቡ <span>→</span></a
               >
             </div>
           </article>
@@ -790,7 +763,6 @@
             <a
               class="news-card__image-link"
               href="pages/news.php"
-              aria-label="ስለ ዓመታዊው የጸሎትና የንስሐ ጉባኤ ዜናን ያንብቡ"
             >
               <img
                 src="https://images.unsplash.com/photo-1542006383803-533e12bdc13b?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
@@ -807,7 +779,7 @@
                 ቀናት ጉባኤ።
               </p>
               <a class="news-card__read-more" href="pages/news.php"
-                >ተጨማሪ ያንብቡ <span aria-hidden="true">→</span></a
+                >ተጨማሪ ያንብቡ <span>→</span></a
               >
             </div>
           </article>
@@ -816,7 +788,6 @@
             <a
               class="news-card__image-link"
               href="pages/news.php"
-              aria-label="ስለ ግቢ ጉባኤው ቤተ መጻሕፍት ዜናን ያንብቡ"
             >
               <img
                 src="https://images.unsplash.com/photo-1703292227601-d57b5b845c14?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
@@ -832,7 +803,7 @@
                 በበጎ አድራጊ ምእመናን የተበረከቱ የሃይማኖት፣ የታሪክና የግዕዝ መጻሕፍት ለተማሪዎች ክፍት ሆነዋል።
               </p>
               <a class="news-card__read-more" href="pages/news.php"
-                >ተጨማሪ ያንብቡ <span aria-hidden="true">→</span></a
+                >ተጨማሪ ያንብቡ <span>→</span></a
               >
             </div>
           </article>

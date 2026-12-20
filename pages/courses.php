@@ -20,10 +20,10 @@
         <!-- ===== PAGE BANNER ===== -->
         <section class="page-hero">
             <div class="page-hero__inner">
-                <nav class="breadcrumb" aria-label="የገጽ መንገድ">
+                <nav class="breadcrumb">
                     <ol>
                         <li><a href="../index.php">መነሻ</a></li>
-                        <li aria-current="page">ኮርሶች</li>
+                        <li>ኮርሶች</li>
                     </ol>
                 </nav>
                 <h1>ሁሉም ኮርሶች</h1>
@@ -34,26 +34,26 @@
         <!-- ===== FILTER BAR ===== -->
         <div class="filter-bar">
             <div class="filter-bar__inner">
-                <div class="filter-tabs" role="group" aria-label="በሁኔታ አጣራ">
-                    <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">
+                <div class="filter-tabs">
+                    <button type="button" class="filter-tab is-active" data-filter="all">
                         ሁሉም <span class="filter-tab__count" data-count="all">9</span>
                     </button>
-                    <button type="button" class="filter-tab" data-filter="open" aria-pressed="false">
+                    <button type="button" class="filter-tab" data-filter="open">
                         <span class="dot dot--open"></span>ምዝገባ ክፍት <span class="filter-tab__count" data-count="open">3</span>
                     </button>
-                    <button type="button" class="filter-tab" data-filter="soon" aria-pressed="false">
+                    <button type="button" class="filter-tab" data-filter="soon">
                         <span class="dot dot--soon"></span>በቅርብ ይጀምራል <span class="filter-tab__count" data-count="soon">2</span>
                     </button>
-                    <button type="button" class="filter-tab" data-filter="ongoing" aria-pressed="false">
+                    <button type="button" class="filter-tab" data-filter="ongoing">
                         <span class="dot dot--ongoing"></span>በመካሄድ ላይ <span class="filter-tab__count" data-count="ongoing">2</span>
                     </button>
-                    <button type="button" class="filter-tab" data-filter="closed" aria-pressed="false">
+                    <button type="button" class="filter-tab" data-filter="closed">
                         <span class="dot dot--closed"></span>ምዝገባ ተዘግቷል <span class="filter-tab__count" data-count="closed">2</span>
                     </button>
                 </div>
 
                 <div class="search">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                     <label class="visually-hidden" for="course-search">ኮርስ ፈልግ</label>
                     <input id="course-search" type="search" placeholder="ኮርስ ፈልግ..." autocomplete="off">
                 </div>
@@ -62,15 +62,15 @@
 
         <!-- ===== COURSE LIST ===== -->
         <section class="courses-section">
-            <p class="results-count" id="results-count" aria-live="polite">9 ኮርሶች ተገኝተዋል</p>
+            <p class="results-count" id="results-count">9 ኮርሶች ተገኝተዋል</p>
 
             <div class="course-grid" id="course-grid">
 
                 <article class="course-card" data-status="open" data-instructor="መምህር ዳዊት ተስፋዬ">
-                    <a class="course-card__image-link" href="course-detail.php?id=1" aria-label="ሃይማኖተ አበው መግቢያ ኮርስ ይመልከቱ">
+                    <a class="course-card__image-link" href="course-detail.php?id=1">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-1.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
                         <span class="course-status course-status--open"><i></i>ምዝገባ ክፍት</span>
                     </a>
                     <div class="course-card__body">
@@ -85,15 +85,15 @@
                             </div>
                             <span class="course-progress"><i style="width: 75%"></i></span>
                         </div>
-                        <a class="course-card__button" href="course-detail.php?id=1">ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a>
+                        <a class="course-card__button" href="course-detail.php?id=1">ዝርዝር ይመልከቱ <span>→</span></a>
                     </div>
                 </article>
 
                 <article class="course-card" data-status="ongoing" data-instructor="መምህር ሰላማዊት ገብሩ">
-                    <a class="course-card__image-link" href="course-detail.php?id=2" aria-label="ቅዱሳት መጻሕፍት ጥናት፦ የማቴዎስ ወንጌል ኮርስ ይመልከቱ">
+                    <a class="course-card__image-link" href="course-detail.php?id=2">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-2.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
                         <span class="course-status course-status--ongoing"><i></i>በመካሄድ ላይ</span>
                     </a>
                     <div class="course-card__body">
@@ -108,15 +108,15 @@
                             </div>
                             <span class="course-progress"><i style="width: 76%"></i></span>
                         </div>
-                        <a class="course-card__button" href="course-detail.php?id=2">ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a>
+                        <a class="course-card__button" href="course-detail.php?id=2">ዝርዝር ይመልከቱ <span>→</span></a>
                     </div>
                 </article>
 
                 <article class="course-card" data-status="soon" data-instructor="መምህር ቴዎድሮስ አየለ">
-                    <a class="course-card__image-link" href="course-detail.php?id=3" aria-label="የቤተ ክርስቲያን ታሪክ ኮርስ ይመልከቱ">
+                    <a class="course-card__image-link" href="course-detail.php?id=3">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-3.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
                         <span class="course-status course-status--soon"><i></i>በቅርብ ይጀምራል</span>
                     </a>
                     <div class="course-card__body">
@@ -131,15 +131,15 @@
                             </div>
                             <span class="course-progress"><i style="width: 45%"></i></span>
                         </div>
-                        <a class="course-card__button" href="course-detail.php?id=3">ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a>
+                        <a class="course-card__button" href="course-detail.php?id=3">ዝርዝር ይመልከቱ <span>→</span></a>
                     </div>
                 </article>
 
                 <article class="course-card" data-status="open" data-instructor="መምህር ሄኖክ አስማረ">
-                    <a class="course-card__image-link" href="course-detail.php?id=4" aria-label="የግዕዝ ቋንቋ መሠረታዊ ትምህርት ኮርስ ይመልከቱ">
+                    <a class="course-card__image-link" href="course-detail.php?id=4">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-4.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
                         <span class="course-status course-status--open"><i></i>ምዝገባ ክፍት</span>
                     </a>
                     <div class="course-card__body">
@@ -154,15 +154,15 @@
                             </div>
                             <span class="course-progress"><i style="width: 39%"></i></span>
                         </div>
-                        <a class="course-card__button" href="course-detail.php?id=4">ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a>
+                        <a class="course-card__button" href="course-detail.php?id=4">ዝርዝር ይመልከቱ <span>→</span></a>
                     </div>
                 </article>
 
                 <article class="course-card" data-status="closed" data-instructor="መምህር ሜሮን አባተ">
-                    <a class="course-card__image-link" href="course-detail.php?id=5" aria-label="ሥነ ምግባርና ክርስቲያናዊ ሕይወት ኮርስ ይመልከቱ">
+                    <a class="course-card__image-link" href="course-detail.php?id=5">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-5.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
                         <span class="course-status course-status--closed"><i></i>ምዝገባ ተዘግቷል</span>
                     </a>
                     <div class="course-card__body">
@@ -177,15 +177,15 @@
                             </div>
                             <span class="course-progress"><i class="course-progress__closed" style="width: 100%"></i></span>
                         </div>
-                        <a class="course-card__button" href="course-detail.php?id=5">ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a>
+                        <a class="course-card__button" href="course-detail.php?id=5">ዝርዝር ይመልከቱ <span>→</span></a>
                     </div>
                 </article>
 
                 <article class="course-card" data-status="ongoing" data-instructor="መምህር ዮሐንስ በላይ">
-                    <a class="course-card__image-link" href="course-detail.php?id=6" aria-label="ዘወትር ጸሎትና ሥርዓተ ኪዳን ኮርስ ይመልከቱ">
+                    <a class="course-card__image-link" href="course-detail.php?id=6">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-6.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
                         <span class="course-status course-status--ongoing"><i></i>በመካሄድ ላይ</span>
                     </a>
                     <div class="course-card__body">
@@ -200,15 +200,15 @@
                             </div>
                             <span class="course-progress"><i class="course-progress__nearly-full" style="width: 95%"></i></span>
                         </div>
-                        <a class="course-card__button" href="course-detail.php?id=6">ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a>
+                        <a class="course-card__button" href="course-detail.php?id=6">ዝርዝር ይመልከቱ <span>→</span></a>
                     </div>
                 </article>
 
                 <article class="course-card" data-status="soon" data-instructor="መምህር ገብረ መስቀል ደሴ">
-                    <a class="course-card__image-link" href="course-detail.php?id=7" aria-label="የአብነት ትምህርት መግቢያ ኮርስ ይመልከቱ">
+                    <a class="course-card__image-link" href="course-detail.php?id=7">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-7.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
                         <span class="course-status course-status--soon"><i></i>በቅርብ ይጀምራል</span>
                     </a>
                     <div class="course-card__body">
@@ -223,15 +223,15 @@
                             </div>
                             <span class="course-progress"><i style="width: 20%"></i></span>
                         </div>
-                        <a class="course-card__button" href="course-detail.php?id=7">ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a>
+                        <a class="course-card__button" href="course-detail.php?id=7">ዝርዝር ይመልከቱ <span>→</span></a>
                     </div>
                 </article>
 
                 <article class="course-card" data-status="closed" data-instructor="መምህር ዳዊት ተስፋዬ">
-                    <a class="course-card__image-link" href="course-detail.php?id=8" aria-label="የአገልግሎት አመራር ሥልጠና ኮርስ ይመልከቱ">
+                    <a class="course-card__image-link" href="course-detail.php?id=8">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-8.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
                         <span class="course-status course-status--closed"><i></i>ምዝገባ ተዘግቷል</span>
                     </a>
                     <div class="course-card__body">
@@ -246,15 +246,15 @@
                             </div>
                             <span class="course-progress"><i class="course-progress__closed" style="width: 100%"></i></span>
                         </div>
-                        <a class="course-card__button" href="course-detail.php?id=8">ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a>
+                        <a class="course-card__button" href="course-detail.php?id=8">ዝርዝር ይመልከቱ <span>→</span></a>
                     </div>
                 </article>
 
                 <article class="course-card" data-status="open" data-instructor="መዘምራን ኤልሳቤጥ ታደሰ">
-                    <a class="course-card__image-link" href="course-detail.php?id=9" aria-label="የመዝሙርና ዜማ ሥልጠና ኮርስ ይመልከቱ">
+                    <a class="course-card__image-link" href="course-detail.php?id=9">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-9.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
                         <span class="course-status course-status--open"><i></i>ምዝገባ ክፍት</span>
                     </a>
                     <div class="course-card__body">
@@ -269,7 +269,7 @@
                             </div>
                             <span class="course-progress"><i style="width: 63%"></i></span>
                         </div>
-                        <a class="course-card__button" href="course-detail.php?id=9">ዝርዝር ይመልከቱ <span aria-hidden="true">→</span></a>
+                        <a class="course-card__button" href="course-detail.php?id=9">ዝርዝር ይመልከቱ <span>→</span></a>
                     </div>
                 </article>
             </div>

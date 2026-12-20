@@ -1,3 +1,4 @@
+<?php $newsData = require __DIR__ . '/data/news.php'; ?>
 <?php $courseData = require __DIR__ . "/data/courses.php"; ?>
 <?php require_once __DIR__ . "/utils/icons.php"; ?>
 <!doctype html>
@@ -261,7 +262,7 @@
         </div>
 
         <div class="course-grid">
-          <?php foreach ($courseData['featured'] as $course): ?>
+          <?php foreach (array_slice($courseData, 0, 6) as $course): ?>
                 <?php include __DIR__ . "/components/course-card.php"; ?>
             <?php endforeach; ?>
         </div>
@@ -359,78 +360,9 @@
         </div>
 
         <div class="news-grid">
-          <article class="news-card">
-            <a
-              class="news-card__image-link"
-              href="pages/news.php"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1648301033733-44554c74ec50?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
-                alt=""
-                loading="lazy"
-              />
-              <span class="news-card__tag">አገልግሎት</span>
-            </a>
-            <div class="news-card__body">
-              <time class="news-card__date">መስከረም 28, 2017</time>
-              <h3>ለአዲስ ገቢ ተማሪዎች የአቀባበል መርሐ ግብር ተካሄደ</h3>
-              <p>
-                አዲስ ገቢ ተማሪዎች ከግቢ ጉባኤው አገልግሎቶችና ከቤተሰብ አደረጃጀት ጋር የተዋወቁበት ደማቅ ዝግጅት።
-              </p>
-              <a class="news-card__read-more" href="pages/news.php"
-                >ተጨማሪ ያንብቡ <span>→</span></a
-              >
-            </div>
-          </article>
-
-          <article class="news-card">
-            <a
-              class="news-card__image-link"
-              href="pages/news.php"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1542006383803-533e12bdc13b?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
-                alt=""
-                loading="lazy"
-              />
-              <span class="news-card__tag">ጉባኤ</span>
-            </a>
-            <div class="news-card__body">
-              <time class="news-card__date">ጥቅምት 5, 2017</time>
-              <h3>ዓመታዊ የጸሎትና የንስሐ ጉባኤ ይካሄዳል</h3>
-              <p>
-                በታላላቅ መምህራን የሚሰጡ ትምህርቶች፣ የንስሐ አባቶች አገልግሎትና የቅዳሴ ሥርዓት የሚኖሩበት የሦስት
-                ቀናት ጉባኤ።
-              </p>
-              <a class="news-card__read-more" href="pages/news.php"
-                >ተጨማሪ ያንብቡ <span>→</span></a
-              >
-            </div>
-          </article>
-
-          <article class="news-card">
-            <a
-              class="news-card__image-link"
-              href="pages/news.php"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1703292227601-d57b5b845c14?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
-                alt=""
-                loading="lazy"
-              />
-              <span class="news-card__tag">ትምህርት</span>
-            </a>
-            <div class="news-card__body">
-              <time class="news-card__date">ጥቅምት 12, 2017</time>
-              <h3>የግቢ ጉባኤው ቤተ መጻሕፍት ከ500 በላይ አዳዲስ መጻሕፍት ተበረከቱለት</h3>
-              <p>
-                በበጎ አድራጊ ምእመናን የተበረከቱ የሃይማኖት፣ የታሪክና የግዕዝ መጻሕፍት ለተማሪዎች ክፍት ሆነዋል።
-              </p>
-              <a class="news-card__read-more" href="pages/news.php"
-                >ተጨማሪ ያንብቡ <span>→</span></a
-              >
-            </div>
-          </article>
+          <?php $newsStyle = 'home'; foreach (array_slice($newsData, 0, 3) as $news): ?>
+            <?php include __DIR__ . '/components/news-card.php'; ?>
+          <?php endforeach; ?>
         </div>
       </section>
     </main>

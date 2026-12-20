@@ -68,7 +68,7 @@
 
             <div class="course-grid" id="course-grid">
 
-                <?php foreach ($courseData['courses'] as $course): ?>
+                <?php foreach ($courseData as $course): ?>
                 <?php include __DIR__ . "/../components/course-card.php"; ?>
             <?php endforeach; ?>
             </div>

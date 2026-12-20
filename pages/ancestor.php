@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . "/../utils/icons.php"; ?>
 <!DOCTYPE html>
 <html lang="am">
 <head>
@@ -39,7 +40,7 @@
 
         <div class="banner-meta">
           <span class="banner-icon">
-            <svg viewBox="0 0 24 24"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
+            <?= getIcon("family-crown") ?>
           </span>
           <span>8 ቤተሰቦች</span>
           <span class="dot">•</span>
@@ -53,35 +54,35 @@
       <div class="container">
         <div class="tabs-inner">
           <a href="ancestor.php?id=negestat" class="tab active">
-            <svg viewBox="0 0 24 24"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
+            <?= getIcon("family-crown") ?>
             ቤተ ነገስታት
           </a>
           <a href="ancestor.php?id=kidusan-enist" class="tab">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5V9M7.5 12H9m7.5 0H15m-3 7.5V15"/></svg>
+            <?= getIcon("target") ?>
             ቤተ ቅዱሳን እንስት
           </a>
           <a href="ancestor.php?id=hawaryat" class="tab">
-            <svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+            <?= getIcon("open-book") ?>
             ቤተ ሐዋርያት
           </a>
           <a href="ancestor.php?id=semaetat" class="tab">
-            <svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+            <?= getIcon("shield-outline") ?>
             ቤተ ሰማዕታት
           </a>
           <a href="ancestor.php?id=melaekt" class="tab">
-            <svg viewBox="0 0 24 24"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg>
+            <?= getIcon("scroll") ?>
             ቤተ መላዕክት
           </a>
           <a href="ancestor.php?id=tsadkan" class="tab">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <?= getIcon("sun-outline") ?>
             ቤተ ጻድቃን
           </a>
           <a href="ancestor.php?id=nebiyat" class="tab">
-            <svg viewBox="0 0 24 24"><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg>
+            <?= getIcon("scroll-book") ?>
             ቤተ ነቢያት
           </a>
           <a href="ancestor.php?id=likawunt" class="tab">
-            <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <?= getIcon("music-notes") ?>
             ቤተ ሊቃውንት
           </a>
         </div>
@@ -104,7 +105,7 @@
                     <span class="m c1">ሰላ</span><span class="m c2">ቤት</span><span class="m c3">ዮና</span><span class="m c4">ዮሴ</span>
                   </span>
                   <span class="count">
-                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <?= getIcon("members") ?>
                     13 አባላት
                   </span>
                 </div>
@@ -123,7 +124,7 @@
                     <span class="m c2">ሕይ</span><span class="m c3">ሊዲ</span><span class="m c1">ኪዳ</span><span class="m c4">ሩት</span>
                   </span>
                   <span class="count">
-                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <?= getIcon("members") ?>
                     8 አባላት
                   </span>
                 </div>
@@ -142,7 +143,7 @@
                     <span class="m c3">አበ</span><span class="m c1">ሜሮ</span><span class="m c4">ናት</span><span class="m c2">ሐና</span>
                   </span>
                   <span class="count">
-                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <?= getIcon("members") ?>
                     10 አባላት
                   </span>
                 </div>
@@ -161,7 +162,7 @@
                     <span class="m c4">ዳዊ</span><span class="m c2">ኤደ</span><span class="m c1">ቃል</span><span class="m c3">ማር</span>
                   </span>
                   <span class="count">
-                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <?= getIcon("members") ?>
                     12 አባላት
                   </span>
                 </div>
@@ -181,7 +182,7 @@
                     <span class="m c1">ሰላ</span><span class="m c3">ቤት</span><span class="m c2">ዮና</span><span class="m c4">ዮሴ</span>
                   </span>
                   <span class="count">
-                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <?= getIcon("members") ?>
                     12 አባላት
                   </span>
                 </div>
@@ -200,7 +201,7 @@
                     <span class="m c2">ሕይ</span><span class="m c1">ሊዲ</span><span class="m c4">ኪዳ</span><span class="m c3">ሩት</span>
                   </span>
                   <span class="count">
-                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <?= getIcon("members") ?>
                     13 አባላት
                   </span>
                 </div>
@@ -219,7 +220,7 @@
                     <span class="m c3">አበ</span><span class="m c4">ሜሮ</span><span class="m c2">ናት</span><span class="m c1">ሐና</span>
                   </span>
                   <span class="count">
-                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <?= getIcon("members") ?>
                     11 አባላት
                   </span>
                 </div>
@@ -238,7 +239,7 @@
                     <span class="m c4">ዳዊ</span><span class="m c1">ኤደ</span><span class="m c3">ቃል</span><span class="m c2">ማር</span>
                   </span>
                   <span class="count">
-                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <?= getIcon("members") ?>
                     11 አባላት
                   </span>
                 </div>

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . "/../utils/icons.php"; ?>
 <!DOCTYPE html>
 <html lang="am">
 <head>
@@ -53,7 +54,7 @@
                 </div>
 
                 <div class="search">
-                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <?= getIcon("search") ?>
                     <label class="visually-hidden" for="course-search">ኮርስ ፈልግ</label>
                     <input id="course-search" type="search" placeholder="ኮርስ ፈልግ..." autocomplete="off">
                 </div>
@@ -70,18 +71,18 @@
                     <a class="course-card__image-link" href="course-detail.php?id=1">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-1.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><?= getIcon("course-cross") ?></span>
                         <span class="course-status course-status--open"><i></i>ምዝገባ ክፍት</span>
                     </a>
                     <div class="course-card__body">
                         <h3>ሃይማኖተ አበው መግቢያ</h3>
                         <p>የቤተ ክርስቲያናችንን መሠረተ እምነት ከአበው ትምህርት ጋር በማያያዝ የሚያስተምር መሠረታዊ ኮርስ።</p>
                         <div class="course-card__facts">
-                            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>8 ሳምንታት</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>ቅዳሜ ከሰዓት</span>
+                            <span><?= getIcon("course-clock") ?>8 ሳምንታት</span><span><?= getIcon("course-calendar") ?>ቅዳሜ ከሰዓት</span>
                         </div>
                         <div class="course-card__enrollment">
                             <div>
-                                <span><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg><b>45/60</b> ተማሪዎች</span><small>75%</small>
+                                <span><?= getIcon("course-users") ?><b>45/60</b> ተማሪዎች</span><small>75%</small>
                             </div>
                             <span class="course-progress"><i style="width: 75%"></i></span>
                         </div>
@@ -93,18 +94,18 @@
                     <a class="course-card__image-link" href="course-detail.php?id=2">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-2.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><?= getIcon("course-cross") ?></span>
                         <span class="course-status course-status--ongoing"><i></i>በመካሄድ ላይ</span>
                     </a>
                     <div class="course-card__body">
                         <h3>ቅዱሳት መጻሕፍት ጥናት፦ የማቴዎስ ወንጌል</h3>
                         <p>የማቴዎስ ወንጌልን ምዕራፍ በምዕራፍ ከትርጓሜ ጋር የምንማርበት ሳምንታዊ ጥናት።</p>
                         <div class="course-card__facts">
-                            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>10 ሳምንታት</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>እሑድ ጠዋት</span>
+                            <span><?= getIcon("course-clock") ?>10 ሳምንታት</span><span><?= getIcon("course-calendar") ?>እሑድ ጠዋት</span>
                         </div>
                         <div class="course-card__enrollment">
                             <div>
-                                <span><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg><b>38/50</b> ተማሪዎች</span><small>76%</small>
+                                <span><?= getIcon("course-users") ?><b>38/50</b> ተማሪዎች</span><small>76%</small>
                             </div>
                             <span class="course-progress"><i style="width: 76%"></i></span>
                         </div>
@@ -116,18 +117,18 @@
                     <a class="course-card__image-link" href="course-detail.php?id=3">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-3.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><?= getIcon("course-cross") ?></span>
                         <span class="course-status course-status--soon"><i></i>በቅርብ ይጀምራል</span>
                     </a>
                     <div class="course-card__body">
                         <h3>የቤተ ክርስቲያን ታሪክ</h3>
                         <p>ከሐዋርያት ዘመን እስከ ኢትዮጵያ ክርስትና መስፋፋት ድረስ ያለውን ታሪክ በአጭሩ የሚቃኝ ኮርስ።</p>
                         <div class="course-card__facts">
-                            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>6 ሳምንታት</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>ረቡዕ ማታ</span>
+                            <span><?= getIcon("course-clock") ?>6 ሳምንታት</span><span><?= getIcon("course-calendar") ?>ረቡዕ ማታ</span>
                         </div>
                         <div class="course-card__enrollment">
                             <div>
-                                <span><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg><b>18/40</b> ተማሪዎች</span><small>45%</small>
+                                <span><?= getIcon("course-users") ?><b>18/40</b> ተማሪዎች</span><small>45%</small>
                             </div>
                             <span class="course-progress"><i style="width: 45%"></i></span>
                         </div>
@@ -139,18 +140,18 @@
                     <a class="course-card__image-link" href="course-detail.php?id=4">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-4.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><?= getIcon("course-cross") ?></span>
                         <span class="course-status course-status--open"><i></i>ምዝገባ ክፍት</span>
                     </a>
                     <div class="course-card__body">
                         <h3>የግዕዝ ቋንቋ መሠረታዊ ትምህርት</h3>
                         <p>ፊደል ከመቁጠር ጀምሮ ቀላል ዐረፍተ ነገሮችን እስከ ማንበብና መጻፍ ድረስ ደረጃ በደረጃ ይማራሉ።</p>
                         <div class="course-card__facts">
-                            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>12 ሳምንታት</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>ቅዳሜ ጠዋት</span>
+                            <span><?= getIcon("course-clock") ?>12 ሳምንታት</span><span><?= getIcon("course-calendar") ?>ቅዳሜ ጠዋት</span>
                         </div>
                         <div class="course-card__enrollment">
                             <div>
-                                <span><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg><b>31/80</b> ተማሪዎች</span><small>39%</small>
+                                <span><?= getIcon("course-users") ?><b>31/80</b> ተማሪዎች</span><small>39%</small>
                             </div>
                             <span class="course-progress"><i style="width: 39%"></i></span>
                         </div>
@@ -162,18 +163,18 @@
                     <a class="course-card__image-link" href="course-detail.php?id=5">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-5.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><?= getIcon("course-cross") ?></span>
                         <span class="course-status course-status--closed"><i></i>ምዝገባ ተዘግቷል</span>
                     </a>
                     <div class="course-card__body">
                         <h3>ሥነ ምግባርና ክርስቲያናዊ ሕይወት</h3>
                         <p>በተማሪ ሕይወት ውስጥ ክርስቲያናዊ ምግባርን እንዴት መኖር እንደሚቻል የሚያስተምር ኮርስ።</p>
                         <div class="course-card__facts">
-                            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>6 ሳምንታት</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>ሰኞ ማታ</span>
+                            <span><?= getIcon("course-clock") ?>6 ሳምንታት</span><span><?= getIcon("course-calendar") ?>ሰኞ ማታ</span>
                         </div>
                         <div class="course-card__enrollment">
                             <div>
-                                <span><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg><b>25/25</b> ተማሪዎች</span><small>100%</small>
+                                <span><?= getIcon("course-users") ?><b>25/25</b> ተማሪዎች</span><small>100%</small>
                             </div>
                             <span class="course-progress"><i class="course-progress__closed" style="width: 100%"></i></span>
                         </div>
@@ -185,18 +186,18 @@
                     <a class="course-card__image-link" href="course-detail.php?id=6">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-6.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><?= getIcon("course-cross") ?></span>
                         <span class="course-status course-status--ongoing"><i></i>በመካሄድ ላይ</span>
                     </a>
                     <div class="course-card__body">
                         <h3>ዘወትር ጸሎትና ሥርዓተ ኪዳን</h3>
                         <p>የዕለት ጸሎት አደራረስንና የኪዳን ሥርዓትን ትርጉም በመረዳት የምንማርበት ኮርስ።</p>
                         <div class="course-card__facts">
-                            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>14 ሳምንታት</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>ዘወትር ማለዳ</span>
+                            <span><?= getIcon("course-clock") ?>14 ሳምንታት</span><span><?= getIcon("course-calendar") ?>ዘወትር ማለዳ</span>
                         </div>
                         <div class="course-card__enrollment">
                             <div>
-                                <span><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg><b>52/55</b> ተማሪዎች</span><small>95%</small>
+                                <span><?= getIcon("course-users") ?><b>52/55</b> ተማሪዎች</span><small>95%</small>
                             </div>
                             <span class="course-progress"><i class="course-progress__nearly-full" style="width: 95%"></i></span>
                         </div>
@@ -208,18 +209,18 @@
                     <a class="course-card__image-link" href="course-detail.php?id=7">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-7.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><?= getIcon("course-cross") ?></span>
                         <span class="course-status course-status--soon"><i></i>በቅርብ ይጀምራል</span>
                     </a>
                     <div class="course-card__body">
                         <h3>የአብነት ትምህርት መግቢያ</h3>
                         <p>የቤተ ክርስቲያን የአብነት ትምህርት ቤቶችን አወቃቀርና የትምህርት ዘርፎችን የሚያስተዋውቅ ኮርስ።</p>
                         <div class="course-card__facts">
-                            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>9 ሳምንታት</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>ዓርብ ከሰዓት</span>
+                            <span><?= getIcon("course-clock") ?>9 ሳምንታት</span><span><?= getIcon("course-calendar") ?>ዓርብ ከሰዓት</span>
                         </div>
                         <div class="course-card__enrollment">
                             <div>
-                                <span><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg><b>12/60</b> ተማሪዎች</span><small>20%</small>
+                                <span><?= getIcon("course-users") ?><b>12/60</b> ተማሪዎች</span><small>20%</small>
                             </div>
                             <span class="course-progress"><i style="width: 20%"></i></span>
                         </div>
@@ -231,18 +232,18 @@
                     <a class="course-card__image-link" href="course-detail.php?id=8">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-8.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><?= getIcon("course-cross") ?></span>
                         <span class="course-status course-status--closed"><i></i>ምዝገባ ተዘግቷል</span>
                     </a>
                     <div class="course-card__body">
                         <h3>የአገልግሎት አመራር ሥልጠና</h3>
                         <p>በግቢ ጉባኤ አገልግሎት ለሚሳተፉ ወንድሞችና እህቶች የአመራርና የቡድን ሥራ ክህሎት ሥልጠና።</p>
                         <div class="course-card__facts">
-                            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>4 ሳምንታት</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>ቅዳሜ ማታ</span>
+                            <span><?= getIcon("course-clock") ?>4 ሳምንታት</span><span><?= getIcon("course-calendar") ?>ቅዳሜ ማታ</span>
                         </div>
                         <div class="course-card__enrollment">
                             <div>
-                                <span><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg><b>70/70</b> ተማሪዎች</span><small>100%</small>
+                                <span><?= getIcon("course-users") ?><b>70/70</b> ተማሪዎች</span><small>100%</small>
                             </div>
                             <span class="course-progress"><i class="course-progress__closed" style="width: 100%"></i></span>
                         </div>
@@ -254,18 +255,18 @@
                     <a class="course-card__image-link" href="course-detail.php?id=9">
                         <!-- Placeholder. To add a picture, replace the span with:
                              <img src="../assets/images/course-9.jpg" alt="" loading="lazy"> -->
-                        <span class="course-card__placeholder"><svg class="course-card__placeholder-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6h8M8 18h8M6 8v8M18 8v8" /></svg></span>
+                        <span class="course-card__placeholder"><?= getIcon("course-cross") ?></span>
                         <span class="course-status course-status--open"><i></i>ምዝገባ ክፍት</span>
                     </a>
                     <div class="course-card__body">
                         <h3>የመዝሙርና ዜማ ሥልጠና</h3>
                         <p>የዜማ መሠረታዊ ምልክቶችን፣ የመዝሙር አቀራረብንና የመዘምራን ሥነ ሥርዓትን ይማሩ።</p>
                         <div class="course-card__facts">
-                            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>8 ሳምንታት</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>ሐሙስ ማታ</span>
+                            <span><?= getIcon("course-clock") ?>8 ሳምንታት</span><span><?= getIcon("course-calendar") ?>ሐሙስ ማታ</span>
                         </div>
                         <div class="course-card__enrollment">
                             <div>
-                                <span><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg><b>22/35</b> ተማሪዎች</span><small>63%</small>
+                                <span><?= getIcon("course-users") ?><b>22/35</b> ተማሪዎች</span><small>63%</small>
                             </div>
                             <span class="course-progress"><i style="width: 63%"></i></span>
                         </div>

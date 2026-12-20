@@ -38,7 +38,7 @@ The `design/` folder contains the Figma-generated React prototype. Treat it as t
 
 The team is building the interface incrementally with HTML, CSS, JavaScript, and PHP. Pages now use `.php` so shared headers and footers can be included. Existing placeholder pages remain available for the team to implement.
 
-The `components/` directory contains the shared public header and footer. The `data/` directory is reserved for PHP data as the team adds it. Admin screens remain planned placeholders.
+The `components/` directory contains the shared public header and footer. The `utils/icons.php` helper returns SVG markup through `getIcon("location")`. Load it with `require_once` before calling it. The landing, course, family, ancestor, news, and footer views use this helper for their inline icons. Add a named case in the helper when another icon is needed. The `data/` directory is reserved for PHP data as the team adds it. Admin screens remain planned placeholders.
 
 Run the site locally from the project folder with `php -S localhost:8000`, then open `http://localhost:8000`.
 
@@ -89,21 +89,34 @@ PolyCampus-Gibi-Gubaye/
 │   ├── students.php                  Student directory
 │   └── student-detail.php            Student details
 ├── data/                              Reserved for PHP data
-├── components/                          Shared header and footer
+├── components/                        Shared header and footer
+│   ├── header.php
+│   └── footer.php
+├── utils/                             Reusable helper functions
+│   └── icons.php                      Returns reusable SVG icons by name
+├── design/                            Figma design reference
 └── assets/
     ├── css/
-    │   ├── style.css                  Shared site styles and design tokens
-    │   ├── responsive.css              Responsive layout adjustments
+    │   ├── style.css                  Shared styles and design tokens
+    │   ├── header.css                 Header and navigation
+    │   ├── footer.css                 Footer
+    │   ├── home.css                   Landing page
+    │   ├── courses.css                Course pages
+    │   ├── family.css                 Family pages
+    │   ├── ancestor.css               Ancestor pages
+    │   ├── news.css                   News pages
+    │   ├── signup.css                 Account screens
+    │   ├── responsive.css             Responsive adjustments
     │   └── admin.css                  Admin interface styles
     ├── js/
-    │   ├── main.js                    Shared interface behavior and mobile navigation
-    │   ├── carousel.js                 Landing page carousel controls
-    │   ├── filter.js                   Course search and status filtering
-    │   ├── tabs.js                     Course detail tabs
-    │   ├── modal.js                    Dialog and modal behavior
-    │   └── admin.js                    Admin navigation, search, and accordion behavior
-    └── images/
-        └── logo-placeholder.svg        Temporary fellowship logo mark
+    │   ├── main.js                    Shared interface behavior
+    │   ├── header.js                  Header and mobile navigation
+    │   ├── carousel.js                Landing page carousel controls
+    │   ├── filter.js                  Course search and status filtering
+    │   ├── tabs.js                    Course detail tabs
+    │   ├── modal.js                   Dialog and modal behavior
+    │   └── admin.js                   Admin interface behavior
+    └── images/                        Site images and logo marks
 ```
 
 ## What belongs in the main sections

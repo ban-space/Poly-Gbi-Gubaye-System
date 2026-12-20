@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . "/../utils/icons.php"; ?>
 <!-- Build the news listing page with article cards and links to full stories. -->
 <!doctype html>
 <html lang="en">
@@ -18,46 +19,7 @@
   <body>
     <?php $activePage = "news.php"; $basePath = "../"; include __DIR__ . "/../components/header.php"; ?>
     <section class="page-banner">
-      <svg
-        class="decorative-cross"
-        viewBox="0 0 240 240"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <g
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M120 60 L180 120 L120 180 L60 120 Z" />
-          <circle cx="120" cy="120" r="12" />
-          <path d="M120 60 V20" />
-          <path d="M120 180 V220" />
-          <path d="M60 120 H20" />
-          <path d="M180 120 H220" />
-          <circle cx="120" cy="20" r="14" />
-          <circle cx="88" cy="42" r="11" />
-          <circle cx="152" cy="42" r="11" />
-          <circle cx="120" cy="220" r="14" />
-          <circle cx="88" cy="198" r="11" />
-          <circle cx="152" cy="198" r="11" />
-          <circle cx="20" cy="120" r="14" />
-          <circle cx="42" cy="88" r="11" />
-          <circle cx="42" cy="152" r="11" />
-          <circle cx="220" cy="120" r="14" />
-          <circle cx="198" cy="88" r="11" />
-          <circle cx="198" cy="152" r="11" />
-          <path d="M80 80 L65 65" />
-          <path d="M160 80 L175 65" />
-          <path d="M80 160 L65 175" />
-          <path d="M160 160 L175 175" />
-          <circle cx="60" cy="60" r="6" />
-          <circle cx="180" cy="60" r="6" />
-          <circle cx="60" cy="180" r="6" />
-          <circle cx="180" cy="180" r="6" />
-        </g>
-      </svg>
+      <?= getIcon("decorative-cross") ?>
       <div class="container">
         <div class="top-nav">
           <a href="../index.php">መነሻ</a><span>></span><span>ዜና</span>

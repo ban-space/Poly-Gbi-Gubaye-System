@@ -1,3 +1,7 @@
+<?php
+$ancestors = require __DIR__ . '/../data/ancestors.php';
+$currentId = $_GET['id'] ?? 'negestat';
+?>
 <?php require_once __DIR__ . "/../utils/icons.php"; ?>
 <!DOCTYPE html>
 <html lang="am">
@@ -53,38 +57,12 @@
     <nav class="ancestor-tabs">
       <div class="container">
         <div class="tabs-inner">
-          <a href="ancestor.php?id=negestat" class="tab active">
-            <?= getIcon("family-crown") ?>
-            ቤተ ነገስታት
-          </a>
-          <a href="ancestor.php?id=kidusan-enist" class="tab">
-            <?= getIcon("target") ?>
-            ቤተ ቅዱሳን እንስት
-          </a>
-          <a href="ancestor.php?id=hawaryat" class="tab">
-            <?= getIcon("open-book") ?>
-            ቤተ ሐዋርያት
-          </a>
-          <a href="ancestor.php?id=semaetat" class="tab">
-            <?= getIcon("shield-outline") ?>
-            ቤተ ሰማዕታት
-          </a>
-          <a href="ancestor.php?id=melaekt" class="tab">
-            <?= getIcon("scroll") ?>
-            ቤተ መላዕክት
-          </a>
-          <a href="ancestor.php?id=tsadkan" class="tab">
-            <?= getIcon("sun-outline") ?>
-            ቤተ ጻድቃን
-          </a>
-          <a href="ancestor.php?id=nebiyat" class="tab">
-            <?= getIcon("scroll-book") ?>
-            ቤተ ነቢያት
-          </a>
-          <a href="ancestor.php?id=likawunt" class="tab">
-            <?= getIcon("music-notes") ?>
-            ቤተ ሊቃውንት
-          </a>
+          <?php foreach ($ancestors as $ancestor): ?>
+            <a href="ancestor.php?id=<?= htmlspecialchars($ancestor['id']) ?>" class="tab<?= $ancestor['id'] === $currentId ? ' active' : '' ?>">
+              <?= getIcon($ancestor['icon']) ?>
+              <?= htmlspecialchars($ancestor['name']) ?>
+            </a>
+          <?php endforeach; ?>
         </div>
       </div>
     </nav>

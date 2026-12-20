@@ -90,12 +90,14 @@ PolyCampus-Gibi-Gubaye/
 │   └── student-detail.php            Student details
 ├── data/                              PHP data arrays
 │   ├── courses.php                    Shared course data
-│   └── news.php                       Shared news data
+│   ├── news.php                       Shared news data
+│   └── ancestors.php                  Ancestor names, images, tab icons and counts
 ├── components/                        Shared header and footer
 │   ├── header.php
 │   ├── footer.php
 │   ├── course-card.php                Reusable course card
-│   └── news-card.php                  Reusable news card
+│   ├── news-card.php                  Reusable news card
+│   └── ancestor-card.php              Reusable ancestor card
 ├── utils/                             Reusable helper functions
 │   └── icons.php                      Returns reusable SVG icons by name
 ├── design/                            Figma design reference
@@ -123,6 +125,8 @@ PolyCampus-Gibi-Gubaye/
     │   └── admin.js                   Admin interface behavior
     └── images/                        Site images and logo marks
 ```
+
+The family page uses `data/ancestors.php` for the eight ancestor cards. The ancestor page uses the same data for its tabs.
 
 ## What belongs in the main sections
 

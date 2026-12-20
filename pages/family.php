@@ -1,3 +1,4 @@
+<?php $ancestors = require __DIR__ . '/../data/ancestors.php'; ?>
 <?php require_once __DIR__ . "/../utils/icons.php"; ?>
 <!DOCTYPE html>
 <html lang="am">
@@ -55,124 +56,9 @@
         <ul class="ancestor-grid">
 
           <!-- 1. ቤተ ነገስታት -->
-          <li>
-            <a href="ancestor.php?id=negestat" class="ancestor-card">
-              <span class="ancestor-icon">
-                <?= getIcon("family-crown") ?>
-              </span>
-              <h2>ቤተ ነገስታት</h2>
-              <p class="ancestor-sub">ቅዱሳን ነገሥታት</p>
-              <div class="ancestor-stats">
-                <span class="chip">8 ቤተሰቦች</span>
-                <span class="members">90 አባላት</span>
-              </div>
-            </a>
-          </li>
-
-          <!-- 2. ቤተ ቅዱሳን እንስት -->
-          <li>
-            <a href="ancestor.php?id=kidusan-enist" class="ancestor-card">
-              <span class="ancestor-icon">
-                <?= getIcon("target") ?>
-              </span>
-              <h2>ቤተ ቅዱሳን እንስት</h2>
-              <p class="ancestor-sub">ቅዱሳት እንስት</p>
-              <div class="ancestor-stats">
-                <span class="chip">8 ቤተሰቦች</span>
-                <span class="members">96 አባላት</span>
-              </div>
-            </a>
-          </li>
-
-          <!-- 3. ቤተ ሐዋርያት -->
-          <li>
-            <a href="ancestor.php?id=hawaryat" class="ancestor-card">
-              <span class="ancestor-icon">
-                <?= getIcon("open-book") ?>
-              </span>
-              <h2>ቤተ ሐዋርያት</h2>
-              <p class="ancestor-sub">ቅዱሳን ሐዋርያት</p>
-              <div class="ancestor-stats">
-                <span class="chip">8 ቤተሰቦች</span>
-                <span class="members">96 አባላት</span>
-              </div>
-            </a>
-          </li>
-
-          <!-- 4. ቤተ ሰማዕታት -->
-          <li>
-            <a href="ancestor.php?id=semaetat" class="ancestor-card">
-              <span class="ancestor-icon">
-                <?= getIcon("shield-outline") ?>
-              </span>
-              <h2>ቤተ ሰማዕታት</h2>
-              <p class="ancestor-sub">ቅዱሳን ሰማዕታት</p>
-              <div class="ancestor-stats">
-                <span class="chip">8 ቤተሰቦች</span>
-                <span class="members">94 አባላት</span>
-              </div>
-            </a>
-          </li>
-
-          <!-- 5. ቤተ መላዕክት -->
-          <li>
-            <a href="ancestor.php?id=melaekt" class="ancestor-card">
-              <span class="ancestor-icon">
-                <?= getIcon("scroll") ?>
-              </span>
-              <h2>ቤተ መላዕክት</h2>
-              <p class="ancestor-sub">ቅዱሳን መላዕክት</p>
-              <div class="ancestor-stats">
-                <span class="chip">8 ቤተሰቦች</span>
-                <span class="members">95 አባላት</span>
-              </div>
-            </a>
-          </li>
-
-          <!-- 6. ቤተ ጻድቃን -->
-          <li>
-            <a href="ancestor.php?id=tsadkan" class="ancestor-card">
-              <span class="ancestor-icon">
-                <?= getIcon("sun-outline") ?>
-              </span>
-              <h2>ቤተ ጻድቃን</h2>
-              <p class="ancestor-sub">ቅዱሳን ጻድቃን</p>
-              <div class="ancestor-stats">
-                <span class="chip">8 ቤተሰቦች</span>
-                <span class="members">93 አባላት</span>
-              </div>
-            </a>
-          </li>
-
-          <!-- 7. ቤተ ነቢያት -->
-          <li>
-            <a href="ancestor.php?id=nebiyat" class="ancestor-card">
-              <span class="ancestor-icon">
-                <?= getIcon("scroll-book") ?>
-              </span>
-              <h2>ቤተ ነቢያት</h2>
-              <p class="ancestor-sub">ቅዱሳን ነቢያት</p>
-              <div class="ancestor-stats">
-                <span class="chip">8 ቤተሰቦች</span>
-                <span class="members">92 አባላት</span>
-              </div>
-            </a>
-          </li>
-
-          <!-- 8. ቤተ ሊቃውንት -->
-          <li>
-            <a href="ancestor.php?id=likawunt" class="ancestor-card">
-              <span class="ancestor-icon">
-                <?= getIcon("music-notes") ?>
-              </span>
-              <h2>ቤተ ሊቃውንት</h2>
-              <p class="ancestor-sub">ቅዱሳን ሊቃውንት</p>
-              <div class="ancestor-stats">
-                <span class="chip">8 ቤተሰቦች</span>
-                <span class="members">92 አባላት</span>
-              </div>
-            </a>
-          </li>
+          <?php foreach ($ancestors as $ancestor): ?>
+          <?php include __DIR__ . '/../components/ancestor-card.php'; ?>
+          <?php endforeach; ?>
 
         </ul>
       </div>

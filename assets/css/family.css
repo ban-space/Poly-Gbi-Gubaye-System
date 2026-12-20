@@ -107,15 +107,6 @@ body.family-page {
     color: var(--muted);
 }
 
-.tree-root::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    width: 2px;
-    height: 28px;
-    background: rgb(26 35 126 / 20%);
-}
 
 .ancestor-grid {
     margin: 28px 0 0;
@@ -155,25 +146,13 @@ body.family-page {
     outline-offset: 2px;
 }
 
-.ancestor-icon {
+.ancestor-image {
     width: 64px;
     height: 64px;
     margin-bottom: 14px;
     border-radius: 50%;
-    background: var(--royal-800);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 6px 14px rgb(26 35 126 / 30%);
-}
-
-.ancestor-icon svg {
-    width: 28px;
-    height: 28px;
-    fill: none;
-    stroke: var(--gold-500);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    object-fit: cover;
+    box-shadow: 0 6px 14px rgb(26 35 126 / 20%);
 }
 
 .ancestor-card h2 {

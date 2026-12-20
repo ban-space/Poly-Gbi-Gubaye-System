@@ -38,7 +38,7 @@ The `design/` folder contains the Figma-generated React prototype. Treat it as t
 
 The team is building the interface incrementally with HTML, CSS, JavaScript, and PHP. Pages now use `.php` so shared headers and footers can be included. Existing placeholder pages remain available for the team to implement.
 
-The `components/` directory contains the shared public header and footer. The `utils/icons.php` helper returns SVG markup through `getIcon("location")`. Load it with `require_once` before calling it. The landing, course, family, ancestor, news, and footer views use this helper for their inline icons. Add a named case in the helper when another icon is needed. The `data/` directory is reserved for PHP data as the team adds it. Admin screens remain planned placeholders.
+The `components/` directory contains the shared public header and footer. The `utils/icons.php` helper returns SVG markup through `getIcon("location")`. Load it with `require_once` before calling it. The landing, course, family, ancestor, news, and footer views use this helper for their inline icons. Add a named case in the helper when another icon is needed. The `data/courses.php` file holds the featured and catalog course arrays. Both pages loop over their array and include `components/course-card.php` with a `$course` value. Admin screens remain planned placeholders.
 
 Run the site locally from the project folder with `php -S localhost:8000`, then open `http://localhost:8000`.
 
@@ -88,10 +88,12 @@ PolyCampus-Gibi-Gubaye/
 │   ├── families.php                  Family management
 │   ├── students.php                  Student directory
 │   └── student-detail.php            Student details
-├── data/                              Reserved for PHP data
+├── data/                              PHP data arrays
+│   └── courses.php                    Featured and catalog course data
 ├── components/                        Shared header and footer
 │   ├── header.php
-│   └── footer.php
+│   ├── footer.php
+│   └── course-card.php                Reusable course card
 ├── utils/                             Reusable helper functions
 │   └── icons.php                      Returns reusable SVG icons by name
 ├── design/                            Figma design reference

@@ -1,22 +1,6 @@
 // Change the featured news slide and keep the landing header readable.
 
 const heroCarousel = document.querySelector("[data-hero-carousel]");
-const landingHeader = document.querySelector(".site-header--over-hero");
-
-if (landingHeader) {
-    const updateHeaderStyle = () => {
-        landingHeader.classList.toggle("site-header--scrolled", window.scrollY > 40);
-    };
-
-    updateHeaderStyle();
-    window.addEventListener("scroll", updateHeaderStyle, { passive: true });
-
-    const mobileMenu = landingHeader.querySelector(".mobile-navigation");
-    mobileMenu?.addEventListener("toggle", () => {
-        landingHeader.classList.toggle("site-header--menu-open", mobileMenu.open);
-    });
-}
-
 if (heroCarousel) {
     const heroSlides = [...heroCarousel.querySelectorAll("[data-hero-slide]")];
     const slideIndicators = [...heroCarousel.querySelectorAll("[data-hero-go]")];

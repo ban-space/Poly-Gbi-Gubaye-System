@@ -10,58 +10,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Shared styles + page styles (same stack as family.html) -->
+  <!-- Shared styles + page styles (same stack as family.php) -->
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/header.css">
   <link rel="stylesheet" href="../assets/css/family.css">
   <link rel="stylesheet" href="../assets/css/footer.css">
+    <script src="../assets/js/header.js" defer></script>
 </head>
 <body class="family-page">
 
   <!-- ============ HEADER ============ -->
-  <header class="site-header site-header--over-hero">
-    <div class="container site-header__inner">
-      <a class="site-brand" href="../index.html" aria-label="የፖሊ ግቢ ጉባኤ መነሻ">
-        <img class="site-brand__mark" src="../assets/images/logo-mark.svg" alt="" width="40" height="40">
-        <span class="site-brand__words">
-          <span class="site-brand__name">ፖሊ ግቢ ጉባኤ</span>
-          <span class="site-brand__subtitle">ኢ.ኦ.ተ.ቤ.ክ · ፖሊ ካምፓስ</span>
-        </span>
-      </a>
-
-      <nav class="site-navigation" aria-label="ዋና ማውጫ">
-        <ul class="site-navigation__links">
-          <li><a href="../index.html">መነሻ</a></li>
-          <li><a href="courses.html">ኮርሶች</a></li>
-          <li><a href="news.html">ዜና</a></li>
-          <li><a href="family.html" aria-current="page">ቤተሰብ</a></li>
-        </ul>
-      </nav>
-
-      <div class="site-header__actions">
-        <a class="header-button header-button--quiet" href="login.html">ግባ</a>
-        <a class="header-button header-button--primary" href="signup.html">ተመዝገብ</a>
-      </div>
-
-      <details class="mobile-navigation">
-        <summary class="mobile-navigation__button" aria-label="ማውጫውን ክፈት">
-          <span></span><span></span><span></span>
-        </summary>
-        <nav class="mobile-navigation__panel" aria-label="የሞባይል ማውጫ">
-          <ul>
-            <li><a href="../index.html">መነሻ</a></li>
-            <li><a href="courses.html">ኮርሶች</a></li>
-            <li><a href="news.html">ዜና</a></li>
-            <li><a href="family.html" aria-current="page">ቤተሰብ</a></li>
-            <li class="mobile-navigation__actions">
-              <a class="header-button header-button--quiet" href="login.html">ግባ</a>
-              <a class="header-button header-button--primary" href="signup.html">ተመዝገብ</a>
-            </li>
-          </ul>
-        </nav>
-      </details>
-    </div>
-  </header>
+  <?php $activePage = "ancestor.php"; $basePath = "../"; include __DIR__ . "/../components/header.php"; ?>
 
   <main id="main-content">
     <!-- ============ PAGE BANNER ============ -->
@@ -69,8 +28,8 @@
       <div class="container">
         <nav class="breadcrumb" aria-label="የገጽ መንገድ">
           <ol>
-            <li><a href="../index.html">መነሻ</a></li>
-            <li><a href="family.html">ቤተሰብ</a></li>
+            <li><a href="../index.php">መነሻ</a></li>
+            <li><a href="family.php">ቤተሰብ</a></li>
             <li aria-current="page">ቤተ ነገስታት</li>
           </ol>
         </nav>
@@ -93,35 +52,35 @@
     <nav class="ancestor-tabs" aria-label="አያቶች">
       <div class="container">
         <div class="tabs-inner">
-          <a href="ancestor.html?id=negestat" class="tab active" aria-current="page">
+          <a href="ancestor.php?id=negestat" class="tab active" aria-current="page">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
             ቤተ ነገስታት
           </a>
-          <a href="ancestor.html?id=kidusan-enist" class="tab">
+          <a href="ancestor.php?id=kidusan-enist" class="tab">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5V9M7.5 12H9m7.5 0H15m-3 7.5V15"/></svg>
             ቤተ ቅዱሳን እንስት
           </a>
-          <a href="ancestor.html?id=hawaryat" class="tab">
+          <a href="ancestor.php?id=hawaryat" class="tab">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
             ቤተ ሐዋርያት
           </a>
-          <a href="ancestor.html?id=semaetat" class="tab">
+          <a href="ancestor.php?id=semaetat" class="tab">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
             ቤተ ሰማዕታት
           </a>
-          <a href="ancestor.html?id=melaekt" class="tab">
+          <a href="ancestor.php?id=melaekt" class="tab">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg>
             ቤተ መላዕክት
           </a>
-          <a href="ancestor.html?id=tsadkan" class="tab">
+          <a href="ancestor.php?id=tsadkan" class="tab">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             ቤተ ጻድቃን
           </a>
-          <a href="ancestor.html?id=nebiyat" class="tab">
+          <a href="ancestor.php?id=nebiyat" class="tab">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg>
             ቤተ ነቢያት
           </a>
-          <a href="ancestor.html?id=likawunt" class="tab">
+          <a href="ancestor.php?id=likawunt" class="tab">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
             ቤተ ሊቃውንት
           </a>
@@ -135,7 +94,7 @@
         <ul class="family-grid">
 
           <li>
-            <a href="family-detail.html?id=lalibela" class="family-card">
+            <a href="family-detail.php?id=lalibela" class="family-card">
               <div class="family-photo photo-1"><h2>ቤተ ቅዱስ ላሊበላ</h2></div>
               <div class="family-body">
                 <p class="parent"><span class="avatar">ሳ</span><span class="role">አባት፦</span> ሳሙኤል ኃይሉ</p>
@@ -154,7 +113,7 @@
           </li>
 
           <li>
-            <a href="family-detail.html?id=atse-kaleb" class="family-card">
+            <a href="family-detail.php?id=atse-kaleb" class="family-card">
               <div class="family-photo photo-2"><h2>ቤተ አፄ ካሌብ</h2></div>
               <div class="family-body">
                 <p class="parent"><span class="avatar">አ</span><span class="role">አባት፦</span> አማኑኤል ሙሉጌታ</p>
@@ -173,7 +132,7 @@
           </li>
 
           <li>
-            <a href="family-detail.html?id=gebre-meskel" class="family-card">
+            <a href="family-detail.php?id=gebre-meskel" class="family-card">
               <div class="family-photo photo-3"><h2>ቤተ ቅዱስ ገብረ መስቀል</h2></div>
               <div class="family-body">
                 <p class="parent"><span class="avatar">ዮ</span><span class="role">አባት፦</span> ዮናስ ወልደ ማርያም</p>
@@ -192,7 +151,7 @@
           </li>
 
           <li>
-            <a href="family-detail.html?id=abreha-we-atsbeha" class="family-card">
+            <a href="family-detail.php?id=abreha-we-atsbeha" class="family-card">
               <div class="family-photo photo-4"><h2>ቤተ አብርሃ ወአጽብሐ</h2></div>
               <div class="family-body">
                 <p class="parent"><span class="avatar">ይ</span><span class="role">አባት፦</span> ይስሐቅ ብርሃኑ</p>
@@ -212,7 +171,7 @@
 
           <!-- ===== PLACEHOLDER families 5-8 ===== -->
           <li>
-            <a href="family-detail.html?id=family-5" class="family-card">
+            <a href="family-detail.php?id=family-5" class="family-card">
               <div class="family-photo photo-1"><h2>ቤተ አፄ ናዖድ</h2></div>
               <div class="family-body">
                 <p class="parent"><span class="avatar">ስ</span><span class="role">አባት፦</span> ስም ያልተሞላ</p>
@@ -231,7 +190,7 @@
           </li>
 
           <li>
-            <a href="family-detail.html?id=family-6" class="family-card">
+            <a href="family-detail.php?id=family-6" class="family-card">
               <div class="family-photo photo-2"><h2>ቤተ አፄ ገላውዴዎስ</h2></div>
               <div class="family-body">
                 <p class="parent"><span class="avatar">ስ</span><span class="role">አባት፦</span> ስም ያልተሞላ</p>
@@ -250,7 +209,7 @@
           </li>
 
           <li>
-            <a href="family-detail.html?id=family-7" class="family-card">
+            <a href="family-detail.php?id=family-7" class="family-card">
               <div class="family-photo photo-3"><h2>ቤተ አፄ ዘርዓ ያዕቆብ</h2></div>
               <div class="family-body">
                 <p class="parent"><span class="avatar">ስ</span><span class="role">አባት፦</span> ስም ያልተሞላ</p>
@@ -269,7 +228,7 @@
           </li>
 
           <li>
-            <a href="family-detail.html?id=family-8" class="family-card">
+            <a href="family-detail.php?id=family-8" class="family-card">
               <div class="family-photo photo-4"><h2>ቤተ ንግሥት ሳባ</h2></div>
               <div class="family-body">
                 <p class="parent"><span class="avatar">ስ</span><span class="role">አባት፦</span> ስም ያልተሞላ</p>
@@ -293,95 +252,7 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
-    <div class="footer-gold-line"></div>
-    <div class="footer-pattern" aria-hidden="true"></div>
-
-    <div class="footer-content">
-      <div class="footer-about">
-        <a class="footer-brand" href="../index.html">
-          <img class="site-brand__mark" src="../assets/images/logo-mark.svg" alt="" width="40" height="40">
-          <span class="footer-brand__words">
-            <span>ፖሊ ግቢ ጉባኤ</span>
-            <span>ኢ.ኦ.ተ.ቤ.ክ · ፖሊ ካምፓስ</span>
-          </span>
-        </a>
-        <p class="footer-verse">"እንዲሁም እኛ ብዙዎች ስንሆን በአንድ ሥጋ ነን።"</p>
-        <p class="footer-verse-source">— ሮሜ 12፥5</p>
-        <ul class="footer-socials" aria-label="የማኅበራዊ ሚዲያ ገጾች">
-          <li>
-            <span aria-label="Facebook">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/>
-              </svg>
-            </span>
-          </li>
-          <li>
-            <span aria-label="Telegram">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-              </svg>
-            </span>
-          </li>
-          <li>
-            <span aria-label="YouTube">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M23 12s0-3.5-.45-5.17a2.5 2.5 0 0 0-1.76-1.76C19.1 4.6 12 4.6 12 4.6s-7.1 0-8.79.47A2.5 2.5 0 0 0 1.45 6.83C1 8.5 1 12 1 12s0 3.5.45 5.17a2.5 2.5 0 0 0 1.76 1.76c1.69.47 8.79.47 8.79.47s7.1 0 8.79-.47a2.5 2.5 0 0 0 1.76-1.76C23 15.5 23 12 23 12ZM9.75 15.5v-7l6 3.5-6 3.5Z"/>
-              </svg>
-            </span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="footer-links">
-        <h2>ገጾች</h2>
-        <ul>
-          <li><a href="../index.html">መነሻ</a></li>
-          <li><a href="courses.html">ኮርሶች</a></li>
-          <li><a href="news.html">ዜና</a></li>
-          <li><a href="family.html">ቤተሰብ</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-location">
-        <h2>አድራሻ</h2>
-        <ul>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-            <span>ባሕር ዳር ዩኒቨርሲቲ · ፖሊ ካምፓስ</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-            <span>info@poli-gubi.org</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
-            </svg>
-            <span>+251 58 220 0000</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="footer-bottom__inner">
-        <p>© 2026 ፖሊ ግቢ ጉባኤ። መብቱ በህግ የተጠበቀ ነው።</p>
-        <span class="footer-bottom__church">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-            <path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6V2Z"/>
-          </svg>
-          <span>ኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን</span>
-        </span>
-      </div>
-    </div>
-  </footer>
+  <?php include __DIR__ . "/../components/footer.php"; ?>
 
 </body>
 </html>

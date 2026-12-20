@@ -31,21 +31,9 @@ a {
   opacity: 0.18;
   pointer-events: none;
 }
-.page-banner::before {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--gold-700),
-    var(--gold-400),
-    var(--gold-700)
-  );
-  content: "";
-}
 .page-banner .container {
-  padding-top: 39px;
-  padding-bottom: 35px;
+  padding-top: 112px;
+  padding-bottom: 40px;
 }
 .top-nav {
   display: flex;

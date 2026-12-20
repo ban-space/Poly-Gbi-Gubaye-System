@@ -158,3 +158,7 @@ form {
 .submit-button:active {
     transform: translateY(0);
 }
+/* Give the shared header a dark background above the registration form. */
+.signup-page .page-container {
+    border-top: 72px solid var(--royal-800);
+}

@@ -36,9 +36,11 @@ The `design/` folder contains the Figma-generated React prototype. Treat it as t
 
 ## Current course stage
 
-The team is learning HTML, CSS, JavaScript, and PHP incrementally. The current page files use `.html` so the team can build the interface step by step. HTML, CSS, and JavaScript files currently contain only one descriptive comment. Add implementation as the relevant concepts are covered.
+The team is building the interface incrementally with HTML, CSS, JavaScript, and PHP. Pages now use `.php` so shared headers and footers can be included. Existing placeholder pages remain available for the team to implement.
 
-The `data/` and `includes/` directories are intentionally empty for now. They are reserved for PHP data and reusable server-side components when the class reaches that stage. The admin pages are included as planned screens from the design; they are empty placeholders and can be implemented when assigned.
+The `components/` directory contains the shared public header and footer. The `data/` directory is reserved for PHP data as the team adds it. Admin screens remain planned placeholders.
+
+Run the site locally from the project folder with `php -S localhost:8000`, then open `http://localhost:8000`.
 
 ## Visual system
 
@@ -62,32 +64,32 @@ Use the shared stylesheet for common colors, typography, navigation, buttons, an
 
 ```text
 PolyCampus-Gibi-Gubaye/
-├── index.html                         Landing page
+├── index.php                         Landing page
 ├── README.md                          Project guide for the team
 ├── pages/                             Public website pages
-│   ├── courses.html                   Course catalog
-│   ├── course-detail.html             One course with lessons, materials, and announcements
-│   ├── news.html                      News and article listing
-│   ├── news-detail.html               Full news article
-│   ├── family.html                    Fellowship family tree / ancestor listing
-│   ├── ancestor.html                  Families under one ancestor
-│   ├── family-detail.html             Family leaders and member list
-│   ├── my-family.html                 Student's own family area
-│   ├── leader.html                    Family leader area
-│   ├── login.html                     Sign-in screen
-│   └── signup.html                    Registration screen
+│   ├── courses.php                   Course catalog
+│   ├── course-detail.php             One course with lessons, materials, and announcements
+│   ├── news.php                      News and article listing
+│   ├── news-detail.php               Full news article
+│   ├── family.php                    Fellowship family tree / ancestor listing
+│   ├── ancestor.php                  Families under one ancestor
+│   ├── family-detail.php             Family leaders and member list
+│   ├── my-family.php                 Student's own family area
+│   ├── leader.php                    Family leader area
+│   ├── login.php                     Sign-in screen
+│   └── signup.php                    Registration screen
 ├── admin/                             Admin interface screens
-│   ├── index.html                     Dashboard overview
-│   ├── sidebar.html                   Admin navigation component reference
-│   ├── courses.html                   Course management
-│   ├── course-form.html               Add/edit course form
-│   ├── news.html                      News management
-│   ├── news-form.html                 Add/edit news form
-│   ├── families.html                  Family management
-│   ├── students.html                  Student directory
-│   └── student-detail.html            Student details
-├── data/                              Reserved for PHP data; empty for now
-├── includes/                          Reserved for PHP shared includes; empty for now
+│   ├── index.php                     Dashboard overview
+│   ├── sidebar.php                   Admin navigation component reference
+│   ├── courses.php                   Course management
+│   ├── course-form.php               Add/edit course form
+│   ├── news.php                      News management
+│   ├── news-form.php                 Add/edit news form
+│   ├── families.php                  Family management
+│   ├── students.php                  Student directory
+│   └── student-detail.php            Student details
+├── data/                              Reserved for PHP data
+├── components/                          Shared header and footer
 └── assets/
     ├── css/
     │   ├── style.css                  Shared site styles and design tokens
@@ -132,4 +134,4 @@ Keep common styles and interactions in the shared asset files described above. U
 4. Add JavaScript only for interactions represented in the design and covered in class.
 5. Commit a focused change with a message that explains what the team added.
 
-> **Reminder:** Page files are currently empty placeholders. The folder structure is a work plan, not a finished website. Do not expect the PHP data/includes folders to work until those files are created during the PHP stage.
+> **Reminder:** Some pages remain placeholders. Build them as the team covers the required concepts.

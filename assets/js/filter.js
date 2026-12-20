@@ -126,23 +126,6 @@
         searchInput.focus();
     });
 
-    /* Header turns white after scrolling (same behavior as index.html) */
-    var landingHeader = document.querySelector(".site-header--over-hero");
-    if (landingHeader) {
-        var updateHeaderStyle = function () {
-            landingHeader.classList.toggle("site-header--scrolled", window.scrollY > 40);
-        };
-        updateHeaderStyle();
-        window.addEventListener("scroll", updateHeaderStyle, { passive: true });
-
-        var mobileMenu = landingHeader.querySelector(".mobile-navigation");
-        if (mobileMenu) {
-            mobileMenu.addEventListener("toggle", function () {
-                landingHeader.classList.toggle("site-header--menu-open", mobileMenu.open);
-            });
-        }
-    }
-
     /* Footer year (the footer markup has <span id="current-year">) */
     var year = document.getElementById("current-year");
     if (year) year.textContent = new Date().getFullYear();

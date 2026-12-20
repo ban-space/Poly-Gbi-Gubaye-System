@@ -21,62 +21,6 @@
 }
 
 /* ---------- Header over the banner (same as index.html) ---------- */
-.site-header--over-hero {
-    margin-bottom: -72px;
-    border-bottom-color: transparent;
-    background: transparent;
-    box-shadow: none;
-    backdrop-filter: none;
-    transition: background-color 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-}
-
-.site-header--over-hero .site-brand,
-.site-header--over-hero .site-brand__subtitle,
-.site-header--over-hero .site-navigation__links a,
-.site-header--over-hero .header-button--quiet {
-    color: var(--white);
-}
-
-.site-header--over-hero .site-navigation__links a:hover,
-.site-header--over-hero .site-navigation__links a[aria-current="page"] {
-    color: var(--gold-200);
-}
-
-.site-header--over-hero .mobile-navigation__button span {
-    background: var(--white);
-}
-
-.site-header--over-hero.site-header--scrolled,
-.site-header--over-hero.site-header--menu-open {
-    border-bottom-color: rgb(26 35 126 / 6%);
-    background: rgb(255 255 255 / 94%);
-    box-shadow: 0 8px 24px -16px rgb(26 35 126 / 25%);
-    backdrop-filter: blur(16px);
-}
-
-.site-header--over-hero.site-header--scrolled .site-brand,
-.site-header--over-hero.site-header--scrolled .site-brand__subtitle,
-.site-header--over-hero.site-header--scrolled .site-navigation__links a,
-.site-header--over-hero.site-header--scrolled .header-button--quiet,
-.site-header--over-hero.site-header--menu-open .site-brand,
-.site-header--over-hero.site-header--menu-open .site-brand__subtitle,
-.site-header--over-hero.site-header--menu-open .site-navigation__links a,
-.site-header--over-hero.site-header--menu-open .header-button--quiet {
-    color: var(--royal-800);
-}
-
-.site-header--over-hero.site-header--scrolled .site-navigation__links a:hover,
-.site-header--over-hero.site-header--scrolled .site-navigation__links a[aria-current="page"],
-.site-header--over-hero.site-header--menu-open .site-navigation__links a:hover,
-.site-header--over-hero.site-header--menu-open .site-navigation__links a[aria-current="page"] {
-    color: var(--royal-800);
-}
-
-.site-header--over-hero.site-header--scrolled .mobile-navigation__button span,
-.site-header--over-hero.site-header--menu-open .mobile-navigation__button span {
-    background: var(--royal-800);
-}
-
 /* ---------- Page banner ---------- */
 .page-hero {
     padding: 144px 20px 56px;

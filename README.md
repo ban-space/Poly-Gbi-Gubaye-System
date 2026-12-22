@@ -40,6 +40,8 @@ The team is building the interface incrementally with HTML, CSS, JavaScript, and
 
 The `components/` directory contains the shared public header and footer. The `utils/icons.php` helper returns SVG markup through `getIcon("location")`. Load it with `require_once` before calling it. The landing, course, family, ancestor, news, and footer views use this helper for their inline icons. Add a named case in the helper when another icon is needed. The course and news data files each return one shared array. The homepage uses `array_slice` to show the first six courses and first three stories. The listing pages use the same data with the reusable card components. Admin screens remain planned placeholders.
 
+For database setup, configure the credentials in config/db.ubuntu.php or config/db.window.php. The setup script prefers the Ubuntu file when both exist. Run php database/setup.php from the project folder to create the database and its six tables. Existing tables are left in place.
+
 Run the site locally from the project folder with `php -S localhost:8000`, then open `http://localhost:8000`.
 
 ## Visual system
@@ -91,7 +93,7 @@ PolyCampus-Gibi-Gubaye/
 ├── data/                              PHP data arrays
 │   ├── courses.php                    Shared course data
 │   ├── news.php                       Shared news data
-│   ├── ancestors.php                  Ancestor names, images, tab icons and counts
+│   ├── ancestors.php                  Ancestor names, images and counts
 │   └── families.php                   Family card data by ancestor
 ├── components/                        Shared header and footer
 │   ├── header.php
@@ -129,11 +131,11 @@ PolyCampus-Gibi-Gubaye/
     └── images/                        Site images and logo marks
 ```
 
-The family page uses `data/ancestors.php` for the eight ancestor cards. The ancestor page uses the same data for its tabs.
+The homepage tiles and family page use `data/ancestors.php` for the eight ancestors. The ancestor page uses the same data for its tabs.
 
 Family cards use `data/families.php` and `components/family-card.php`. Family cards use the photo path in each entry. The current photos are placeholders. All eight ancestors have eight family entries. The remaining parent names and member counts are placeholders until the team supplies them.
 
-The course filters and ancestor tabs use `components/filter-button.php`. Course buttons filter cards with JavaScript. Ancestor tabs use the same images as the ancestor cards and link to the selected ancestor page.
+The course filters and ancestor tabs use `components/filter-button.php`. Course buttons filter cards with JavaScript. Ancestor tabs and banners use the same images as the ancestor cards.
 
 ## What belongs in the main sections
 

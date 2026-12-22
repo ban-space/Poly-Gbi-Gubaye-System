@@ -10,3 +10,4 @@ Thumbs.db
 *.swo
 *~
 /የግቢ ጉባኤ አስተዳደር ስርዓት
+/config/db.ubuntu.php

@@ -1,3 +1,4 @@
+<?php $ancestors = require __DIR__ . '/data/ancestors.php'; ?>
 <?php $newsData = require __DIR__ . '/data/news.php'; ?>
 <?php $courseData = require __DIR__ . "/data/courses.php"; ?>
 <?php require_once __DIR__ . "/utils/icons.php"; ?>
@@ -293,54 +294,12 @@
             </div>
 
             <nav class="ancestor-grid">
-              <a
-                class="ancestor-tile"
-                href="pages/family.php"
-              >
-                <?= getIcon("crown") ?><span>ቤተ ነገስታት</span>
-              </a>
-              <a
-                class="ancestor-tile"
-                href="pages/family.php"
-              >
-                <?= getIcon("prayer") ?><span>ቤተ ቅዱሳን አንስት</span>
-              </a>
-              <a
-                class="ancestor-tile"
-                href="pages/family.php"
-              >
-                <?= getIcon("book-cover") ?><span>ቤተ ሐዋርያት</span>
-              </a>
-              <a
-                class="ancestor-tile"
-                href="pages/family.php"
-              >
-                <?= getIcon("shield-cross") ?><span>ቤተ ሰማዕታት</span>
-              </a>
-              <a
-                class="ancestor-tile"
-                href="pages/family.php"
-              >
-                <?= getIcon("plant") ?><span>ቤተ መላዕክት</span>
-              </a>
-              <a
-                class="ancestor-tile"
-                href="pages/family.php"
-              >
-                <?= getIcon("sun") ?><span>ቤተ ጻድቃን</span>
-              </a>
-              <a
-                class="ancestor-tile"
-                href="pages/family.php"
-              >
-                <?= getIcon("notebook") ?><span>ቤተ ነቢያት</span>
-              </a>
-              <a
-                class="ancestor-tile"
-                href="pages/family.php"
-              >
-                <?= getIcon("music") ?><span>ቤተ ሊቃውንት</span>
-              </a>
+              <?php foreach ($ancestors as $ancestor): ?>
+                <a class="ancestor-tile" href="pages/ancestor.php?id=<?= htmlspecialchars($ancestor['id']) ?>">
+                  <img src="<?= htmlspecialchars($ancestor['image']) ?>" alt="" loading="lazy">
+                  <span><?= htmlspecialchars($ancestor['name']) ?></span>
+                </a>
+              <?php endforeach; ?>
             </nav>
           </div>
         </div>

@@ -7,27 +7,11 @@
 }
 
 .banner-icon {
-    display: grid;
     width: 38px;
     height: 38px;
     flex: 0 0 auto;
-    place-items: center;
     border-radius: 50%;
-    background: var(--gold-500);
-}
-
-.banner-icon svg,
-.tab svg {
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.banner-icon svg {
-    width: 20px;
-    height: 20px;
-    stroke: var(--royal-800);
-    stroke-width: 2;
+    object-fit: cover;
 }
 
 .banner-meta .dot {

@@ -719,16 +719,12 @@
     transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
-.ancestor-tile svg {
-    width: 25px;
-    height: 25px;
+.ancestor-tile img {
+    width: 40px;
+    height: 40px;
     flex: 0 0 auto;
-    fill: none;
-    stroke: var(--gold-400);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.6;
-    transition: stroke 180ms ease;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .ancestor-tile span {
@@ -743,11 +739,6 @@
     border-color: var(--gold-500);
     background: var(--gold-500);
     color: var(--royal-950);
-}
-
-.ancestor-tile:hover svg,
-.ancestor-tile:focus-visible svg {
-    stroke: var(--royal-950);
 }
 
 .family-overview__button:focus-visible,
@@ -794,7 +785,7 @@
 @media (prefers-reduced-motion: reduce) {
     .family-overview__button,
     .ancestor-tile,
-    .ancestor-tile svg {
+    .ancestor-tile img {
         transition: none;
     }
 }

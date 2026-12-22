@@ -4,7 +4,6 @@ return [
     [
         'image' => 'assets/images/beteseb.webp',
         'id' => 'negestat',
-        'icon' => 'family-crown',
         'name' => 'ቤተ ነገስታት',
         'description' => 'ቅዱሳን ነገሥታት',
         'families' => '8 ቤተሰቦች',
@@ -13,7 +12,6 @@ return [
     [
         'image' => 'assets/images/beteseb.webp',
         'id' => 'kidusan-enist',
-        'icon' => 'target',
         'name' => 'ቤተ ቅዱሳን እንስት',
         'description' => 'ቅዱሳት እንስት',
         'families' => '8 ቤተሰቦች',
@@ -22,7 +20,6 @@ return [
     [
         'image' => 'assets/images/beteseb.webp',
         'id' => 'hawaryat',
-        'icon' => 'open-book',
         'name' => 'ቤተ ሐዋርያት',
         'description' => 'ቅዱሳን ሐዋርያት',
         'families' => '8 ቤተሰቦች',
@@ -31,7 +28,6 @@ return [
     [
         'image' => 'assets/images/beteseb.webp',
         'id' => 'semaetat',
-        'icon' => 'shield-outline',
         'name' => 'ቤተ ሰማዕታት',
         'description' => 'ቅዱሳን ሰማዕታት',
         'families' => '8 ቤተሰቦች',
@@ -40,7 +36,6 @@ return [
     [
         'image' => 'assets/images/beteseb.webp',
         'id' => 'melaekt',
-        'icon' => 'scroll',
         'name' => 'ቤተ መላዕክት',
         'description' => 'ቅዱሳን መላዕክት',
         'families' => '8 ቤተሰቦች',
@@ -49,7 +44,6 @@ return [
     [
         'image' => 'assets/images/beteseb.webp',
         'id' => 'tsadkan',
-        'icon' => 'sun-outline',
         'name' => 'ቤተ ጻድቃን',
         'description' => 'ቅዱሳን ጻድቃን',
         'families' => '8 ቤተሰቦች',
@@ -58,7 +52,6 @@ return [
     [
         'image' => 'assets/images/beteseb.webp',
         'id' => 'nebiyat',
-        'icon' => 'scroll-book',
         'name' => 'ቤተ ነቢያት',
         'description' => 'ቅዱሳን ነቢያት',
         'families' => '8 ቤተሰቦች',
@@ -67,7 +60,6 @@ return [
     [
         'image' => 'assets/images/beteseb.webp',
         'id' => 'likawunt',
-        'icon' => 'music-notes',
         'name' => 'ቤተ ሊቃውንት',
         'description' => 'ቅዱሳን ሊቃውንት',
         'families' => '8 ቤተሰቦች',

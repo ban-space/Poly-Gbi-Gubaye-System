@@ -104,10 +104,10 @@ PolyCampus-Gibi-Gubaye/
 │   ├── students.php                  Student directory
 │   └── student-detail.php            Student details
 ├── data/                              PHP data arrays
-│   ├── courses.php                    Shared course data
-│   ├── news.php                       Shared news data
-│   ├── ancestors.php                  Ancestor names, images and counts
-│   └── families.php                   Family card data by ancestor
+│   ├── courses.php                    Initial course data
+│   ├── news.php                       Initial news data
+│   ├── ancestors.php                  Initial ancestor data
+│   └── families.php                   Initial family data
 ├── components/                        Shared header and footer
 │   ├── header.php
 │   ├── footer.php
@@ -130,7 +130,7 @@ PolyCampus-Gibi-Gubaye/
     │   ├── family.css                 Family pages
     │   ├── ancestor.css               Ancestor pages
     │   ├── news.css                   News pages
-│   ├── news-card.css              Shared news card styles
+│   ├── news-card.css                 Shared news card styles
     │   ├── signup.css                 Account screens
     │   ├── responsive.css             Responsive adjustments
     │   └── admin.css                  Admin interface styles
@@ -145,9 +145,7 @@ PolyCampus-Gibi-Gubaye/
     └── images/                        Site images and logo marks
 ```
 
-The homepage tiles and family page use `data/ancestors.php` for the eight ancestors. The ancestor page uses the same data for its tabs.
-
-Family cards use `data/families.php` and `components/family-card.php`. Family cards use the photo path in each entry. The current photos are placeholders. All eight ancestors have eight family entries. The remaining parent names and member counts are placeholders until the team supplies them.
+The public homepage, family page, and ancestor page read ancestors and families from MySQL through `database/family-data.php`. Course and news pages, including the homepage sections, read from MySQL through `database/content-data.php`. Family and member counts come from the database. The PHP data files remain the initial seed source.
 
 The course filters and ancestor tabs use `components/filter-button.php`. Course buttons filter cards with JavaScript. Ancestor tabs and banners use the same images as the ancestor cards.
 

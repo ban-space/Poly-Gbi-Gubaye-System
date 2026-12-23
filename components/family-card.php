@@ -1,7 +1,7 @@
 <li>
     <a href="family-detail.php?id=<?= htmlspecialchars($family['id']) ?>" class="family-card">
         <div class="family-photo">
-            <img src="<?= htmlspecialchars($basePath . $family['photo']) ?>" alt="" loading="lazy">
+            <img src="<?= htmlspecialchars($family['photo']) ?>" alt="" loading="lazy">
             <h2><?= htmlspecialchars($family['name']) ?></h2>
         </div>
         <div class="family-body">

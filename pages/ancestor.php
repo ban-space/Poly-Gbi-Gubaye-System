@@ -55,7 +55,7 @@ $families = array_filter($familyData, function ($family) use ($currentId) {
         <p>ቤተሰብ ይምረጡ፤ አባላቱን ይመልከቱ።</p>
 
         <div class="banner-meta">
-          <img class="banner-icon" src="<?= htmlspecialchars($basePath . $ancestor['image']) ?>" alt="">
+          <img class="banner-icon" src="<?= htmlspecialchars($ancestor['image']) ?>" alt="">
           <span><?= htmlspecialchars($ancestor['families']) ?></span>
           <span class="dot">•</span>
           <span><?= htmlspecialchars($ancestor['members']) ?></span>

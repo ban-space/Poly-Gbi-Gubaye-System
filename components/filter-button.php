@@ -1,6 +1,6 @@
 <?php if (isset($filter['link'])): ?>
     <a href="<?= htmlspecialchars($filter['link']) ?>" class="tab<?= $filter['active'] ? ' active' : '' ?>">
-        <img class="tab-image" src="<?= htmlspecialchars($basePath . $filter['image']) ?>" alt="">
+        <img class="tab-image" src="<?= htmlspecialchars($filter['image']) ?>" alt="">
         <?= htmlspecialchars($filter['label']) ?>
     </a>
 <?php else: ?>

@@ -2,7 +2,7 @@
 
 return [
     [
-        'image' => 'assets/images/beteseb.webp',
+        'image' => 'https://images.unsplash.com/photo-1648301033733-44554c74ec50?auto=format&fit=crop&w=1200&q=80',
         'id' => 'negestat',
         'name' => 'ቤተ ነገስታት',
         'description' => 'ቅዱሳን ነገሥታት',
@@ -10,7 +10,7 @@ return [
         'members' => '90 አባላት',
     ],
     [
-        'image' => 'assets/images/beteseb.webp',
+        'image' => 'https://images.unsplash.com/photo-1648301033733-44554c74ec50?auto=format&fit=crop&w=1200&q=80',
         'id' => 'kidusan-enist',
         'name' => 'ቤተ ቅዱሳን እንስት',
         'description' => 'ቅዱሳት እንስት',
@@ -18,7 +18,7 @@ return [
         'members' => '96 አባላት',
     ],
     [
-        'image' => 'assets/images/beteseb.webp',
+        'image' => 'https://images.unsplash.com/photo-1648301033733-44554c74ec50?auto=format&fit=crop&w=1200&q=80',
         'id' => 'hawaryat',
         'name' => 'ቤተ ሐዋርያት',
         'description' => 'ቅዱሳን ሐዋርያት',
@@ -26,7 +26,7 @@ return [
         'members' => '96 አባላት',
     ],
     [
-        'image' => 'assets/images/beteseb.webp',
+        'image' => 'https://images.unsplash.com/photo-1648301033733-44554c74ec50?auto=format&fit=crop&w=1200&q=80',
         'id' => 'semaetat',
         'name' => 'ቤተ ሰማዕታት',
         'description' => 'ቅዱሳን ሰማዕታት',
@@ -34,7 +34,7 @@ return [
         'members' => '94 አባላት',
     ],
     [
-        'image' => 'assets/images/beteseb.webp',
+        'image' => 'https://images.unsplash.com/photo-1648301033733-44554c74ec50?auto=format&fit=crop&w=1200&q=80',
         'id' => 'melaekt',
         'name' => 'ቤተ መላዕክት',
         'description' => 'ቅዱሳን መላዕክት',
@@ -42,7 +42,7 @@ return [
         'members' => '95 አባላት',
     ],
     [
-        'image' => 'assets/images/beteseb.webp',
+        'image' => 'https://images.unsplash.com/photo-1648301033733-44554c74ec50?auto=format&fit=crop&w=1200&q=80',
         'id' => 'tsadkan',
         'name' => 'ቤተ ጻድቃን',
         'description' => 'ቅዱሳን ጻድቃን',
@@ -50,7 +50,7 @@ return [
         'members' => '93 አባላት',
     ],
     [
-        'image' => 'assets/images/beteseb.webp',
+        'image' => 'https://images.unsplash.com/photo-1648301033733-44554c74ec50?auto=format&fit=crop&w=1200&q=80',
         'id' => 'nebiyat',
         'name' => 'ቤተ ነቢያት',
         'description' => 'ቅዱሳን ነቢያት',
@@ -58,7 +58,7 @@ return [
         'members' => '92 አባላት',
     ],
     [
-        'image' => 'assets/images/beteseb.webp',
+        'image' => 'https://images.unsplash.com/photo-1648301033733-44554c74ec50?auto=format&fit=crop&w=1200&q=80',
         'id' => 'likawunt',
         'name' => 'ቤተ ሊቃውንት',
         'description' => 'ቅዱሳን ሊቃውንት',

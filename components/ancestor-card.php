@@ -1,6 +1,6 @@
 <li>
     <a href="ancestor.php?id=<?= htmlspecialchars($ancestor['id']) ?>" class="ancestor-card">
-        <img class="ancestor-image" src="<?= htmlspecialchars($basePath . $ancestor['image']) ?>" alt="" loading="lazy">
+        <img class="ancestor-image" src="<?= htmlspecialchars($ancestor['image']) ?>" alt="" loading="lazy">
         <h2><?= htmlspecialchars($ancestor['name']) ?></h2>
         <p class="ancestor-sub"><?= htmlspecialchars($ancestor['description']) ?></p>
         <div class="ancestor-stats">

@@ -1,11 +1,11 @@
 <li>
-    <a href="ancestor.php?id=<?= htmlspecialchars($ancestor['id']) ?>" class="ancestor-card">
+    <a href="ancestor.php?id=<?= htmlspecialchars($ancestor['slug']) ?>" class="ancestor-card">
         <img class="ancestor-image" src="<?= htmlspecialchars($ancestor['image']) ?>" alt="" loading="lazy">
         <h2><?= htmlspecialchars($ancestor['name']) ?></h2>
         <p class="ancestor-sub"><?= htmlspecialchars($ancestor['description']) ?></p>
         <div class="ancestor-stats">
-            <span class="chip"><?= htmlspecialchars($ancestor['families']) ?></span>
-            <span class="members"><?= htmlspecialchars($ancestor['members']) ?></span>
+            <span class="chip"><?= (int) $ancestor['family_count'] ?> ቤተሰቦች</span>
+            <span class="members"><?= (int) $ancestor['member_count'] ?> አባላት</span>
         </div>
     </a>
 </li>

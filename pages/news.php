@@ -1,4 +1,7 @@
-<?php $newsData = require __DIR__ . '/../data/news.php'; ?>
+<?php
+require_once __DIR__ . '/../database/content-data.php';
+$newsData = getNews($conn);
+?>
 <?php require_once __DIR__ . "/../utils/icons.php"; ?>
 <!-- Build the news listing page with article cards and links to full stories. -->
 <!doctype html>
@@ -31,9 +34,9 @@
     </section>
     <main id="news" class="news-area">
       <div class="container">
-        <?php $newsStyle = 'listing'; $news = $newsData[0]; $featured = true; ?>
+        <?php if ($newsData): $newsStyle = 'listing'; $news = $newsData[0]; $featured = true; ?>
         <?php include __DIR__ . '/../components/news-card.php'; ?>
-        <?php $featured = false; ?>
+        <?php $featured = false; endif; ?>
         <section class="news-grid">
           <?php foreach (array_slice($newsData, 1) as $news): ?>
             <?php include __DIR__ . '/../components/news-card.php'; ?>

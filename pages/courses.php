@@ -1,4 +1,7 @@
-<?php $courseData = require __DIR__ . "/../data/courses.php"; ?>
+<?php
+require_once __DIR__ . '/../database/content-data.php';
+$courseData = getCourses($conn);
+?>
 <?php require_once __DIR__ . "/../utils/icons.php"; ?>
 <!DOCTYPE html>
 <html lang="am">

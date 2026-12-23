@@ -674,7 +674,7 @@ return [
         'count' => '—',
     ],
     [
-        'ancestor' => 'likawnt',
+        'ancestor' => 'likawunt',
         'id' => 'likawnt-0',
         'name' => 'ቤተ ቅዱስ ያሬድ',
         'photo' => 'https://images.unsplash.com/flagged/photo-1572644973628-e9be84915d59?auto=format&fit=crop&w=1800&q=80',
@@ -686,7 +686,7 @@ return [
         'count' => '—',
     ],
     [
-        'ancestor' => 'likawnt',
+        'ancestor' => 'likawunt',
         'id' => 'likawnt-1',
         'name' => 'ቤተ ቅዱስ አትናቴዎስ',
         'photo' => 'https://images.unsplash.com/flagged/photo-1572644973628-e9be84915d59?auto=format&fit=crop&w=1800&q=80',
@@ -698,7 +698,7 @@ return [
         'count' => '—',
     ],
     [
-        'ancestor' => 'likawnt',
+        'ancestor' => 'likawunt',
         'id' => 'likawnt-2',
         'name' => 'ቤተ ቅዱስ ቄርሎስ',
         'photo' => 'https://images.unsplash.com/flagged/photo-1572644973628-e9be84915d59?auto=format&fit=crop&w=1800&q=80',
@@ -710,7 +710,7 @@ return [
         'count' => '—',
     ],
     [
-        'ancestor' => 'likawnt',
+        'ancestor' => 'likawunt',
         'id' => 'likawnt-3',
         'name' => 'ቤተ ቅዱስ ባስልዮስ',
         'photo' => 'https://images.unsplash.com/flagged/photo-1572644973628-e9be84915d59?auto=format&fit=crop&w=1800&q=80',
@@ -722,7 +722,7 @@ return [
         'count' => '—',
     ],
     [
-        'ancestor' => 'likawnt',
+        'ancestor' => 'likawunt',
         'id' => 'likawnt-4',
         'name' => 'ቤተ ቅዱስ ዮሐንስ አፈወርቅ',
         'photo' => 'https://images.unsplash.com/flagged/photo-1572644973628-e9be84915d59?auto=format&fit=crop&w=1800&q=80',
@@ -734,7 +734,7 @@ return [
         'count' => '—',
     ],
     [
-        'ancestor' => 'likawnt',
+        'ancestor' => 'likawunt',
         'id' => 'likawnt-5',
         'name' => 'ቤተ ቅዱስ ጎርጎርዮስ',
         'photo' => 'https://images.unsplash.com/flagged/photo-1572644973628-e9be84915d59?auto=format&fit=crop&w=1800&q=80',
@@ -746,7 +746,7 @@ return [
         'count' => '—',
     ],
     [
-        'ancestor' => 'likawnt',
+        'ancestor' => 'likawunt',
         'id' => 'likawnt-6',
         'name' => 'ቤተ ቅዱስ ኤፍሬም',
         'photo' => 'https://images.unsplash.com/flagged/photo-1572644973628-e9be84915d59?auto=format&fit=crop&w=1800&q=80',
@@ -758,7 +758,7 @@ return [
         'count' => '—',
     ],
     [
-        'ancestor' => 'likawnt',
+        'ancestor' => 'likawunt',
         'id' => 'likawnt-7',
         'name' => 'ቤተ ቅዱስ ዲዮስቆሮስ',
         'photo' => 'https://images.unsplash.com/flagged/photo-1572644973628-e9be84915d59?auto=format&fit=crop&w=1800&q=80',

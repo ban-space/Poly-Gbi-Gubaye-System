@@ -1,18 +1,19 @@
 <?php
-$ancestors = require __DIR__ . '/../data/ancestors.php';
+require_once __DIR__ . '/../database/family-data.php';
+$ancestors = getAncestors($conn);
 $currentId = $_GET['id'] ?? 'negestat';
-$ancestor = $ancestors[0];
+$ancestor = null;
 foreach ($ancestors as $item) {
-    if ($item['id'] === $currentId) {
+    if ($item['slug'] === $currentId) {
         $ancestor = $item;
         break;
     }
 }
-$currentId = $ancestor['id'];
-$familyData = require __DIR__ . '/../data/families.php';
-$families = array_filter($familyData, function ($family) use ($currentId) {
-    return $family['ancestor'] === $currentId;
-});
+if ($ancestor === null) {
+    http_response_code(404);
+    exit("Ancestor not found.");
+}
+$families = getFamilies($conn, $currentId);
 ?>
 <?php require_once __DIR__ . "/../utils/icons.php"; ?>
 <!DOCTYPE html>
@@ -56,9 +57,9 @@ $families = array_filter($familyData, function ($family) use ($currentId) {
 
         <div class="banner-meta">
           <img class="banner-icon" src="<?= htmlspecialchars($ancestor['image']) ?>" alt="">
-          <span><?= htmlspecialchars($ancestor['families']) ?></span>
+          <span><?= (int) $ancestor['family_count'] . ' ቤተሰቦች' ?></span>
           <span class="dot">•</span>
-          <span><?= htmlspecialchars($ancestor['members']) ?></span>
+          <span><?= (int) $ancestor['member_count'] . ' አባላት' ?></span>
         </div>
       </div>
     </section>
@@ -70,10 +71,10 @@ $families = array_filter($familyData, function ($family) use ($currentId) {
           <?php foreach ($ancestors as $ancestor): ?>
             <?php
             $filter = [
-                'link' => 'ancestor.php?id=' . $ancestor['id'],
+                'link' => 'ancestor.php?id=' . $ancestor['slug'],
                 'image' => $ancestor['image'],
                 'label' => $ancestor['name'],
-                'active' => $ancestor['id'] === $currentId,
+                'active' => $ancestor['slug'] === $currentId,
             ];
             include __DIR__ . '/../components/filter-button.php';
             ?>

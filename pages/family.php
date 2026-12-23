@@ -1,4 +1,7 @@
-<?php $ancestors = require __DIR__ . '/../data/ancestors.php'; ?>
+<?php
+require_once __DIR__ . '/../database/family-data.php';
+$ancestors = getAncestors($conn);
+?>
 <?php require_once __DIR__ . "/../utils/icons.php"; ?>
 <!DOCTYPE html>
 <html lang="am">

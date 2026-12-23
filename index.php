@@ -1,6 +1,13 @@
-<?php $ancestors = require __DIR__ . '/data/ancestors.php'; ?>
-<?php $newsData = require __DIR__ . '/data/news.php'; ?>
-<?php $courseData = require __DIR__ . "/data/courses.php"; ?>
+<?php require_once __DIR__ . '/utils/ethiopian-date.php'; ?>
+<?php
+require_once __DIR__ . '/database/family-data.php';
+$ancestors = getAncestors($conn);
+?>
+<?php
+require_once __DIR__ . '/database/content-data.php';
+$newsData = getNews($conn, 4);
+$courseData = getCourses($conn);
+?>
 <?php require_once __DIR__ . "/utils/icons.php"; ?>
 <!doctype html>
 <html lang="am">
@@ -24,151 +31,30 @@
     <main id="main-content">
       <section class="home-hero" data-hero-carousel>
         <div class="home-hero__slides">
-          <article class="home-hero__slide" data-hero-slide>
-            <img
-              class="home-hero__image"
-              src="https://images.unsplash.com/photo-1608634013625-19c992625141?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1800"
-              alt=""
-              fetchpriority="high"
-            />
-            <div class="home-hero__shade"></div>
-            <div class="container home-hero__content">
-              <div class="home-hero__story">
-                <div class="home-hero__meta">
-                  <span class="home-hero__tag">በዓላት</span
-                  ><time>መስከረም 17, 2017</time>
-                </div>
-                <h1>የመስቀል ደመራ በዓል በግቢያችን በድምቀት ተከበረ</h1>
-                <p>
-                  ከ800 በላይ ተማሪዎች በተገኙበት የደመራ ሥነ ሥርዓት በዝማሬና በትምህርተ ወንጌል ታጅቦ
-                  ተከብሯል።
-                </p>
-                <div class="home-hero__actions">
-                  <a
-                    class="home-hero__button home-hero__button--primary"
-                    href="pages/news.php"
-                    >ተጨማሪ ያንብቡ <span>→</span></a
-                  >
-                  <a
-                    class="home-hero__button home-hero__button--light"
-                    href="pages/courses.php"
-                    >ኮርሶችን ይመልከቱ</a
-                  >
+          <?php foreach ($newsData as $index => $story): ?>
+            <article class="home-hero__slide" data-hero-slide <?= $index ? 'hidden' : '' ?>>
+              <img class="home-hero__image" src="<?= htmlspecialchars($story['image'] ?? '') ?>" alt="">
+              <div class="home-hero__shade"></div>
+              <div class="container home-hero__content">
+                <div class="home-hero__story">
+                  <div class="home-hero__meta">
+                    <span class="home-hero__tag"><?= htmlspecialchars($story['category'] ?? '') ?></span>
+                    <time><?= htmlspecialchars(formatEthiopianDate($story['published_date'])) ?></time>
+                  </div>
+                  <?php if ($index === 0): ?>
+                    <h1><?= htmlspecialchars($story['title']) ?></h1>
+                  <?php else: ?>
+                    <h2><?= htmlspecialchars($story['title']) ?></h2>
+                  <?php endif; ?>
+                  <p><?= htmlspecialchars($story['summary']) ?></p>
+                  <div class="home-hero__actions">
+                    <a class="home-hero__button home-hero__button--primary" href="pages/news.php">ተጨማሪ ያንብቡ <span>→</span></a>
+                    <a class="home-hero__button home-hero__button--light" href="pages/courses.php">ኮርሶችን ይመልከቱ</a>
+                  </div>
                 </div>
               </div>
-            </div>
-          </article>
-
-          <article
-            class="home-hero__slide"
-            data-hero-slide
-            hidden
-          >
-            <img
-              class="home-hero__image"
-              src="https://images.unsplash.com/photo-1648301033733-44554c74ec50?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
-              alt=""
-            />
-            <div class="home-hero__shade"></div>
-            <div class="container home-hero__content">
-              <div class="home-hero__story">
-                <div class="home-hero__meta">
-                  <span class="home-hero__tag">አገልግሎት</span
-                  ><time>መስከረም 28, 2017</time>
-                </div>
-                <h2>ለአዲስ ገቢ ተማሪዎች የአቀባበል መርሐ ግብር ተካሄደ</h2>
-                <p>
-                  አዲስ ገቢ ተማሪዎች ከግቢ ጉባኤው አገልግሎቶችና ከቤተሰብ አደረጃጀት ጋር የተዋወቁበት ደማቅ
-                  ዝግጅት።
-                </p>
-                <div class="home-hero__actions">
-                  <a
-                    class="home-hero__button home-hero__button--primary"
-                    href="pages/news.php"
-                    >ተጨማሪ ያንብቡ <span>→</span></a
-                  ><a
-                    class="home-hero__button home-hero__button--light"
-                    href="pages/courses.php"
-                    >ኮርሶችን ይመልከቱ</a
-                  >
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article
-            class="home-hero__slide"
-            data-hero-slide
-            hidden
-          >
-            <img
-              class="home-hero__image"
-              src="https://images.unsplash.com/photo-1542006383803-533e12bdc13b?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
-              alt=""
-            />
-            <div class="home-hero__shade"></div>
-            <div class="container home-hero__content">
-              <div class="home-hero__story">
-                <div class="home-hero__meta">
-                  <span class="home-hero__tag">ጉባኤ</span
-                  ><time>ጥቅምት 5, 2017</time>
-                </div>
-                <h2>ዓመታዊ የጸሎትና የንስሐ ጉባኤ ይካሄዳል</h2>
-                <p>
-                  በታላላቅ መምህራን የሚሰጡ ትምህርቶች፣ የንስሐ አባቶች አገልግሎትና የቅዳሴ ሥርዓት የሚኖሩበት
-                  የሦስት ቀናት ጉባኤ።
-                </p>
-                <div class="home-hero__actions">
-                  <a
-                    class="home-hero__button home-hero__button--primary"
-                    href="pages/news.php"
-                    >ተጨማሪ ያንብቡ <span>→</span></a
-                  ><a
-                    class="home-hero__button home-hero__button--light"
-                    href="pages/courses.php"
-                    >ኮርሶችን ይመልከቱ</a
-                  >
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article
-            class="home-hero__slide"
-            data-hero-slide
-            hidden
-          >
-            <img
-              class="home-hero__image"
-              src="https://images.unsplash.com/photo-1703292227601-d57b5b845c14?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;q=80&amp;w=1200"
-              alt=""
-            />
-            <div class="home-hero__shade"></div>
-            <div class="container home-hero__content">
-              <div class="home-hero__story">
-                <div class="home-hero__meta">
-                  <span class="home-hero__tag">ትምህርት</span
-                  ><time>ጥቅምት 12, 2017</time>
-                </div>
-                <h2>የግቢ ጉባኤው ቤተ መጻሕፍት ከ500 በላይ አዳዲስ መጻሕፍት ተበረከቱለት</h2>
-                <p>
-                  በበጎ አድራጊ ምእመናን የተበረከቱ የሃይማኖት፣ የታሪክና የግዕዝ መጻሕፍት ለተማሪዎች ክፍት
-                  ሆነዋል።
-                </p>
-                <div class="home-hero__actions">
-                  <a
-                    class="home-hero__button home-hero__button--primary"
-                    href="pages/news.php"
-                    >ተጨማሪ ያንብቡ <span>→</span></a
-                  ><a
-                    class="home-hero__button home-hero__button--light"
-                    href="pages/courses.php"
-                    >ኮርሶችን ይመልከቱ</a
-                  >
-                </div>
-              </div>
-            </div>
-          </article>
+            </article>
+          <?php endforeach; ?>
         </div>
 
         <?= getIcon("hero-cross") ?>
@@ -177,28 +63,11 @@
           <div
             class="home-hero__pagination"
           >
-            <button
-              class="home-hero__indicator is-active"
-              type="button"
-              data-hero-go="0"
-            ></button>
-            <button
-              class="home-hero__indicator"
-              type="button"
-              data-hero-go="1"
-            ></button>
-            <button
-              class="home-hero__indicator"
-              type="button"
-              data-hero-go="2"
-            ></button>
-            <button
-              class="home-hero__indicator"
-              type="button"
-              data-hero-go="3"
-            ></button>
+            <?php foreach ($newsData as $index => $story): ?>
+              <button class="home-hero__indicator<?= $index === 0 ? ' is-active' : '' ?>" type="button" data-hero-go="<?= $index ?>"></button>
+            <?php endforeach; ?>
             <span class="home-hero__count"
-              ><span data-hero-current>01</span> / 04</span
+              ><span data-hero-current>01</span> / <?= str_pad(count($newsData), 2, "0", STR_PAD_LEFT) ?></span
             >
           </div>
           <div class="home-hero__arrows">
@@ -295,7 +164,7 @@
 
             <nav class="ancestor-grid">
               <?php foreach ($ancestors as $ancestor): ?>
-                <a class="ancestor-tile" href="pages/ancestor.php?id=<?= htmlspecialchars($ancestor['id']) ?>">
+                <a class="ancestor-tile" href="pages/ancestor.php?id=<?= htmlspecialchars($ancestor['slug']) ?>">
                   <img src="<?= htmlspecialchars($ancestor['image']) ?>" alt="" loading="lazy">
                   <span><?= htmlspecialchars($ancestor['name']) ?></span>
                 </a>

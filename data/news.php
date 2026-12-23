@@ -49,7 +49,7 @@ return [
     [
         'title' => 'የግቢ ጉባኤው አባላት የላሊበላ መንፈሳዊ ጉዞ አደረጉ',
         'summary' => 'ከ60 በላይ አባላት በቅዱስ ላሊበላ አብያተ ክርስቲያናት ተገኝተው የጸሎትና የትምህርት ጊዜ አሳልፈዋል።',
-        'published_date' => null,
+        'published_date' => '2026-11-12',
         'category' => 'ጉዞ',
         'image' => 'https://images.unsplash.com/flagged/photo-1572644973628-e9be84915d59?auto=format&fit=crop&w=1800&q=80',
         'alt' => 'ላሊበላ',

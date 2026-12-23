@@ -44,6 +44,19 @@ For database setup, configure the credentials in config/db.ubuntu.php or config/
 
 Run the site locally from the project folder with `php -S localhost:8000`, then open `http://localhost:8000`.
 
+## Local database collaboration
+
+After pulling changes, run these commands from the project folder.
+
+```bash
+php database/setup.php
+php database/seed.php
+```
+
+The seed script reads the PHP data arrays and inserts missing ancestors, families, courses, and news. Run it once per local database and again after new seed entries are added. Existing records are kept unchanged, so edits to existing seed entries do not automatically sync. Ancestors and families are matched by slug, courses and news by title. Coordinate title changes and database edits with the team.
+
+Image URLs are stored directly in the data files. News without a valid published_date is skipped until its date is corrected. The news cards use utils/ethiopian-date.php to display Gregorian dates in the Ethiopian calendar. No user accounts are seeded.
+
 ## Visual system
 
 Follow the visual direction in the Figma reference and existing project styles:
@@ -104,7 +117,8 @@ PolyCampus-Gibi-Gubaye/
 │   ├── family-card.php                Reusable family card
 │   └── filter-button.php             Course filters and ancestor tabs
 ├── utils/                             Reusable helper functions
-│   └── icons.php                      Returns reusable SVG icons by name
+│   ├── icons.php                      Returns reusable SVG icons by name
+│   └── ethiopian-date.php             Converts Ethiopian and Gregorian dates
 ├── design/                            Figma design reference
 └── assets/
     ├── css/

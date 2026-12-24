@@ -2,12 +2,6 @@
 // The page supplies $course and $basePath.
 $courseLink = $basePath . 'pages/course-detail.php?id=' . (int) $course['id'];
 $image = $course['image'] ?? '';
-$statusLabels = [
-    'open' => 'ምዝገባ ክፍት',
-    'soon' => 'በቅርብ ይጀምራል',
-    'ongoing' => 'በመካሄድ ላይ',
-    'closed' => 'ምዝገባ ተዘግቷል',
-];
 $progress = $course['capacity'] > 0
     ? min(100, round($course['enrolled_count'] / $course['capacity'] * 100))
     : 0;
@@ -20,7 +14,7 @@ $progress = $course['capacity'] > 0
         <?php else: ?>
             <span class="course-card__placeholder"><?= getIcon("course-cross") ?></span>
         <?php endif; ?>
-        <span class="course-status course-status--<?= htmlspecialchars($course['status']) ?>"><i></i><?= htmlspecialchars($statusLabels[$course['status']]) ?></span>
+        <?php $status = $course['status']; $statusClass = ''; include __DIR__ . '/status-badge.php'; ?>
     </a>
     <div class="course-card__body">
         <h3><?= htmlspecialchars($course['title']) ?></h3>
@@ -34,7 +28,7 @@ $progress = $course['capacity'] > 0
                 <span><?= getIcon("users") ?><b><?= (int) $course['enrolled_count'] . '/' . (int) $course['capacity'] ?></b> ተማሪዎች</span>
                 <small><?= (int) $progress ?>%</small>
             </div>
-            <span class="course-progress"><i<?= $progress >= 90 ? ' class="course-progress__nearly-full"' : '' ?> style="width: <?= (int) $progress ?>%"></i></span>
+            <?php $progressValue = $progress; $progressDark = false; include __DIR__ . '/progress-bar.php'; ?>
         </div>
         <a class="course-card__button" href="<?= htmlspecialchars($courseLink) ?>">ዝርዝር ይመልከቱ <span>→</span></a>
     </div>

@@ -4,6 +4,7 @@ require __DIR__ . "/../config/conn.php";
 $ancestors = require __DIR__ . "/../data/ancestors.php";
 $families = require __DIR__ . "/../data/families.php";
 $courses = require __DIR__ . "/../data/courses.php";
+$courseAnnouncements = require __DIR__ . "/../data/course-announcements.php";
 $news = require __DIR__ . "/../data/news.php";
 
 function findId($conn, $sql, $value)
@@ -59,23 +60,92 @@ try {
     }
 
     foreach ($courses as $course) {
-        $id = findId($conn, "SELECT id FROM courses WHERE title = ? LIMIT 1", $course["title"]);
-        if ($id !== null) {
+        $courseId = findId($conn, "SELECT id FROM courses WHERE title = ? LIMIT 1", $course["title"]);
+        if ($courseId === null) {
+            $students = explode("/", $course["students"]);
+            $enrolled = (int) $students[0];
+            $capacity = (int) ($students[1] ?? 0);
+            $longDesc = $course["long_description"] ?? null;
+            $startDate = $course["start_date"] ?? null;
+            $statement = mysqli_prepare($conn,
+                "INSERT INTO courses (title, description, long_description, status, duration, schedule, instructor, capacity, enrolled_count, start_date, image)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+            );
+            mysqli_stmt_bind_param($statement, "sssssssiiss",
+                $course["title"], $course["description"], $longDesc, $course["status"], $course["duration"],
+                $course["schedule"], $course["instructor"], $capacity, $enrolled, $startDate, $course["image"]
+            );
+            mysqli_stmt_execute($statement);
+            $courseId = mysqli_insert_id($conn);
+            mysqli_stmt_close($statement);
+        } else {
+            $longDesc = $course["long_description"] ?? null;
+            $startDate = $course["start_date"] ?? null;
+            $statement = mysqli_prepare($conn,
+                "UPDATE courses SET long_description = COALESCE(long_description, ?), start_date = COALESCE(start_date, ?) WHERE id = ?"
+            );
+            mysqli_stmt_bind_param($statement, "ssi", $longDesc, $startDate, $courseId);
+            mysqli_stmt_execute($statement);
+            mysqli_stmt_close($statement);
+        }
+
+        $hasLessons = findId($conn, "SELECT id FROM course_lessons WHERE course_id = ? LIMIT 1", (string) $courseId);
+        if ($hasLessons === null && !empty($course["lessons"])) {
+            $stmtLesson = mysqli_prepare($conn,
+                "INSERT INTO course_lessons (course_id, sort_order, title, lesson_date, location, is_done)
+                 VALUES (?, ?, ?, ?, ?, ?)"
+            );
+            foreach ($course["lessons"] as $index => $lesson) {
+                $order = $index + 1;
+                $location = $lesson["location"] ?? "አዳራሽ 3";
+                $isDone = !empty($lesson["is_done"]) ? 1 : 0;
+                $lessonDate = $lesson["lesson_date"] ?? null;
+                mysqli_stmt_bind_param($stmtLesson, "iisssi",
+                    $courseId, $order, $lesson["title"], $lessonDate, $location, $isDone
+                );
+                mysqli_stmt_execute($stmtLesson);
+            }
+            mysqli_stmt_close($stmtLesson);
+        }
+
+        $hasMaterials = findId($conn, "SELECT id FROM course_materials WHERE course_id = ? LIMIT 1", (string) $courseId);
+        if ($hasMaterials === null && !empty($course["materials"])) {
+            $stmtMaterial = mysqli_prepare($conn,
+                "INSERT INTO course_materials (course_id, sort_order, title, file_size, file_kind, file_url)
+                 VALUES (?, ?, ?, ?, ?, ?)"
+            );
+            foreach ($course["materials"] as $index => $material) {
+                $order = $index + 1;
+                $kind = $material["file_kind"] ?? "pdf";
+                $url = $material["file_url"] ?? "#";
+                mysqli_stmt_bind_param($stmtMaterial, "iissss",
+                    $courseId, $order, $material["title"], $material["file_size"], $kind, $url
+                );
+                mysqli_stmt_execute($stmtMaterial);
+            }
+            mysqli_stmt_close($stmtMaterial);
+        }
+    }
+
+    foreach ($courseAnnouncements as $announcement) {
+        $existing = findId($conn, "SELECT id FROM course_announcements WHERE title = ? LIMIT 1", $announcement["title"]);
+        if ($existing !== null) {
             continue;
         }
-        $students = explode("/", $course["students"]);
-        $enrolled = (int) $students[0];
-        $capacity = (int) ($students[1] ?? 0);
-        $statement = mysqli_prepare($conn,
-            "INSERT INTO courses (title, description, status, duration, schedule, instructor, capacity, enrolled_count, image)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        $targetCourseId = null;
+        if (!empty($announcement["course_title"])) {
+            $targetCourseId = findId($conn, "SELECT id FROM courses WHERE title = ? LIMIT 1", $announcement["course_title"]);
+        }
+        $audience = $announcement["audience"] ?? "የኮርስ ተማሪዎች";
+        $stmtAnn = mysqli_prepare($conn,
+            "INSERT INTO course_announcements (course_id, title, body, published_date, audience)
+             VALUES (?, ?, ?, ?, ?)"
         );
-        mysqli_stmt_bind_param($statement, "ssssssiis",
-            $course["title"], $course["description"], $course["status"], $course["duration"],
-            $course["schedule"], $course["instructor"], $capacity, $enrolled, $course["image"]
+        mysqli_stmt_bind_param($stmtAnn, "issss",
+            $targetCourseId, $announcement["title"], $announcement["body"], $announcement["published_date"], $audience
         );
-        mysqli_stmt_execute($statement);
-        mysqli_stmt_close($statement);
+        mysqli_stmt_execute($stmtAnn);
+        mysqli_stmt_close($stmtAnn);
     }
 
     $skipped = 0;

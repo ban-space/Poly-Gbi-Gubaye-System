@@ -16,6 +16,7 @@ $link = $newsStyle === 'home' ? $basePath . 'pages/news.php'
             <div class="date"><?= htmlspecialchars(formatEthiopianDate($news['published_date'])) ?></div>
             <h2><?= htmlspecialchars($news['title']) ?></h2>
             <p><?= htmlspecialchars($news['summary']) ?></p>
+            <a class="news-card__read-more" href="<?= htmlspecialchars($link) ?>">ተጨማሪ ያንብቡ <span>→</span></a>
         </div>
     </article>
 <?php else: ?>

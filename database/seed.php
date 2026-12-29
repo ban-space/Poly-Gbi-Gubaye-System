@@ -151,14 +151,18 @@ try {
     $skipped = 0;
     foreach ($news as $story) {
         $id = findId($conn, "SELECT id FROM news WHERE title = ? LIMIT 1", $story["title"]);
+        $body = $story["body"] ?? $story["summary"];
         if ($id !== null) {
+            $statement = mysqli_prepare($conn, "UPDATE news SET body = ? WHERE id = ?");
+            mysqli_stmt_bind_param($statement, "si", $body, $id);
+            mysqli_stmt_execute($statement);
+            mysqli_stmt_close($statement);
             continue;
         }
         if (empty($story["published_date"])) {
             $skipped++;
             continue;
         }
-        $body = $story["summary"];
         $statement = mysqli_prepare($conn,
             "INSERT INTO news (title, summary, body, published_date, category, image, alt_text)
              VALUES (?, ?, ?, ?, ?, ?, ?)"

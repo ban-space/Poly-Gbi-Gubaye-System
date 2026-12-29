@@ -4,7 +4,7 @@
 $isLight = $breadcrumbLight ?? true;
 $extraClass = $breadcrumbClass ?? '';
 ?>
-<nav class="breadcrumb<?= $isLight ? ' breadcrumb--light' : '' ?><?= $extraClass ? ' ' . htmlspecialchars($extraClass) : '' ?>" aria-label="Breadcrumb">
+<nav class="breadcrumb<?= $isLight ? ' breadcrumb--light' : '' ?><?= $extraClass ? ' ' . htmlspecialchars($extraClass) : '' ?>">
     <ol>
         <?php foreach ($breadcrumbItems as $item): ?>
             <li>

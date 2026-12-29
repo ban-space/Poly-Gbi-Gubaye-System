@@ -40,7 +40,7 @@ The team is building the interface incrementally with HTML, CSS, JavaScript, and
 
 The `components/` directory contains the shared public header and footer. The `utils/icons.php` helper returns SVG markup through `getIcon("location")`. Load it with `require_once` before calling it. The landing, course, family, ancestor, news, and footer views use this helper for their inline icons. Add a named case in the helper when another icon is needed. The course and news data files each return one shared array. The homepage uses `array_slice` to show the first six courses and first three stories. The listing pages use the same data with the reusable card components. Admin screens remain planned placeholders.
 
-For database setup, configure the credentials in config/db.ubuntu.php or config/db.window.php. The setup script prefers the Ubuntu file when both exist. Run php database/setup.php from the project folder to create the database and its six tables. Existing tables are left in place.
+For database setup, configure the credentials in config/db.ubuntu.php or config/db.window.php. The setup script prefers the Ubuntu file when both exist. Run php database/setup.php from the project folder to create the database and its tables. Existing tables are left in place.
 
 Run the site locally from the project folder with `php -S localhost:8000`, then open `http://localhost:8000`.
 
@@ -93,6 +93,13 @@ PolyCampus-Gibi-Gubaye/
 │   ├── leader.php                    Family leader area
 │   ├── login.php                     Sign-in screen
 │   └── signup.php                    Registration screen
+├── config/                            Local MySQL connection settings
+├── database/                          Schema, setup, and seed scripts
+│   ├── schema.sql
+│   ├── setup.php
+│   ├── seed.php
+│   ├── family-data.php                Ancestor and family queries
+│   └── content-data.php               Course and news queries
 ├── admin/                             Admin interface screens
 │   ├── index.php                     Dashboard overview
 │   ├── sidebar.php                   Admin navigation component reference
@@ -105,6 +112,7 @@ PolyCampus-Gibi-Gubaye/
 │   └── student-detail.php            Student details
 ├── data/                              PHP data arrays
 │   ├── courses.php                    Initial course data
+│   ├── course-announcements.php       Initial course announcements
 │   ├── news.php                       Initial news data
 │   ├── ancestors.php                  Initial ancestor data
 │   └── families.php                   Initial family data
@@ -115,7 +123,15 @@ PolyCampus-Gibi-Gubaye/
 │   ├── news-card.php                  Reusable news card
 │   ├── ancestor-card.php              Reusable ancestor card
 │   ├── family-card.php                Reusable family card
-│   └── filter-button.php             Course filters and ancestor tabs
+│   ├── filter-button.php              Course filters and ancestor tabs
+│   ├── breadcrumb.php                 Course detail breadcrumb
+│   ├── course-info-item.php           Course summary item
+│   ├── course-lesson-item.php         Lesson row
+│   ├── course-material-item.php       Material row
+│   ├── course-announcement-item.php   Announcement row
+│   ├── progress-bar.php               Course enrollment progress
+│   ├── status-badge.php               Course status label
+│   └── modal.php                      Enrollment confirmation
 ├── utils/                             Reusable helper functions
 │   ├── icons.php                      Returns reusable SVG icons by name
 │   └── ethiopian-date.php             Converts Ethiopian and Gregorian dates
@@ -130,7 +146,7 @@ PolyCampus-Gibi-Gubaye/
     │   ├── family.css                 Family pages
     │   ├── ancestor.css               Ancestor pages
     │   ├── news.css                   News pages
-│   ├── news-card.css                 Shared news card styles
+    │   ├── news-card.css                 Shared news card styles
     │   ├── signup.css                 Account screens
     │   ├── responsive.css             Responsive adjustments
     │   └── admin.css                  Admin interface styles
@@ -146,6 +162,8 @@ PolyCampus-Gibi-Gubaye/
 ```
 
 The public homepage, family page, and ancestor page read ancestors and families from MySQL through `database/family-data.php`. Course and news pages, including the homepage sections, read from MySQL through `database/content-data.php`. Family and member counts come from the database. The PHP data files remain the initial seed source.
+
+Course detail loads its course, lessons, materials, and announcements through `database/content-data.php`. Enrollment uses the `enrollments` table and requires a signed-in user session. The login and registration pages still need their form handlers.
 
 The course filters and ancestor tabs use `components/filter-button.php`. Course buttons filter cards with JavaScript. Ancestor tabs and banners use the same images as the ancestor cards.
 

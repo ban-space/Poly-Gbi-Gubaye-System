@@ -51,9 +51,9 @@ $basePath = '../';
         </section>
     <?php else: ?>
         <article class="article container">
-            <nav class="article-nav" aria-label="nav">
-                <a href="../index.php">መነሻ</a><span aria-hidden="true">›</span>
-                <a href="news.php">ዜና</a><span aria-hidden="true">›</span>
+            <nav class="article-nav">
+                <a href="../index.php">መነሻ</a><span>›</span>
+                <a href="news.php">ዜና</a><span>›</span>
                 <span><?= htmlspecialchars($news['category'] ?? 'ዜና', ENT_QUOTES, 'UTF-8') ?></span>
             </nav>
             <header class="article-header">
@@ -75,7 +75,7 @@ $basePath = '../';
             <div class="article-footer"><a class="article-back" href="news.php">← ወደ ዜና ይመለሱ</a></div>
         </article>
         <?php if ($relatedNews): ?>
-            <section class="article-related container" aria-labelledby="related-title">
+            <section class="article-related container">
                 <h2 id="related-title">ተዛማጅ ዜናዎች</h2>
                 <div class="article-related-grid">
                     <?php $newsStyle = 'listing'; foreach ($relatedNews as $news): include __DIR__ . '/../components/news-card.php'; endforeach; ?>

@@ -164,16 +164,16 @@ $basePath = '../';
                     <!-- Enrolled Tabs OR Locked Notice -->
                     <?php if ($isEnrolled): ?>
                         <section class="course-tabs-card" data-tabs>
-                            <div class="course-tabs-nav" role="tablist">
-                                <button type="button" class="course-tab-btn is-active" role="tab" aria-selected="true" data-tab-target="syllabus">
+                            <div class="course-tabs-nav">
+                                <button type="button" class="course-tab-btn is-active" data-tab-target="syllabus">
                                     <?= getIcon("calendar") ?>
                                     <span>የትምህርት መርሐ ግብር</span>
                                 </button>
-                                <button type="button" class="course-tab-btn" role="tab" aria-selected="false" data-tab-target="files">
+                                <button type="button" class="course-tab-btn" data-tab-target="files">
                                     <?= getIcon("file-text") ?>
                                     <span>ቁሳቁሶች/ፋይሎች</span>
                                 </button>
-                                <button type="button" class="course-tab-btn" role="tab" aria-selected="false" data-tab-target="news">
+                                <button type="button" class="course-tab-btn" data-tab-target="news">
                                     <?= getIcon("bell") ?>
                                     <span>ማስታወቂያዎች</span>
                                     <span class="course-tab-btn__badge"><?= count($announcements) ?></span>
@@ -181,7 +181,7 @@ $basePath = '../';
                             </div>
 
                             <div class="course-tabs-panels">
-                                <div class="course-tab-panel is-active" role="tabpanel" data-tab-panel="syllabus">
+                                <div class="course-tab-panel is-active" data-tab-panel="syllabus">
                                     <?php if (empty($lessons)): ?>
                                         <p class="course-empty-tab">ለዚህ ኮርስ የትምህርት መርሐ ግብር ገና አልተጨመረም።</p>
                                     <?php else: ?>
@@ -204,7 +204,7 @@ $basePath = '../';
                                     <?php endif; ?>
                                 </div>
 
-                                <div class="course-tab-panel" role="tabpanel" data-tab-panel="files" hidden>
+                                <div class="course-tab-panel" data-tab-panel="files" hidden>
                                     <?php if (empty($materials)): ?>
                                         <p class="course-empty-tab">ለዚህ ኮርስ ፋይሎች ገና አልተጫኑም።</p>
                                     <?php else: ?>
@@ -216,7 +216,7 @@ $basePath = '../';
                                     <?php endif; ?>
                                 </div>
 
-                                <div class="course-tab-panel" role="tabpanel" data-tab-panel="news" hidden>
+                                <div class="course-tab-panel" data-tab-panel="news" hidden>
                                     <?php if (empty($announcements)): ?>
                                         <p class="course-empty-tab">ለዚህ ኮርስ ማስታወቂያ የለም።</p>
                                     <?php else: ?>
@@ -341,7 +341,7 @@ $basePath = '../';
         <?php endif; ?>
     </main>
 
-    <div class="cd-toast" id="cd-toast" role="status" aria-live="polite"<?= $toastMessage !== '' ? '' : ' hidden' ?>>
+    <div class="cd-toast" id="cd-toast"<?= $toastMessage !== '' ? '' : ' hidden' ?>>
         <?= htmlspecialchars($toastMessage) ?>
     </div>
 

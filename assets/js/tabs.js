@@ -12,7 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
         buttons.forEach((btn) => {
           const active = btn === button;
           btn.classList.toggle("is-active", active);
-          btn.setAttribute("aria-selected", active ? "true" : "false");
         });
 
         panels.forEach((panel) => {

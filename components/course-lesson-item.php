@@ -7,7 +7,7 @@ $stateClass = $isDone ? ' is-done' : ($isCurrent ? ' is-current' : '');
 ?>
 <li class="lesson-item<?= $stateClass ?>">
     <?php if (!$isLast): ?>
-        <span class="lesson-item__line<?= $isDone ? ' is-done' : '' ?>" aria-hidden="true"></span>
+        <span class="lesson-item__line<?= $isDone ? ' is-done' : '' ?>"></span>
     <?php endif; ?>
     <span class="lesson-item__marker">
         <?php if ($isDone): ?>

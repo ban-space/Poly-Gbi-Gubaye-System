@@ -39,3 +39,38 @@ function getFamilies($conn, $ancestorSlug)
 
     return $families;
 }
+
+function getFamilyBySlug($conn, $familySlug)
+{
+    $statement = mysqli_prepare($conn, "
+        SELECT f.*, a.slug AS ancestor_slug, a.name AS ancestor_name
+        FROM families f
+        JOIN ancestors a ON a.id = f.ancestor_id
+        WHERE f.slug = ?
+        LIMIT 1
+    ");
+    mysqli_stmt_bind_param($statement, "s", $familySlug);
+    mysqli_stmt_execute($statement);
+    $result = mysqli_stmt_get_result($statement);
+    $family = mysqli_fetch_assoc($result) ?: null;
+    mysqli_stmt_close($statement);
+
+    return $family;
+}
+
+function getFamilyMembers($conn, $familyId)
+{
+    $statement = mysqli_prepare($conn, "
+        SELECT full_name, department, academic_year, photo
+        FROM users
+        WHERE family_id = ?
+        ORDER BY full_name
+    ");
+    mysqli_stmt_bind_param($statement, "i", $familyId);
+    mysqli_stmt_execute($statement);
+    $result = mysqli_stmt_get_result($statement);
+    $members = mysqli_fetch_all($result, MYSQLI_ASSOC);
+    mysqli_stmt_close($statement);
+
+    return $members;
+}

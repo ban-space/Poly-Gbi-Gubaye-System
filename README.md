@@ -122,7 +122,9 @@ PolyCampus-Gibi-Gubaye/
 │   ├── course-card.php                Reusable course card
 │   ├── news-card.php                  Reusable news card
 │   ├── ancestor-card.php              Reusable ancestor card
-│   ├── family-card.php                Reusable family card
+│   ├── family-card.php                Reusable family overview card
+│   ├── family-leader-card.php         Reusable father or mother card
+│   ├── family-member-card.php         Reusable family member card
 │   ├── filter-button.php              Course filters and ancestor tabs
 │   ├── breadcrumb.php                 Course detail breadcrumb
 │   ├── course-info-item.php           Course summary item
@@ -144,6 +146,7 @@ PolyCampus-Gibi-Gubaye/
     │   ├── home.css                   Landing page
     │   ├── courses.css                Course pages
     │   ├── family.css                 Family pages
+    │   ├── family-detail.css          Family leader and member details
     │   ├── ancestor.css               Ancestor pages
     │   ├── news.css                   News pages
     │   ├── news-card.css                 Shared news card styles
@@ -155,13 +158,14 @@ PolyCampus-Gibi-Gubaye/
     │   ├── header.js                  Header and mobile navigation
     │   ├── carousel.js                Landing page carousel controls
     │   ├── filter.js                  Course search and status filtering
+    │   ├── family-members.js          Family member search
     │   ├── tabs.js                    Course detail tabs
     │   ├── modal.js                   Dialog and modal behavior
     │   └── admin.js                   Admin interface behavior
     └── images/                        Site images and logo marks
 ```
 
-The public homepage, family page, and ancestor page read ancestors and families from MySQL through `database/family-data.php`. Course and news pages, including the homepage sections, read from MySQL through `database/content-data.php`. Family and member counts come from the database. The PHP data files remain the initial seed source.
+The public homepage, family page, ancestor page, and family detail page read ancestors and families from MySQL through `database/family-data.php`. The family detail page also reads registered members from the `users` table. Course and news pages, including the homepage sections, read from MySQL through `database/content-data.php`. Family and member counts come from the database. The PHP data files remain the initial seed source.
 
 Course detail loads its course, lessons, materials, and announcements through `database/content-data.php`. Enrollment uses the `enrollments` table and requires a signed-in user session. The login and registration pages still need their form handlers.
 

@@ -2,7 +2,8 @@
 .env
 *.log
 /uploads/*
-!/uploads/.gitkeep
+!/uploads/defaults/
+!/uploads/defaults/*
 !/uploads/users/
 /uploads/users/*
 !/uploads/users/.gitkeep

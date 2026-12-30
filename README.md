@@ -55,7 +55,7 @@ php database/seed.php
 
 The seed script reads the PHP data arrays and inserts missing ancestors, families, courses, and news. Run it once per local database and again after new seed entries are added. Existing records are kept unchanged, so edits to existing seed entries do not automatically sync. Ancestors and families are matched by slug, courses and news by title. Coordinate title changes and database edits with the team.
 
-Seeded images use paths under `assets/images/`. When an admin uploads an image later, the file will be saved under `uploads/` and its relative path stored in the database. If your local database already has the old remote image URLs, run `database/migrations/001-local-image-paths.sql` once to update those existing rows. New databases get the local paths when seeded. News without a valid published_date is skipped until its date is corrected. The news cards use `utils/ethiopian-date.php` to display Gregorian dates in the Ethiopian calendar. No user accounts are seeded.
+Seeded content images live in the tracked `uploads/defaults/` folder. User and future admin uploads go in the ignored `uploads/users/`, `uploads/news/`, or `uploads/courses/` folders, and their relative paths are stored in the database. For an existing database with remote image URLs, run the SQL files in `database/migrations/` in number order. New databases get the current paths when seeded. News without a valid published_date is skipped until its date is corrected. The news cards use `utils/ethiopian-date.php` to display Gregorian dates in the Ethiopian calendar. No user accounts are seeded.
 
 ## Visual system
 
@@ -145,7 +145,9 @@ PolyCampus-Gibi-Gubaye/
 │   ├── icons.php                      Returns reusable SVG icons by name
 │   └── ethiopian-date.php             Converts Ethiopian and Gregorian dates
 ├── design/                            Figma design reference
-├── uploads/users/                     Uploaded profile photos (ignored by Git)
+├── uploads/                           Images used by the site
+│   ├── defaults/                      Tracked seed images
+│   └── users/                         Uploaded profile photos (ignored by Git)
 └── assets/
     ├── css/
     │   ├── style.css                  Shared styles and design tokens

@@ -57,7 +57,7 @@ $families = getFamilies($conn, $currentId);
         <p>ቤተሰብ ይምረጡ፤ አባላቱን ይመልከቱ።</p>
 
         <div class="banner-meta">
-          <img class="banner-icon" src="<?= htmlspecialchars($ancestor['image']) ?>" alt="">
+          <img class="banner-icon" src="<?= htmlspecialchars($basePath . $ancestor['image']) ?>" alt="">
           <span><?= (int) $ancestor['family_count'] . ' ቤተሰቦች' ?></span>
           <span class="dot">•</span>
           <span><?= (int) $ancestor['member_count'] . ' አባላት' ?></span>

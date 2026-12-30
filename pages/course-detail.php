@@ -94,7 +94,7 @@ $basePath = '../';
             <!-- ===== HERO ===== -->
             <section class="course-hero">
                 <?php if (!empty($course['image'])): ?>
-                    <img class="course-hero__image" src="<?= htmlspecialchars($course['image']) ?>" alt="<?= htmlspecialchars($course['title']) ?>">
+                    <img class="course-hero__image" src="<?= htmlspecialchars($basePath . $course['image']) ?>" alt="<?= htmlspecialchars($course['title']) ?>">
                 <?php else: ?>
                     <div class="course-hero__placeholder"><?= getIcon("course-cross") ?></div>
                 <?php endif; ?>
@@ -312,7 +312,7 @@ $basePath = '../';
             ?>
             <div class="enroll-modal__summary">
                 <?php if (!empty($course['image'])): ?>
-                    <img class="enroll-modal__thumb" src="<?= htmlspecialchars($course['image']) ?>" alt="">
+                    <img class="enroll-modal__thumb" src="<?= htmlspecialchars($basePath . $course['image']) ?>" alt="">
                 <?php endif; ?>
                 <div>
                     <div class="enroll-modal__title"><?= htmlspecialchars($course['title']) ?></div>

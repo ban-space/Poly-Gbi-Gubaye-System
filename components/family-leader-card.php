@@ -4,7 +4,7 @@
 <article class="family-leader">
     <span class="family-leader__avatar">
         <?php if (!empty($leader['photo'])): ?>
-            <img src="<?= htmlspecialchars($leader['photo']) ?>" alt="">
+            <img src="<?= htmlspecialchars($basePath . $leader['photo']) ?>" alt="">
         <?php else: ?>
             <?= htmlspecialchars(mb_substr($leader['name'] ?: '—', 0, 1, 'UTF-8')) ?>
         <?php endif; ?>

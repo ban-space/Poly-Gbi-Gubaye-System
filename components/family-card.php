@@ -2,7 +2,7 @@
     <a href="family-detail.php?id=<?= htmlspecialchars($family['slug']) ?>" class="family-card">
         <div class="family-photo">
             <?php if ($family['photo']): ?>
-                <img src="<?= htmlspecialchars($family['photo']) ?>" alt="" loading="lazy">
+                <img src="<?= htmlspecialchars($basePath . $family['photo']) ?>" alt="" loading="lazy">
             <?php endif; ?>
             <h2><?= htmlspecialchars($family['name']) ?></h2>
         </div>

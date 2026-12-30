@@ -33,7 +33,7 @@ $basePath = '../';
     <main>
         <section class="family-detail-hero">
             <?php if (!empty($family['photo'])): ?>
-                <img class="family-detail-hero__image" src="<?= htmlspecialchars($family['photo']) ?>" alt="">
+                <img class="family-detail-hero__image" src="<?= htmlspecialchars($basePath . $family['photo']) ?>" alt="">
             <?php endif; ?>
             <div class="family-detail-hero__shade"></div>
             <div class="container family-detail-hero__content">

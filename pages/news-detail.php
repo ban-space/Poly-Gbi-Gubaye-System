@@ -65,7 +65,7 @@ $basePath = '../';
             </header>
             <?php if (!empty($news['image'])): ?>
                 <figure class="article-figure">
-                    <img src="<?= htmlspecialchars($news['image'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($news['alt_text'] ?? $news['title'], ENT_QUOTES, 'UTF-8') ?>">
+                    <img src="<?= htmlspecialchars($basePath . $news['image'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($news['alt_text'] ?? $news['title'], ENT_QUOTES, 'UTF-8') ?>">
                 </figure>
             <?php endif; ?>
             <div class="article-body">

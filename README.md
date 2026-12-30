@@ -55,7 +55,7 @@ php database/seed.php
 
 The seed script reads the PHP data arrays and inserts missing ancestors, families, courses, and news. Run it once per local database and again after new seed entries are added. Existing records are kept unchanged, so edits to existing seed entries do not automatically sync. Ancestors and families are matched by slug, courses and news by title. Coordinate title changes and database edits with the team.
 
-Image URLs are stored directly in the data files. News without a valid published_date is skipped until its date is corrected. The news cards use utils/ethiopian-date.php to display Gregorian dates in the Ethiopian calendar. No user accounts are seeded.
+Seeded images use paths under `assets/images/`. When an admin uploads an image later, the file will be saved under `uploads/` and its relative path stored in the database. If your local database already has the old remote image URLs, run `database/migrations/001-local-image-paths.sql` once to update those existing rows. New databases get the local paths when seeded. News without a valid published_date is skipped until its date is corrected. The news cards use `utils/ethiopian-date.php` to display Gregorian dates in the Ethiopian calendar. No user accounts are seeded.
 
 ## Visual system
 
@@ -99,7 +99,9 @@ PolyCampus-Gibi-Gubaye/
 │   ├── setup.php
 │   ├── seed.php
 │   ├── family-data.php                Ancestor and family queries
-│   └── content-data.php               Course and news queries
+│   ├── content-data.php               Course and news queries
+│   └── migrations/                    One-time updates for existing local databases
+│       └── 001-local-image-paths.sql
 ├── admin/                             Admin interface screens
 │   ├── index.php                     Dashboard overview
 │   ├── sidebar.php                   Admin navigation component reference
@@ -120,7 +122,7 @@ PolyCampus-Gibi-Gubaye/
 │   ├── signup.php
 │   ├── login.php
 │   └── logout.php
-├── components/                        Shared header and footer
+├── components/                        Shared header, footer, and cards
 │   ├── header.php
 │   ├── footer.php
 │   ├── course-card.php                Reusable course card
@@ -143,6 +145,7 @@ PolyCampus-Gibi-Gubaye/
 │   ├── icons.php                      Returns reusable SVG icons by name
 │   └── ethiopian-date.php             Converts Ethiopian and Gregorian dates
 ├── design/                            Figma design reference
+├── uploads/users/                     Uploaded profile photos (ignored by Git)
 └── assets/
     ├── css/
     │   ├── style.css                  Shared styles and design tokens
@@ -163,8 +166,8 @@ PolyCampus-Gibi-Gubaye/
     │   ├── header.js                  Header and mobile navigation
     │   ├── carousel.js                Landing page carousel controls
     │   ├── filter.js                  Course search and status filtering
-    │   ├── signup.js                  Registration year selection
     │   ├── family-members.js          Family member search
+    │   ├── signup.js                  Registration year selection
     │   ├── tabs.js                    Course detail tabs
     │   ├── modal.js                   Dialog and modal behavior
     │   └── admin.js                   Admin interface behavior

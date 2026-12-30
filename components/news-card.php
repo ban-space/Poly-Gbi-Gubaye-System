@@ -9,7 +9,7 @@ $link = $newsStyle === 'home' ? $basePath . 'pages/news.php'
 <?php if (!empty($featured)): ?>
     <article class="featured-card">
         <a href="<?= htmlspecialchars($link) ?>" class="featured-image image-link">
-            <img src="<?= htmlspecialchars($image) ?>" alt="<?= htmlspecialchars(($news['alt_text'] ?? '')) ?>">
+            <img src="<?= htmlspecialchars($basePath . $image) ?>" alt="<?= htmlspecialchars(($news['alt_text'] ?? '')) ?>">
             <span class="category"><?= htmlspecialchars(($news['category'] ?? '')) ?></span>
         </a>
         <div class="featured-content">
@@ -22,7 +22,7 @@ $link = $newsStyle === 'home' ? $basePath . 'pages/news.php'
 <?php else: ?>
     <article class="news-card">
         <a class="news-card__image-link" href="<?= htmlspecialchars($link) ?>">
-            <img src="<?= htmlspecialchars($image) ?>" alt="<?= htmlspecialchars(($news['alt_text'] ?? '')) ?>" loading="lazy">
+            <img src="<?= htmlspecialchars($basePath . $image) ?>" alt="<?= htmlspecialchars(($news['alt_text'] ?? '')) ?>" loading="lazy">
             <span class="news-card__tag"><?= htmlspecialchars(($news['category'] ?? '')) ?></span>
         </a>
         <div class="news-card__body">

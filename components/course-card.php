@@ -10,7 +10,7 @@ $progress = $course['capacity'] > 0
 <article class="course-card" data-status="<?= htmlspecialchars($course['status']) ?>" data-instructor="<?= htmlspecialchars($course['instructor'] ?? '') ?>">
     <a class="course-card__image-link" href="<?= htmlspecialchars($courseLink) ?>">
         <?php if ($image !== ''): ?>
-            <img src="<?= htmlspecialchars($image) ?>" alt="" loading="lazy">
+            <img src="<?= htmlspecialchars($basePath . $image) ?>" alt="" loading="lazy">
         <?php else: ?>
             <span class="course-card__placeholder"><?= getIcon("course-cross") ?></span>
         <?php endif; ?>

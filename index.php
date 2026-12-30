@@ -34,7 +34,7 @@ $courseData = getCourses($conn);
         <div class="home-hero__slides">
           <?php foreach ($newsData as $index => $story): ?>
             <article class="home-hero__slide" data-hero-slide <?= $index ? 'hidden' : '' ?>>
-              <img class="home-hero__image" src="<?= htmlspecialchars($story['image'] ?? '') ?>" alt="">
+              <img class="home-hero__image" src="<?= htmlspecialchars($basePath . ($story['image'] ?? '')) ?>" alt="">
               <div class="home-hero__shade"></div>
               <div class="container home-hero__content">
                 <div class="home-hero__story">
@@ -166,7 +166,7 @@ $courseData = getCourses($conn);
             <nav class="ancestor-grid">
               <?php foreach ($ancestors as $ancestor): ?>
                 <a class="ancestor-tile" href="pages/ancestor.php?id=<?= htmlspecialchars($ancestor['slug']) ?>">
-                  <img src="<?= htmlspecialchars($ancestor['image']) ?>" alt="" loading="lazy">
+                  <img src="<?= htmlspecialchars($basePath . $ancestor['image']) ?>" alt="" loading="lazy">
                   <span><?= htmlspecialchars($ancestor['name']) ?></span>
                 </a>
               <?php endforeach; ?>

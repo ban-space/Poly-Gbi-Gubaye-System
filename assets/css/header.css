@@ -113,6 +113,34 @@
     gap: 8px;
 }
 
+.header-signout {
+    display: inline;
+    margin: 0;
+}
+
+.header-signout button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.header-user-name {
+    max-width: 180px;
+    overflow: hidden;
+    color: var(--royal-800);
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.site-header--over-hero .header-user-name {
+    color: var(--white);
+}
+
+.site-header--over-hero.site-header--scrolled .header-user-name,
+.site-header--over-hero.site-header--menu-open .header-user-name {
+    color: var(--royal-800);
+}
+
 .header-button {
     display: inline-flex;
     height: 36px;
@@ -246,6 +274,14 @@
     height: 44px;
     min-height: 44px;
     flex: 1;
+}
+
+.mobile-navigation__actions .header-signout {
+    flex: 1;
+}
+
+.mobile-navigation__actions .header-signout .header-button {
+    width: 100%;
 }
 
 .site-header a:focus-visible,

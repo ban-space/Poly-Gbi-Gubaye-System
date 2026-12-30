@@ -4,7 +4,7 @@
 <article class="family-member" data-member-card data-search="<?= htmlspecialchars($member['full_name'] . ' ' . ($member['department'] ?? '')) ?>">
     <span class="family-member__avatar">
         <?php if (!empty($member['photo'])): ?>
-            <img src="<?= htmlspecialchars($member['photo']) ?>" alt="">
+            <img src="<?= htmlspecialchars($basePath . $member['photo']) ?>" alt="">
         <?php else: ?>
             <?= htmlspecialchars(mb_substr($member['full_name'], 0, 1, 'UTF-8')) ?>
         <?php endif; ?>

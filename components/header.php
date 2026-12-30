@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../utils/auth.php';
+$signedIn = !empty($_SESSION['user_id']);
 ?>
 <header class="site-header site-header--over-hero">
       <div class="container site-header__inner">
@@ -26,14 +28,15 @@
         </nav>
 
         <div class="site-header__actions">
-          <a class="header-button header-button--quiet" href="<?= $basePath ?>pages/login.php"
-            >ግባ</a
-          >
-          <a
-            class="header-button header-button--primary"
-            href="<?= $basePath ?>pages/signup.php"
-            >ተመዝገብ</a
-          >
+          <?php if ($signedIn): ?>
+            <span class="header-user-name"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?></span>
+            <form class="header-signout" action="<?= $basePath ?>handlers/logout.php" method="post">
+              <button class="header-button header-button--primary" type="submit">ውጣ</button>
+            </form>
+          <?php else: ?>
+            <a class="header-button header-button--quiet" href="<?= $basePath ?>pages/login.php">ግባ</a>
+            <a class="header-button header-button--primary" href="<?= $basePath ?>pages/signup.php">ተመዝገብ</a>
+          <?php endif; ?>
         </div>
 
         <details class="mobile-navigation">
@@ -47,16 +50,15 @@
               <li><a href="<?= $basePath ?>pages/news.php"<?= $activePage === "news.php" ? ' class="is-active"' : "" ?>>ዜና</a></li>
               <li><a href="<?= $basePath ?>pages/family.php"<?= $activePage === "family.php" ? ' class="is-active"' : "" ?>>ቤተሰብ</a></li>
               <li class="mobile-navigation__actions">
-                <a
-                  class="header-button header-button--quiet"
-                  href="<?= $basePath ?>pages/login.php"
-                  >ግባ</a
-                >
-                <a
-                  class="header-button header-button--primary"
-                  href="<?= $basePath ?>pages/signup.php"
-                  >ተመዝገብ</a
-                >
+                <?php if ($signedIn): ?>
+                  <span class="header-user-name"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?></span>
+                  <form class="header-signout" action="<?= $basePath ?>handlers/logout.php" method="post">
+                    <button class="header-button header-button--primary" type="submit">ውጣ</button>
+                  </form>
+                <?php else: ?>
+                  <a class="header-button header-button--quiet" href="<?= $basePath ?>pages/login.php">ግባ</a>
+                  <a class="header-button header-button--primary" href="<?= $basePath ?>pages/signup.php">ተመዝገብ</a>
+                <?php endif; ?>
               </li>
             </ul>
           </nav>

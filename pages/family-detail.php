@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../utils/auth.php';
 require_once __DIR__ . '/../database/family-data.php';
 $familySlug = $_GET['id'] ?? '';
 $family = getFamilyBySlug($conn, $familySlug);

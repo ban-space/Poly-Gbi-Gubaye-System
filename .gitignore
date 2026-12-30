@@ -2,7 +2,10 @@
 .env
 *.log
 /uploads/*
-!uploads/.gitkeep
+!/uploads/.gitkeep
+!/uploads/users/
+/uploads/users/*
+!/uploads/users/.gitkeep
 .DS_Store
 Thumbs.db
 /design/node_modules/

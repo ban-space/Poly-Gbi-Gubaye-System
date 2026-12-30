@@ -12,9 +12,9 @@ body {
     background-color: var(--cream-dark);
 }
 .register-card {
-    width: 55%;
+    width: min(100%, 1010px);
     max-width: 1010px;
-    min-height: 750px;
+    min-height: 0;
     padding: 60px;
     background: var(--white);
     border: 1px solid var(--line);
@@ -22,8 +22,33 @@ body {
     box-shadow: var(--shadow-card);
 }
 
-form {
+.register-card h1 {
+    margin: 0;
+    color: var(--royal-800);
+    font-family: var(--font-heading);
+    font-size: 30px;
+    text-align: center;
+}
+
+.register-card form {
     width: 100%;
+}
+
+.account-intro {
+    margin: 8px 0 20px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.form-message {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border-radius: 10px;
+}
+
+.form-message--error {
+    background: #fff1f0;
+    color: #9f2d20;
 }
 .form-group {
     display: flex;
@@ -98,10 +123,43 @@ form {
 .year-option:hover {
     border-color: #cbd1f7;
 }
-.year-option:focus {
+.year-option.is-selected {
     background-color: var(--royal-600);
     color: var(--white);
     border-color: var(--royal-600);
+}
+
+.profile-photo-field {
+    margin-bottom: 18px;
+}
+
+.profile-photo-field input[type="file"] {
+    height: auto;
+    min-height: 50px;
+    padding: 10px;
+}
+
+.profile-photo-field small {
+    color: var(--muted);
+}
+
+.account-switch {
+    margin: 22px 0 0;
+    color: var(--muted);
+    text-align: center;
+}
+
+.account-switch a {
+    color: var(--royal-800);
+    font-weight: 600;
+}
+
+.login-card {
+    max-width: 480px;
+}
+
+.login-card .form-group {
+    margin-bottom: 16px;
 }
 
 .password-input {
@@ -139,4 +197,21 @@ form {
 /* Give the shared header a dark background above the registration form. */
 .signup-page .page-container {
     border-top: 72px solid var(--royal-800);
+}
+
+@media (max-width: 700px) {
+    .page-container {
+        padding: 36px 20px;
+    }
+
+    .register-card {
+        padding: 28px 20px;
+        border-radius: 18px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
 }

@@ -116,6 +116,10 @@ PolyCampus-Gibi-Gubaye/
 │   ├── news.php                       Initial news data
 │   ├── ancestors.php                  Initial ancestor data
 │   └── families.php                   Initial family data
+├── handlers/                          Sign-up, sign-in, and sign-out handlers
+│   ├── signup.php
+│   ├── login.php
+│   └── logout.php
 ├── components/                        Shared header and footer
 │   ├── header.php
 │   ├── footer.php
@@ -135,6 +139,7 @@ PolyCampus-Gibi-Gubaye/
 │   ├── status-badge.php               Course status label
 │   └── modal.php                      Enrollment confirmation
 ├── utils/                             Reusable helper functions
+│   ├── auth.php                       Starts the shared PHP session
 │   ├── icons.php                      Returns reusable SVG icons by name
 │   └── ethiopian-date.php             Converts Ethiopian and Gregorian dates
 ├── design/                            Figma design reference
@@ -158,6 +163,7 @@ PolyCampus-Gibi-Gubaye/
     │   ├── header.js                  Header and mobile navigation
     │   ├── carousel.js                Landing page carousel controls
     │   ├── filter.js                  Course search and status filtering
+    │   ├── signup.js                  Registration year selection
     │   ├── family-members.js          Family member search
     │   ├── tabs.js                    Course detail tabs
     │   ├── modal.js                   Dialog and modal behavior
@@ -167,7 +173,7 @@ PolyCampus-Gibi-Gubaye/
 
 The public homepage, family page, ancestor page, and family detail page read ancestors and families from MySQL through `database/family-data.php`. The family detail page also reads registered members from the `users` table. Course and news pages, including the homepage sections, read from MySQL through `database/content-data.php`. Family and member counts come from the database. The PHP data files remain the initial seed source.
 
-Course detail loads its course, lessons, materials, and announcements through `database/content-data.php`. Enrollment uses the `enrollments` table and requires a signed-in user session. The login and registration pages still need their form handlers.
+Course detail loads its course, lessons, materials, and announcements through `database/content-data.php`. Enrollment uses the `enrollments` table and requires a signed-in user session. Sign-up and sign-in use the `users` table through the handlers in `handlers/`; new users have the student role and no family assignment. Profile photos are optional and saved under `uploads/users/`.
 
 The course filters and ancestor tabs use `components/filter-button.php`. Course buttons filter cards with JavaScript. Ancestor tabs and banners use the same images as the ancestor cards.
 

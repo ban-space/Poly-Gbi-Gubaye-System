@@ -90,7 +90,7 @@ PolyCampus-Gibi-Gubaye/
 │   ├── ancestor.php                  Families under one ancestor
 │   ├── family-detail.php             Family leaders and member list
 │   ├── my-family.php                 Student's own family area
-│   ├── leader.php                    Family leader area
+│   ├── leader.php                    Read-only family leader dashboard
 │   ├── login.php                     Sign-in screen
 │   └── signup.php                    Registration screen
 ├── config/                            Local MySQL connection settings
@@ -131,6 +131,8 @@ PolyCampus-Gibi-Gubaye/
 │   ├── family-card.php                Reusable family overview card
 │   ├── family-leader-card.php         Reusable father or mother card
 │   ├── family-member-card.php         Reusable family member card
+│   ├── leader-student-card.php        Reusable desktop row and mobile student card
+│   ├── leader-student-modal.php       Student details shown from the leader page
 │   ├── filter-button.php              Course filters and ancestor tabs
 │   ├── breadcrumb.php                 Course detail breadcrumb
 │   ├── course-info-item.php           Course summary item
@@ -139,7 +141,7 @@ PolyCampus-Gibi-Gubaye/
 │   ├── course-announcement-item.php   Announcement row
 │   ├── progress-bar.php               Course enrollment progress
 │   ├── status-badge.php               Course status label
-│   └── modal.php                      Enrollment confirmation
+│   └── modal.php                      Reusable modal window
 ├── utils/                             Reusable helper functions
 │   ├── auth.php                       Starts the shared PHP session
 │   ├── icons.php                      Returns reusable SVG icons by name
@@ -156,7 +158,9 @@ PolyCampus-Gibi-Gubaye/
     │   ├── home.css                   Landing page
     │   ├── courses.css                Course pages
     │   ├── family.css                 Family pages
-    │   ├── family-detail.css          Family leader and member details
+    │   ├── family-detail.css          Family details and member cards
+    │   ├── leader.css                Family leader dashboard
+    │   ├── modal.css                 Shared modal styles
     │   ├── ancestor.css               Ancestor pages
     │   ├── news.css                   News pages
     │   ├── news-card.css                 Shared news card styles
@@ -176,7 +180,7 @@ PolyCampus-Gibi-Gubaye/
     └── images/                        Site images and logo marks
 ```
 
-The public homepage, family page, ancestor page, and family detail page read ancestors and families from MySQL through `database/family-data.php`. The family detail page also reads registered members from the `users` table. Course and news pages, including the homepage sections, read from MySQL through `database/content-data.php`. Family and member counts come from the database. The PHP data files remain the initial seed source.
+The public homepage, family page, ancestor page, and family detail page read ancestors and families from MySQL through `database/family-data.php`. The family detail page also reads registered members from the `users` table. The leader page reads the family assigned to the signed-in leader and its members through the same helper. Leaders can view their family only; family assignment is handled outside the leader page. Course and news pages, including the homepage sections, read from MySQL through `database/content-data.php`. Family and member counts come from the database. The PHP data files remain the initial seed source.
 
 Course detail loads its course, lessons, materials, and announcements through `database/content-data.php`. Enrollment uses the `enrollments` table and requires a signed-in user session. Sign-up and sign-in use the `users` table through the handlers in `handlers/`; new users have the student role and no family assignment. Profile photos are optional and saved under `uploads/users/`.
 

@@ -1,8 +1,9 @@
 <?php
 require_once __DIR__ . '/../utils/auth.php';
 $signedIn = !empty($_SESSION['user_id']);
+$headerOverHero = $headerOverHero ?? true;
 ?>
-<header class="site-header site-header--over-hero">
+<header class="site-header<?= $headerOverHero ? ' site-header--over-hero' : '' ?>">
       <div class="container site-header__inner">
         <a class="site-brand" href="<?= $basePath ?>index.php">
           <img
@@ -24,6 +25,9 @@ $signedIn = !empty($_SESSION['user_id']);
             <li><a href="<?= $basePath ?>pages/courses.php"<?= $activePage === "courses.php" ? ' class="is-active"' : "" ?>>ኮርሶች</a></li>
             <li><a href="<?= $basePath ?>pages/news.php"<?= $activePage === "news.php" ? ' class="is-active"' : "" ?>>ዜና</a></li>
             <li><a href="<?= $basePath ?>pages/family.php"<?= $activePage === "family.php" ? ' class="is-active"' : "" ?>>ቤተሰብ</a></li>
+            <?php if (($_SESSION['role'] ?? '') === 'leader'): ?>
+              <li><a href="<?= $basePath ?>pages/leader.php"<?= $activePage === "leader.php" ? ' class="is-active"' : "" ?>>የመሪ ገጽ</a></li>
+            <?php endif; ?>
           </ul>
         </nav>
 
@@ -49,6 +53,9 @@ $signedIn = !empty($_SESSION['user_id']);
               <li><a href="<?= $basePath ?>pages/courses.php"<?= $activePage === "courses.php" ? ' class="is-active"' : "" ?>>ኮርሶች</a></li>
               <li><a href="<?= $basePath ?>pages/news.php"<?= $activePage === "news.php" ? ' class="is-active"' : "" ?>>ዜና</a></li>
               <li><a href="<?= $basePath ?>pages/family.php"<?= $activePage === "family.php" ? ' class="is-active"' : "" ?>>ቤተሰብ</a></li>
+              <?php if (($_SESSION['role'] ?? '') === 'leader'): ?>
+                <li><a href="<?= $basePath ?>pages/leader.php"<?= $activePage === "leader.php" ? ' class="is-active"' : "" ?>>የመሪ ገጽ</a></li>
+              <?php endif; ?>
               <li class="mobile-navigation__actions">
                 <?php if ($signedIn): ?>
                   <span class="header-user-name"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?></span>

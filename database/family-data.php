@@ -58,6 +58,42 @@ function getFamilyBySlug($conn, $familySlug)
     return $family;
 }
 
+function getLeaderFamily($conn, $leaderId)
+{
+    $statement = mysqli_prepare($conn, "
+        SELECT f.*, a.name AS ancestor_name
+        FROM users u
+        JOIN families f ON f.id = u.family_id
+        JOIN ancestors a ON a.id = f.ancestor_id
+        WHERE u.id = ? AND u.role = 'leader'
+        LIMIT 1
+    ");
+    mysqli_stmt_bind_param($statement, "i", $leaderId);
+    mysqli_stmt_execute($statement);
+    $result = mysqli_stmt_get_result($statement);
+    $family = mysqli_fetch_assoc($result) ?: null;
+    mysqli_stmt_close($statement);
+
+    return $family;
+}
+
+function getLeaderFamilyMembers($conn, $familyId)
+{
+    $statement = mysqli_prepare($conn, "
+        SELECT id, full_name, phone, email, gender, department, academic_year, photo, created_at
+        FROM users
+        WHERE family_id = ? AND role = 'student'
+        ORDER BY full_name
+    ");
+    mysqli_stmt_bind_param($statement, "i", $familyId);
+    mysqli_stmt_execute($statement);
+    $result = mysqli_stmt_get_result($statement);
+    $members = mysqli_fetch_all($result, MYSQLI_ASSOC);
+    mysqli_stmt_close($statement);
+
+    return $members;
+}
+
 function getFamilyMembers($conn, $familyId)
 {
     $statement = mysqli_prepare($conn, "

@@ -33,5 +33,11 @@ session_regenerate_id(true);
 $_SESSION['user_id'] = (int) $user['id'];
 $_SESSION['full_name'] = $user['full_name'];
 $_SESSION['role'] = $user['role'];
+
+if ($user['role'] === 'leader') {
+    header('Location: ../pages/leader.php');
+    exit;
+}
+
 header('Location: ../index.php');
 exit;

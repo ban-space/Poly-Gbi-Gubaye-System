@@ -41,6 +41,7 @@ $basePath = '../';
     <link rel="stylesheet" href="../assets/css/header.css">
     <link rel="stylesheet" href="../assets/css/courses.css">
     <link rel="stylesheet" href="../assets/css/course-detail.css">
+    <link rel="stylesheet" href="../assets/css/modal.css">
     <link rel="stylesheet" href="../assets/css/footer.css">
     <script src="../assets/js/header.js" defer></script>
     <script src="../assets/js/tabs.js" defer></script>

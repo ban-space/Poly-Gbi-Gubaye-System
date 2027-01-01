@@ -46,14 +46,12 @@ try {
         if ($ancestorId === null) {
             throw new RuntimeException("Ancestor missing for family " . $family["id"]);
         }
-        $father = $family["father"] === "ስም ያልተሞላ" ? null : $family["father"];
-        $mother = $family["mother"] === "ስም ያልተሞላ" ? null : $family["mother"];
         $statement = mysqli_prepare($conn,
-            "INSERT INTO families (ancestor_id, slug, name, father_name, mother_name, photo)
-             VALUES (?, ?, ?, ?, ?, ?)"
+            "INSERT INTO families (ancestor_id, slug, name, photo)
+             VALUES (?, ?, ?, ?)"
         );
-        mysqli_stmt_bind_param($statement, "isssss",
-            $ancestorId, $family["id"], $family["name"], $father, $mother, $family["photo"]
+        mysqli_stmt_bind_param($statement, "isss",
+            $ancestorId, $family["id"], $family["name"], $family["photo"]
         );
         mysqli_stmt_execute($statement);
         mysqli_stmt_close($statement);

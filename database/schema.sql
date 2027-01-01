@@ -17,10 +17,8 @@ CREATE TABLE IF NOT EXISTS families (
     ancestor_id INT UNSIGNED NOT NULL,
     slug VARCHAR(100) NOT NULL UNIQUE,
     name VARCHAR(200) NOT NULL,
-    father_name VARCHAR(200),
-    father_photo VARCHAR(500),
-    mother_name VARCHAR(200),
-    mother_photo VARCHAR(500),
+    father_user_id INT UNSIGNED,
+    mother_user_id INT UNSIGNED,
     photo VARCHAR(500),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (ancestor_id) REFERENCES ancestors(id)

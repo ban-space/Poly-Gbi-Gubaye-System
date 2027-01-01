@@ -3,6 +3,7 @@ require_once __DIR__ . '/guard.php';
 require_once __DIR__ . '/../database/course-data.php';
 require_once __DIR__ . '/../database/admin-data.php';
 require_once __DIR__ . '/../utils/icons.php';
+require_once __DIR__ . '/../utils/ethiopian-date.php';
 
 $activeAdminPage = 'courses';
 

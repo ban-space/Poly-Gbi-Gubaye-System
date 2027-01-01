@@ -27,7 +27,7 @@ $status = $course['status'];
             <span><i style="width: <?= $enrollmentPercent ?>%"></i></span>
         </div>
     </td>
-    <td><?= !empty($course['start_date']) ? htmlspecialchars($course['start_date']) : '—' ?></td>
+    <td><?= !empty($course['start_date']) ? htmlspecialchars(formatEthiopianDate($course['start_date'])) : '—' ?></td>
     <td>
         <div class="admin-course-actions">
             <a class="admin-course-action" href="../pages/course-detail.php?id=<?= (int) $course['id'] ?>" title="መመልከት"><?= getIcon('eye') ?></a>

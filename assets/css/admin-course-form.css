@@ -79,6 +79,25 @@
     font-weight: 600;
 }
 
+.admin-course-date-field {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.admin-course-date-field legend {
+    margin-bottom: 8px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-course-date-selects {
+    display: grid;
+    grid-template-columns: 0.7fr 1.4fr 0.9fr;
+    gap: 8px;
+}
+
 .admin-course-field input,
 .admin-course-field textarea,
 .admin-course-field select {

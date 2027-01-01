@@ -3,6 +3,7 @@ require_once __DIR__ . '/guard.php';
 require_once __DIR__ . '/../database/course-data.php';
 require_once __DIR__ . '/../database/admin-data.php';
 require_once __DIR__ . '/../utils/icons.php';
+require_once __DIR__ . '/../utils/ethiopian-date.php';
 
 $activeAdminPage = 'courses';
 $courseId = isset($_GET['id']) ? (int) $_GET['id'] : 0;
@@ -23,6 +24,21 @@ $values = [
     'instructor' => $course['instructor'] ?? '',
     'status' => $course['status'] ?? 'open',
 ];
+$ethiopianMonths = ['መስከረም', 'ጥቅምት', 'ኅዳር', 'ታኅሣሥ', 'ጥር', 'የካቲት', 'መጋቢት', 'ሚያዝያ', 'ግንቦት', 'ሰኔ', 'ሐምሌ', 'ነሐሴ', 'ጳጉሜ'];
+$ethiopianDate = ['year' => '', 'month' => '', 'day' => ''];
+if (!empty($values['start_date'])) {
+    $formattedDate = formatEthiopianDate($values['start_date']);
+    if (preg_match('/^(.+) (\d+), (\d+)$/u', $formattedDate, $dateParts)) {
+        $monthNumber = array_search($dateParts[1], $ethiopianMonths, true);
+        if ($monthNumber !== false) {
+            $ethiopianDate = [
+                'year' => $dateParts[3],
+                'month' => (string) ($monthNumber + 1),
+                'day' => $dateParts[2],
+            ];
+        }
+    }
+}
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -30,6 +46,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (isset($_POST[$field])) {
             $values[$field] = trim($_POST[$field]);
         }
+    }
+    foreach ($ethiopianDate as $field => $value) {
+        $ethiopianDate[$field] = trim($_POST['ethiopian_' . $field] ?? '');
     }
 
     $validStatuses = ['open', 'soon', 'ongoing', 'closed'];
@@ -43,8 +62,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'የተማሪ ብዛት ከተመዘገቡት ተማሪዎች ያነሰ መሆን የለበትም።';
     } elseif (!in_array($values['status'], $validStatuses, true)) {
         $error = 'የኮርሱን ሁኔታ ይምረጡ።';
-    } elseif ($values['start_date'] !== '' && (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $values['start_date'], $dateParts) || !checkdate((int) ($dateParts[2] ?? 0), (int) ($dateParts[3] ?? 0), (int) ($dateParts[1] ?? 0)))) {
-        $error = 'የመጀመሪያ ቀኑን በትክክል ያስገቡ።';
+    }
+
+    $startDate = null;
+    $dateSelected = count(array_filter($ethiopianDate, static fn($part) => $part !== '')) > 0;
+    if ($error === '' && $dateSelected) {
+        if (in_array('', $ethiopianDate, true)) {
+            $error = 'የኢትዮጵያን ዓመት፣ ወር እና ቀን ሙሉ ይምረጡ።';
+        } else {
+            try {
+                $startDate = toGregorianDate((int) $ethiopianDate['year'], (int) $ethiopianDate['month'], (int) $ethiopianDate['day']);
+            } catch (InvalidArgumentException $exception) {
+                $error = 'የኢትዮጵያ ቀኑ ትክክል አይደለም።';
+            }
+        }
     }
 
     $imagePath = $course['image'] ?? null;
@@ -79,7 +110,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error === '') {
         $summary = mb_substr($values['description'], 0, 500, 'UTF-8');
-        $startDate = $values['start_date'] === '' ? null : $values['start_date'];
         $duration = $values['duration'] === '' ? null : $values['duration'];
         $schedule = $values['schedule'] === '' ? null : $values['schedule'];
         $instructor = $values['instructor'] === '' ? null : $values['instructor'];
@@ -113,6 +143,11 @@ $statusLabels = [
     'ongoing' => 'በመካሄድ ላይ',
     'closed' => 'ምዝገባ ተዘግቷል',
 ];
+$todayEthiopianDate = formatEthiopianDate(date('Y-m-d'));
+$currentEthiopianYear = preg_match('/, (\d+)$/', $todayEthiopianDate, $yearMatch) ? (int) $yearMatch[1] : 2017;
+$selectedEthiopianYear = $ethiopianDate['year'] === '' ? $currentEthiopianYear : (int) $ethiopianDate['year'];
+$firstEthiopianYear = 2019;
+$lastEthiopianYear = max($currentEthiopianYear + 10, $selectedEthiopianYear);
 ?>
 <!DOCTYPE html>
 <html lang="am">
@@ -160,10 +195,30 @@ $statusLabels = [
                         </label>
 
                         <div class="admin-course-form-fields">
-                            <label class="admin-course-field">
-                                <span>የመጀመሪያ ቀን</span>
-                                <input type="date" name="start_date" value="<?= htmlspecialchars($values['start_date']) ?>">
-                            </label>
+                            <fieldset class="admin-course-field admin-course-date-field">
+                                <legend>የመጀመሪያ ቀን በኢትዮጵያ ዘመን</legend>
+                                <div class="admin-course-date-selects">
+                                    <select name="ethiopian_day">
+                                        <option value="">ቀን</option>
+                                        <?php for ($day = 1; $day <= 30; $day++): ?>
+                                            <option value="<?= $day ?>"<?= $ethiopianDate['day'] === (string) $day ? ' selected' : '' ?>><?= $day ?></option>
+                                        <?php endfor; ?>
+                                    </select>
+                                    <select name="ethiopian_month">
+                                        <option value="">ወር</option>
+                                        <?php foreach ($ethiopianMonths as $monthIndex => $monthName): ?>
+                                            <option value="<?= $monthIndex + 1 ?>"<?= $ethiopianDate['month'] === (string) ($monthIndex + 1) ? ' selected' : '' ?>><?= htmlspecialchars($monthName) ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <select name="ethiopian_year">
+                                        <option value="">ዓመት</option>
+                                        <?php for ($year = $firstEthiopianYear; $year <= $lastEthiopianYear; $year++): ?>
+                                            <option value="<?= $year ?>"<?= $ethiopianDate['year'] === (string) $year ? ' selected' : '' ?>><?= $year ?></option>
+                                        <?php endfor; ?>
+                                    </select>
+                                </div>
+                                <small>ቀኑን ሙሉ ባዶ ቢተዉት የመጀመሪያ ቀን አይመዘገብም።</small>
+                            </fieldset>
                             <label class="admin-course-field">
                                 <span>የቆይታ ጊዜ</span>
                                 <input type="text" name="duration" value="<?= htmlspecialchars($values['duration']) ?>" placeholder="ለምሳሌ፦ 3 ወራት">

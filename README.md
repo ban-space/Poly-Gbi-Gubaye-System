@@ -46,7 +46,7 @@ Run the site locally from the project folder with `php -S localhost:8000`, then 
 
 ## Local database collaboration
 
-After pulling changes, run these commands from the project folder.
+For an existing local database, apply any new numbered migration in `database/migrations/` before running setup and seed. After that, run these commands from the project folder.
 
 ```bash
 php database/setup.php
@@ -55,7 +55,7 @@ php database/seed.php
 
 The seed script reads the PHP data arrays and inserts missing ancestors, families, courses, and news. Run it once per local database and again after new seed entries are added. Existing records are kept unchanged, so edits to existing seed entries do not automatically sync. Ancestors and families are matched by slug, courses and news by title. Coordinate title changes and database edits with the team.
 
-Seeded content images live in the tracked `uploads/defaults/` folder. User and future admin uploads go in the ignored `uploads/users/`, `uploads/news/`, or `uploads/courses/` folders, and their relative paths are stored in the database. For an existing database with remote image URLs, run the SQL files in `database/migrations/` in number order. New databases get the current paths when seeded. News without a valid published_date is skipped until its date is corrected. The news cards use `utils/ethiopian-date.php` to display Gregorian dates in the Ethiopian calendar. No user accounts are seeded.
+Seeded content images live in the tracked `uploads/defaults/` folder. User and future admin uploads go in the ignored `uploads/users/`, `uploads/news/`, or `uploads/courses/` folders, and their relative paths are stored in the database. For an existing database, run the SQL files in `database/migrations/` in number order before setup and seed. Migration `003-family-leaders-as-users.sql` links existing male and female leader accounts to family parent slots, then removes the sample parent name and photo fields. New databases use the current schema. News without a valid published_date is skipped until its date is corrected. The news cards use `utils/ethiopian-date.php` to display Gregorian dates in the Ethiopian calendar. No user accounts are seeded.
 
 ## Visual system
 
@@ -100,18 +100,27 @@ PolyCampus-Gibi-Gubaye/
 │   ├── seed.php
 │   ├── family-data.php                Ancestor and family queries
 │   ├── content-data.php               Course and news queries
+│   ├── admin-data.php                 Admin dashboard queries
 │   └── migrations/                    One-time updates for existing local databases
-│       └── 001-local-image-paths.sql
+│       ├── 001-local-image-paths.sql
+│       ├── 002-move-seeded-images-to-uploads.sql
+│       └── 003-family-leaders-as-users.sql
 ├── admin/                             Admin interface screens
+│   ├── guard.php                     Admin-only page check
 │   ├── index.php                     Dashboard overview
-│   ├── sidebar.php                   Admin navigation component reference
 │   ├── courses.php                   Course management
 │   ├── course-form.php               Add/edit course form
 │   ├── news.php                      News management
 │   ├── news-form.php                 Add/edit news form
 │   ├── families.php                  Family management
 │   ├── students.php                  Student directory
-│   └── student-detail.php            Student details
+│   ├── student-detail.php            Student details
+│   └── components/                   Admin-only reusable interface pieces
+│       ├── sidebar.php
+│       ├── topbar.php
+│       ├── stat-card.php
+│       ├── unassigned-student-row.php
+│       └── course-progress.php
 ├── data/                              PHP data arrays
 │   ├── courses.php                    Initial course data
 │   ├── course-announcements.php       Initial course announcements
@@ -161,12 +170,13 @@ PolyCampus-Gibi-Gubaye/
     │   ├── family-detail.css          Family details and member cards
     │   ├── leader.css                Family leader dashboard
     │   ├── modal.css                 Shared modal styles
+    │   ├── admin.css                 Shared admin shell and navigation
+    │   ├── admin-dashboard.css       Admin dashboard layout and cards
     │   ├── ancestor.css               Ancestor pages
     │   ├── news.css                   News pages
     │   ├── news-card.css                 Shared news card styles
     │   ├── signup.css                 Account screens
-    │   ├── responsive.css             Responsive adjustments
-    │   └── admin.css                  Admin interface styles
+    │   └── responsive.css             Responsive adjustments
     ├── js/
     │   ├── main.js                    Shared interface behavior
     │   ├── header.js                  Header and mobile navigation
@@ -180,7 +190,7 @@ PolyCampus-Gibi-Gubaye/
     └── images/                        Site images and logo marks
 ```
 
-The public homepage, family page, ancestor page, and family detail page read ancestors and families from MySQL through `database/family-data.php`. The family detail page also reads registered members from the `users` table. The leader page reads the family assigned to the signed-in leader and its members through the same helper. Leaders can view their family only; family assignment is handled outside the leader page. Course and news pages, including the homepage sections, read from MySQL through `database/content-data.php`. Family and member counts come from the database. The PHP data files remain the initial seed source.
+The public homepage, family page, ancestor page, and family detail page read ancestors and families from MySQL through `database/family-data.php`. Family father and mother details come from the leader accounts referenced by `families.father_user_id` and `families.mother_user_id`. Student accounts use `users.family_id` for family membership. The family detail page also reads registered students from the `users` table. The leader page finds the signed-in leader through the family’s father or mother reference and lists students assigned to that family. Course and news pages, including the homepage sections, read from MySQL through `database/content-data.php`. Family and member counts come from the database. The PHP data files remain the initial seed source.
 
 Course detail loads its course, lessons, materials, and announcements through `database/content-data.php`. Enrollment uses the `enrollments` table and requires a signed-in user session. Sign-up and sign-in use the `users` table through the handlers in `handlers/`; new users have the student role and no family assignment. Profile photos are optional and saved under `uploads/users/`.
 
@@ -200,7 +210,7 @@ The course filters and ancestor tabs use `components/filter-button.php`. Course 
 
 ### Admin pages
 
-The admin area is part of the product design. Its pages cover dashboard summaries, course and news management, family browsing, and student records. Build these screens when the team reaches that part of the assignment; no admin behavior or authentication is implemented in the current skeleton.
+The admin area is being built as a separate set of PHP pages under `admin/`. `guard.php` limits those pages to signed-in admin accounts. The dashboard uses live database counts and lists students who have not yet been assigned to a family; the remaining admin screens are still placeholders.
 
 ### CSS and JavaScript
 

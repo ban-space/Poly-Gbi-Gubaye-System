@@ -16,7 +16,7 @@ if ($phone === '' || $password === '') {
 }
 
 require_once __DIR__ . '/../config/conn.php';
-$statement = mysqli_prepare($conn, 'SELECT id, full_name, password_hash, role FROM users WHERE phone = ? LIMIT 1');
+$statement = mysqli_prepare($conn, 'SELECT id, full_name, photo, password_hash, role FROM users WHERE phone = ? LIMIT 1');
 mysqli_stmt_bind_param($statement, 's', $phone);
 mysqli_stmt_execute($statement);
 $result = mysqli_stmt_get_result($statement);
@@ -32,10 +32,16 @@ if (!$user || !password_verify($password, $user['password_hash'])) {
 session_regenerate_id(true);
 $_SESSION['user_id'] = (int) $user['id'];
 $_SESSION['full_name'] = $user['full_name'];
+$_SESSION['photo'] = $user['photo'];
 $_SESSION['role'] = $user['role'];
 
 if ($user['role'] === 'leader') {
     header('Location: ../pages/leader.php');
+    exit;
+}
+
+if ($user['role'] === 'admin') {
+    header('Location: ../admin/index.php');
     exit;
 }
 

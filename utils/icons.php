@@ -91,6 +91,18 @@ function getIcon($name)
                 /></svg
             >';
 
+        case "dashboard":
+            return '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>';
+
+        case "newspaper":
+            return '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 1-2Z"/><path d="M7 8h4v4H7zM14 8h3M14 12h3M7 16h10"/></svg>';
+
+        case "megaphone":
+            return '<svg viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 13v-2Z"/><path d="m7 14 2 6h4l-2-5M21 10v4"/></svg>';
+
+        case "logout":
+            return '<svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/></svg>';
+
         case "stat-book":
             return '<svg viewBox="0 0 24 24">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />

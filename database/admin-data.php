@@ -136,6 +136,50 @@ function getAdminAncestors($conn)
     return mysqli_fetch_all($result, MYSQLI_ASSOC);
 }
 
+function getAdminAnnouncements($conn)
+{
+    $result = mysqli_query($conn, '
+        SELECT ca.id, ca.course_id, ca.title, ca.body, ca.published_date,
+            COALESCE(c.title, "ሁሉም ተማሪዎች") AS audience
+        FROM course_announcements ca
+        LEFT JOIN courses c ON c.id = ca.course_id
+        ORDER BY ca.published_date DESC, ca.id DESC
+    ');
+
+    return mysqli_fetch_all($result, MYSQLI_ASSOC);
+}
+
+function saveAdminAnnouncement($conn, $announcement)
+{
+    $statement = mysqli_prepare($conn, '
+        INSERT INTO course_announcements (course_id, title, body, published_date, audience)
+        VALUES (?, ?, ?, ?, ?)
+    ');
+    mysqli_stmt_bind_param(
+        $statement,
+        'issss',
+        $announcement['course_id'],
+        $announcement['title'],
+        $announcement['body'],
+        $announcement['published_date'],
+        $announcement['audience']
+    );
+    $saved = mysqli_stmt_execute($statement);
+    mysqli_stmt_close($statement);
+
+    return $saved;
+}
+
+function deleteAdminAnnouncement($conn, $announcementId)
+{
+    $statement = mysqli_prepare($conn, 'DELETE FROM course_announcements WHERE id = ?');
+    mysqli_stmt_bind_param($statement, 'i', $announcementId);
+    $deleted = mysqli_stmt_execute($statement);
+    mysqli_stmt_close($statement);
+
+    return $deleted;
+}
+
 function getAdminStudents($conn)
 {
     $result = mysqli_query($conn, '

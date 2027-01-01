@@ -19,29 +19,21 @@ $stats = [
         'label' => 'ጠቅላላ ተማሪዎች',
         'value' => $counts['student_count'],
         'note' => 'የተመዘገቡ ተማሪዎች',
-        'icon' => 'stat-users',
-        'tone' => 'blue',
     ],
     [
         'label' => 'ንቁ ኮርሶች',
         'value' => $counts['active_course_count'],
         'note' => 'ክፍት ወይም በመካሄድ ላይ',
-        'icon' => 'stat-book',
-        'tone' => 'gold',
     ],
     [
         'label' => 'ጠቅላላ ቤተሰቦች',
         'value' => $counts['family_count'],
         'note' => 'በቤተሰብ ዝርዝሩ ውስጥ',
-        'icon' => 'heart',
-        'tone' => 'green',
     ],
     [
         'label' => 'ቤተሰብ ያልተመደቡ',
         'value' => $counts['unassigned_student_count'],
         'note' => 'ቤተሰብ የሚጠብቁ ተማሪዎች',
-        'icon' => 'user',
-        'tone' => 'sky',
     ],
 ];
 ?>

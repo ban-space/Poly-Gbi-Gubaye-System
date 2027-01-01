@@ -15,51 +15,13 @@
 
 .admin-stat-card {
     display: grid;
-    min-height: 176px;
+    min-height: 132px;
     align-content: space-between;
     padding: 18px;
 }
 
-.admin-stat-card__icon {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    place-items: center;
-    border-radius: 11px;
-}
-
-.admin-stat-card__icon svg {
-    width: 21px;
-    height: 21px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.8;
-}
-
-.admin-stat-card__icon--blue {
-    background: var(--royal-800);
-    color: var(--gold-400);
-}
-
-.admin-stat-card__icon--gold {
-    background: var(--gold-100);
-    color: var(--gold-700);
-}
-
-.admin-stat-card__icon--green {
-    background: #e6f0e7;
-    color: #2e7d32;
-}
-
-.admin-stat-card__icon--sky {
-    background: #e3f0fb;
-    color: #1565c0;
-}
-
 .admin-stat-card>strong {
-    margin-top: 18px;
+    margin: 0;
     color: var(--ink);
     font-family: var(--font-heading);
     font-size: 32px;
@@ -263,7 +225,7 @@
     }
 
     .admin-stat-card {
-        min-height: 184px;
+        min-height: 140px;
         padding: 18px;
     }
 

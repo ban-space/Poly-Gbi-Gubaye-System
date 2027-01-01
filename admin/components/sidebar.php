@@ -4,43 +4,36 @@ $adminNavigation = [
         'label' => 'ዳሽቦርድ',
         'page' => 'dashboard',
         'href' => 'index.php',
-        'icon' => 'dashboard',
     ],
     [
         'label' => 'ኮርሶች',
         'page' => 'courses',
         'href' => 'courses.php',
-        'icon' => 'stat-book',
     ],
     [
         'label' => 'ዜና',
         'page' => 'news',
         'href' => 'news.php',
-        'icon' => 'newspaper',
     ],
     [
         'label' => 'ቤተሰቦች',
         'page' => 'families',
         'href' => 'families.php',
-        'icon' => 'heart',
     ],
     [
         'label' => 'ተማሪዎች',
         'page' => 'students',
         'href' => 'students.php',
-        'icon' => 'users',
     ],
     [
         'label' => 'መሪዎች',
         'page' => 'leaders',
         'href' => 'leaders.php',
-        'icon' => 'user',
     ],
     [
         'label' => 'ማስታወቂያዎች',
         'page' => 'announcements',
         'href' => 'announcements.php',
-        'icon' => 'megaphone',
     ],
 ];
 ?>
@@ -54,7 +47,6 @@ $adminNavigation = [
     </a>
 
     <nav class="admin-navigation">
-        <div class="admin-sidebar__label">ዋና ምናሌ</div>
         <?php foreach ($adminNavigation as $item): ?>
             <?php
             $hasChildren = isset($item['items']);
@@ -70,7 +62,6 @@ $adminNavigation = [
                         data-admin-nav-toggle
                         data-open="<?= $isOpen ? 'true' : 'false' ?>"
                     >
-                        <?= getIcon($item['icon']) ?>
                         <span><?= htmlspecialchars($item['label']) ?></span>
                         <span class="admin-navigation__chevron"></span>
                     </button>
@@ -89,7 +80,6 @@ $adminNavigation = [
                         href="<?= htmlspecialchars($item['href']) ?>"
                         data-admin-nav-link
                     >
-                        <?= getIcon($item['icon']) ?>
                         <span><?= htmlspecialchars($item['label']) ?></span>
                     </a>
                 <?php endif; ?>

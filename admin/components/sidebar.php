@@ -15,11 +15,8 @@ $adminNavigation = [
     [
         'label' => 'ዜና',
         'page' => 'news',
+        'href' => 'news.php',
         'icon' => 'newspaper',
-        'items' => [
-            ['label' => 'ሁሉም ዜናዎች', 'page' => 'news', 'href' => 'news.php'],
-            ['label' => 'አዲስ ዜና ጨምር', 'page' => 'news-form', 'href' => 'news-form.php'],
-        ],
     ],
     [
         'label' => 'ቤተሰቦች',

@@ -122,6 +122,7 @@ PolyCampus-Gibi-Gubaye/
 │       ├── topbar.php
 │       ├── stat-card.php
 │       ├── course-row.php
+│       ├── news-row.php
 │       ├── unassigned-student-row.php
 │       └── course-progress.php
 ├── data/                              PHP data arrays
@@ -177,6 +178,9 @@ PolyCampus-Gibi-Gubaye/
     │   ├── admin-dashboard.css       Admin dashboard layout and cards
     │   ├── admin-courses.css         Admin course list styles
     │   ├── admin-course-form.css     Admin course create and edit form
+│   ├── admin-news.css            Admin news list styles
+│   ├── admin-news-form.css       Admin news create and edit form
+    │   ├── admin-news.css            Admin news list styles
     │   ├── ancestor.css               Ancestor pages
     │   ├── news.css                   News pages
     │   ├── news-card.css                 Shared news card styles
@@ -192,7 +196,8 @@ PolyCampus-Gibi-Gubaye/
     │   ├── tabs.js                    Course detail tabs
     │   ├── modal.js                   Dialog and modal behavior
     │   ├── admin.js                   Shared admin shell behavior
-    │   └── admin-courses.js           Course list search
+    │   ├── admin-courses.js           Course list search
+    │   └── admin-news.js              News list search
     └── images/                        Site images and logo marks
 ```
 
@@ -216,7 +221,7 @@ The course filters and ancestor tabs use `components/filter-button.php`. Course 
 
 ### Admin pages
 
-The admin area is being built as a separate set of PHP pages under `admin/`. `guard.php` limits those pages to signed-in admin accounts. The dashboard uses live database counts and lists students who have not yet been assigned to a family. The courses page lists database courses, supports title search, and links to a shared create/edit course form.
+The admin area is being built as a separate set of PHP pages under `admin/`. `guard.php` limits those pages to signed-in admin accounts. The dashboard uses live database counts and lists students who have not yet been assigned to a family. The courses and news pages list database records, support title search, and provide add, view, edit, and delete actions. The course and news forms are each shared for creating and editing their records.
 
 ### CSS and JavaScript
 

@@ -85,3 +85,29 @@ function deleteAdminCourse($conn, $courseId)
 
     return $deleted;
 }
+
+function deleteAdminNews($conn, $newsId)
+{
+    $statement = mysqli_prepare($conn, 'DELETE FROM news WHERE id = ?');
+    mysqli_stmt_bind_param($statement, 'i', $newsId);
+    $deleted = mysqli_stmt_execute($statement);
+    mysqli_stmt_close($statement);
+
+    return $deleted;
+}
+
+function saveAdminNews($conn, $newsId, $news)
+{
+    if ($newsId > 0) {
+        $statement = mysqli_prepare($conn, 'UPDATE news SET title = ?, summary = ?, body = ?, published_date = ?, category = ?, image = ?, alt_text = ? WHERE id = ?');
+        mysqli_stmt_bind_param($statement, 'sssssssi', $news['title'], $news['summary'], $news['body'], $news['published_date'], $news['category'], $news['image'], $news['alt_text'], $newsId);
+    } else {
+        $statement = mysqli_prepare($conn, 'INSERT INTO news (title, summary, body, published_date, category, image, alt_text) VALUES (?, ?, ?, ?, ?, ?, ?)');
+        mysqli_stmt_bind_param($statement, 'sssssss', $news['title'], $news['summary'], $news['body'], $news['published_date'], $news['category'], $news['image'], $news['alt_text']);
+    }
+
+    $saved = mysqli_stmt_execute($statement);
+    mysqli_stmt_close($statement);
+
+    return $saved;
+}

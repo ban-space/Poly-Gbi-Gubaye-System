@@ -1,0 +1,218 @@
+.admin-news-form-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.admin-news-form-heading h1 {
+    margin: 0;
+    color: var(--royal-800);
+    font-family: var(--font-heading);
+    font-size: 22px;
+}
+
+.admin-news-form-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-news-form-heading > a {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--royal-800);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-news-form-heading > a:hover {
+    background: var(--royal-50);
+}
+
+.admin-news-form-heading svg,
+.admin-news-form-actions svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.admin-news-form {
+    display: grid;
+    align-items: start;
+    gap: 20px;
+}
+
+.admin-news-form-main,
+.admin-news-form-side {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid rgb(26 35 126 / 7%);
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+}
+
+.admin-news-field {
+    display: grid;
+    min-width: 0;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-news-field input,
+.admin-news-field textarea,
+.admin-news-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #dedfe8;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.admin-news-field textarea {
+    min-height: 300px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.admin-news-field input:focus,
+.admin-news-field textarea:focus,
+.admin-news-field select:focus {
+    border-color: var(--royal-600);
+    outline: 0;
+    box-shadow: 0 0 0 3px rgb(57 73 171 / 10%);
+}
+
+.admin-news-field input[type="file"] {
+    padding: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.admin-news-field small {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.admin-news-date-field {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.admin-news-date-field legend {
+    margin-bottom: 8px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-news-date-selects {
+    display: grid;
+    grid-template-columns: 0.7fr 1.4fr 0.9fr;
+    gap: 8px;
+}
+
+.admin-news-form-preview {
+    width: 100%;
+    max-height: 230px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.admin-news-form-actions {
+    display: flex;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.admin-news-form-actions a,
+.admin-news-form-actions button {
+    display: inline-flex;
+    min-height: 42px;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-news-form-actions a {
+    border-color: #dedfe8;
+    background: var(--white);
+    color: var(--royal-800);
+}
+
+.admin-news-form-actions button {
+    background: var(--royal-800);
+    color: var(--white);
+}
+
+.admin-news-form-actions button:hover {
+    background: var(--royal-700);
+}
+
+.admin-news-form-error {
+    margin: 0 0 16px;
+    padding: 12px 15px;
+    border: 1px solid #f0c9c6;
+    border-radius: 9px;
+    background: #fff0ef;
+    color: #922c2a;
+    font-size: 13px;
+}
+
+@media (min-width: 900px) {
+    .admin-news-form {
+        grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+        gap: 24px;
+    }
+
+    .admin-news-form-main,
+    .admin-news-form-side {
+        padding: 26px;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-news-form-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-news-form-heading h1 {
+        font-size: 19px;
+    }
+
+    .admin-news-form-main,
+    .admin-news-form-side {
+        padding: 16px;
+    }
+}

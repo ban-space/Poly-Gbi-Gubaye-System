@@ -2,6 +2,11 @@
 require_once __DIR__ . '/../utils/auth.php';
 $signedIn = !empty($_SESSION['user_id']);
 $headerOverHero = $headerOverHero ?? true;
+$headerRoleLabel = match ($_SESSION['role'] ?? '') {
+    'leader' => 'የቤተሰብ መሪ',
+    'admin' => 'አስተዳዳሪ',
+    default => 'ተማሪ',
+};
 ?>
 <header class="site-header<?= $headerOverHero ? ' site-header--over-hero' : '' ?>">
       <div class="container site-header__inner">
@@ -33,10 +38,33 @@ $headerOverHero = $headerOverHero ?? true;
 
         <div class="site-header__actions">
           <?php if ($signedIn): ?>
-            <span class="header-user-name"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?></span>
-            <form class="header-signout" action="<?= $basePath ?>handlers/logout.php" method="post">
-              <button class="header-button header-button--primary" type="submit">ውጣ</button>
-            </form>
+            <details class="header-account">
+              <summary>
+                <?php
+                $avatarName = $_SESSION['full_name'] ?? '';
+                $avatarPhoto = !empty($_SESSION['photo']) ? $basePath . ltrim($_SESSION['photo'], '/') : '';
+                $avatarSize = 36;
+                $avatarClass = 'header-account__avatar';
+                include __DIR__ . '/avatar.php';
+                ?>
+                <span class="header-account__identity">
+                  <strong><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?></strong>
+                  <small><?= htmlspecialchars($headerRoleLabel) ?></small>
+                </span>
+                <span class="header-account__chevron"></span>
+              </summary>
+              <div class="header-account__menu">
+                <a href="<?= $basePath ?>pages/family.php">ቤተሰቦች</a>
+                <?php if (($_SESSION['role'] ?? '') === 'leader'): ?>
+                  <a href="<?= $basePath ?>pages/leader.php">የመሪ ገጽ</a>
+                <?php elseif (($_SESSION['role'] ?? '') === 'admin'): ?>
+                  <a href="<?= $basePath ?>admin/index.php">የአስተዳዳሪ ዳሽቦርድ</a>
+                <?php endif; ?>
+                <form action="<?= $basePath ?>handlers/logout.php" method="post">
+                  <button type="submit">ውጣ</button>
+                </form>
+              </div>
+            </details>
           <?php else: ?>
             <a class="header-button header-button--quiet" href="<?= $basePath ?>pages/login.php">ግባ</a>
             <a class="header-button header-button--primary" href="<?= $basePath ?>pages/signup.php">ተመዝገብ</a>
@@ -58,7 +86,17 @@ $headerOverHero = $headerOverHero ?? true;
               <?php endif; ?>
               <li class="mobile-navigation__actions">
                 <?php if ($signedIn): ?>
-                  <span class="header-user-name"><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?></span>
+                  <?php
+                  $avatarName = $_SESSION['full_name'] ?? '';
+                  $avatarPhoto = !empty($_SESSION['photo']) ? $basePath . ltrim($_SESSION['photo'], '/') : '';
+                  $avatarSize = 40;
+                  $avatarClass = 'mobile-navigation__avatar';
+                  ?>
+                  <?php include __DIR__ . '/avatar.php'; ?>
+                  <span class="header-user-identity">
+                    <strong><?= htmlspecialchars($_SESSION['full_name'] ?? '') ?></strong>
+                    <small><?= htmlspecialchars($headerRoleLabel) ?></small>
+                  </span>
                   <form class="header-signout" action="<?= $basePath ?>handlers/logout.php" method="post">
                     <button class="header-button header-button--primary" type="submit">ውጣ</button>
                   </form>

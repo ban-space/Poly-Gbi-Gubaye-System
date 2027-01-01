@@ -116,8 +116,8 @@ function getAdminFamilyDirectory($conn)
 {
     $result = mysqli_query($conn, '
         SELECT f.id, f.slug, f.name, f.photo, f.ancestor_id, a.name AS ancestor_name,
-            father.full_name AS father_name,
-            mother.full_name AS mother_name,
+            father.full_name AS father_name, father.photo AS father_photo,
+            mother.full_name AS mother_name, mother.photo AS mother_photo,
             (SELECT COUNT(*) FROM users u WHERE u.family_id = f.id AND u.role = "student") AS member_count
         FROM families f
         JOIN ancestors a ON a.id = f.ancestor_id
@@ -144,21 +144,6 @@ function getAdminStudents($conn)
         FROM users u
         LEFT JOIN families f ON f.id = u.family_id
         WHERE u.role = "student"
-        ORDER BY u.full_name
-    ');
-
-    return mysqli_fetch_all($result, MYSQLI_ASSOC);
-}
-
-function getAdminLeaders($conn)
-{
-    $result = mysqli_query($conn, '
-        SELECT u.id, u.full_name, u.photo, u.phone, u.email, u.gender, u.department, u.academic_year,
-            GROUP_CONCAT(DISTINCT f.name ORDER BY f.name SEPARATOR ", ") AS family_names
-        FROM users u
-        LEFT JOIN families f ON f.father_user_id = u.id OR f.mother_user_id = u.id
-        WHERE u.role = "leader"
-        GROUP BY u.id, u.full_name, u.photo, u.phone, u.email, u.gender, u.department, u.academic_year
         ORDER BY u.full_name
     ');
 

@@ -110,3 +110,117 @@
     font-size: 13px;
     text-align: center;
 }
+
+.admin-leaders-search {
+    max-width: 520px;
+    margin-bottom: 16px;
+    border: 1px solid rgb(26 35 126 / 7%);
+    border-radius: 10px;
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+}
+
+.admin-leader-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+.admin-leader-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid rgb(26 35 126 / 7%);
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+}
+
+.admin-leader-card__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-leader-card__heading h2 {
+    margin: 0;
+    color: var(--royal-800);
+    font-family: var(--font-heading);
+    font-size: 17px;
+}
+
+.admin-leader-card__heading small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.admin-leader-card__heading > span {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: var(--gold-100);
+    color: var(--gold-700);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.admin-leader-card__people {
+    display: grid;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.admin-leader-person {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+    padding: 9px;
+    border-radius: 10px;
+    background: rgb(250 247 238 / 70%);
+}
+
+.admin-leader-avatar {
+    flex: 0 0 auto;
+    background: var(--royal-100);
+}
+
+.admin-leader-person > span {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+}
+
+.admin-leader-person small {
+    color: var(--gold-700);
+    font-size: 10px;
+}
+
+.admin-leader-person strong {
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-leader-unassigned {
+    margin: 0;
+    padding: 10px 2px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (min-width: 700px) {
+    .admin-leader-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1200px) {
+    .admin-leader-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

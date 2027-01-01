@@ -4,7 +4,9 @@ require_once __DIR__ . '/../database/admin-data.php';
 require_once __DIR__ . '/../utils/icons.php';
 
 $activeAdminPage = 'leaders';
-$leaders = getAdminLeaders($conn);
+$families = getAdminFamilyDirectory($conn);
+$leaderCount = count(array_filter($families, static fn($family) => !empty($family['father_name'])))
+    + count(array_filter($families, static fn($family) => !empty($family['mother_name'])));
 ?>
 <!DOCTYPE html>
 <html lang="am">
@@ -26,41 +28,23 @@ $leaders = getAdminLeaders($conn);
             <main class="admin-content">
                 <button class="admin-menu-button admin-page-menu" type="button" data-admin-menu><span></span><span></span><span></span></button>
                 <div class="admin-people-heading">
-                    <div><h1>መሪዎች</h1><p><?= count($leaders) ?> መሪዎች</p></div>
+                    <div><h1>መሪዎች</h1><p><?= $leaderCount ?> የቤተሰብ አባቶችና እናቶች</p></div>
                 </div>
-                <section class="admin-people-panel">
-                    <label class="admin-people-search">
-                        <?= getIcon('search') ?>
-                        <input type="search" placeholder="መሪ ፈልግ..." data-people-search>
-                    </label>
-                    <?php if ($leaders): ?>
-                        <div class="admin-people-table-wrap">
-                            <table class="admin-people-table">
-                                <thead><tr><th>መሪ</th><th>ፆታ</th><th>የትምህርት መረጃ</th><th>የቤተሰብ መሪነት</th><th>ስልክ</th></tr></thead>
-                                <tbody>
-                                    <?php foreach ($leaders as $leader): ?>
-                                        <?php
-                                        $avatarName = $leader['full_name'];
-                                        $avatarPhoto = !empty($leader['photo']) ? '../' . ltrim($leader['photo'], '/') : '';
-                                        $avatarSize = 42;
-                                        $avatarClass = 'admin-people-avatar';
-                                        ?>
-                                        <tr data-people-row data-people-name="<?= htmlspecialchars(mb_strtolower($leader['full_name'] . ' ' . $leader['phone'] . ' ' . ($leader['family_names'] ?? ''), 'UTF-8')) ?>">
-                                            <td><div class="admin-people-person"><?php include __DIR__ . '/../components/avatar.php'; ?><strong><?= htmlspecialchars($leader['full_name']) ?></strong></div></td>
-                                            <td><?= $leader['gender'] === 'female' ? 'ሴት' : 'ወንድ' ?></td>
-                                            <td><strong><?= htmlspecialchars($leader['department'] ?: 'ዲፓርትመንት አልተገለጸም') ?></strong><small><?= htmlspecialchars($leader['academic_year'] ?: 'ዓመት አልተገለጸም') ?></small></td>
-                                            <td><?= htmlspecialchars($leader['family_names'] ?: 'አልተመደበም') ?></td>
-                                            <td><?= htmlspecialchars($leader['phone']) ?></td>
-                                        </tr>
-                                    <?php endforeach; ?>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="admin-people-empty" data-people-empty hidden>ምንም መሪ አልተገኘም።</p>
-                    <?php else: ?>
-                        <p class="admin-people-empty">ገና መሪ አልተመዘገበም።</p>
-                    <?php endif; ?>
-                </section>
+                <label class="admin-people-search admin-leaders-search">
+                    <?= getIcon('search') ?>
+                    <input type="search" placeholder="መሪ ወይም ቤተሰብ ፈልግ..." data-people-search>
+                </label>
+
+                <?php if ($families): ?>
+                    <div class="admin-leader-grid">
+                        <?php foreach ($families as $family): ?>
+                            <?php include __DIR__ . '/components/leader-family-card.php'; ?>
+                        <?php endforeach; ?>
+                    </div>
+                    <p class="admin-people-empty" data-people-empty hidden>ምንም መሪ አልተገኘም።</p>
+                <?php else: ?>
+                    <p class="admin-people-empty">ገና ቤተሰብ አልተመዘገበም።</p>
+                <?php endif; ?>
             </main>
         </div>
     </div>

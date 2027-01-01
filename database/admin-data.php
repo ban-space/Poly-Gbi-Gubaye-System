@@ -111,3 +111,133 @@ function saveAdminNews($conn, $newsId, $news)
 
     return $saved;
 }
+
+function getAdminFamilyDirectory($conn)
+{
+    $result = mysqli_query($conn, '
+        SELECT f.id, f.slug, f.name, f.photo, f.ancestor_id, a.name AS ancestor_name,
+            father.full_name AS father_name,
+            mother.full_name AS mother_name,
+            (SELECT COUNT(*) FROM users u WHERE u.family_id = f.id AND u.role = "student") AS member_count
+        FROM families f
+        JOIN ancestors a ON a.id = f.ancestor_id
+        LEFT JOIN users father ON father.id = f.father_user_id
+        LEFT JOIN users mother ON mother.id = f.mother_user_id
+        ORDER BY a.id, f.name
+    ');
+
+    return mysqli_fetch_all($result, MYSQLI_ASSOC);
+}
+
+function getAdminAncestors($conn)
+{
+    $result = mysqli_query($conn, 'SELECT id, name, image FROM ancestors ORDER BY name');
+
+    return mysqli_fetch_all($result, MYSQLI_ASSOC);
+}
+
+function getAdminStudents($conn)
+{
+    $result = mysqli_query($conn, '
+        SELECT u.id, u.full_name, u.photo, u.phone, u.email, u.department, u.academic_year,
+            f.name AS family_name
+        FROM users u
+        LEFT JOIN families f ON f.id = u.family_id
+        WHERE u.role = "student"
+        ORDER BY u.full_name
+    ');
+
+    return mysqli_fetch_all($result, MYSQLI_ASSOC);
+}
+
+function getAdminLeaders($conn)
+{
+    $result = mysqli_query($conn, '
+        SELECT u.id, u.full_name, u.photo, u.phone, u.email, u.gender, u.department, u.academic_year,
+            GROUP_CONCAT(DISTINCT f.name ORDER BY f.name SEPARATOR ", ") AS family_names
+        FROM users u
+        LEFT JOIN families f ON f.father_user_id = u.id OR f.mother_user_id = u.id
+        WHERE u.role = "leader"
+        GROUP BY u.id, u.full_name, u.photo, u.phone, u.email, u.gender, u.department, u.academic_year
+        ORDER BY u.full_name
+    ');
+
+    return mysqli_fetch_all($result, MYSQLI_ASSOC);
+}
+
+function getAdminFamilyById($conn, $familyId)
+{
+    $statement = mysqli_prepare($conn, '
+        SELECT f.*, a.name AS ancestor_name, a.slug AS ancestor_slug,
+            father.full_name AS father_name, father.photo AS father_photo,
+            mother.full_name AS mother_name, mother.photo AS mother_photo
+        FROM families f
+        JOIN ancestors a ON a.id = f.ancestor_id
+        LEFT JOIN users father ON father.id = f.father_user_id
+        LEFT JOIN users mother ON mother.id = f.mother_user_id
+        WHERE f.id = ?
+        LIMIT 1
+    ');
+    mysqli_stmt_bind_param($statement, 'i', $familyId);
+    mysqli_stmt_execute($statement);
+    $result = mysqli_stmt_get_result($statement);
+    $family = mysqli_fetch_assoc($result) ?: null;
+    mysqli_stmt_close($statement);
+
+    return $family;
+}
+
+function getAdminFamilyMembers($conn, $familyId)
+{
+    $statement = mysqli_prepare($conn, '
+        SELECT id, full_name, department, academic_year, photo
+        FROM users
+        WHERE family_id = ? AND role = "student"
+        ORDER BY full_name
+    ');
+    mysqli_stmt_bind_param($statement, 'i', $familyId);
+    mysqli_stmt_execute($statement);
+    $result = mysqli_stmt_get_result($statement);
+    $members = mysqli_fetch_all($result, MYSQLI_ASSOC);
+    mysqli_stmt_close($statement);
+
+    return $members;
+}
+
+function getAdminFamilyLeaders($conn, $gender)
+{
+    $statement = mysqli_prepare($conn, 'SELECT id, full_name FROM users WHERE role = "leader" AND gender = ? ORDER BY full_name');
+    mysqli_stmt_bind_param($statement, 's', $gender);
+    mysqli_stmt_execute($statement);
+    $result = mysqli_stmt_get_result($statement);
+    $leaders = mysqli_fetch_all($result, MYSQLI_ASSOC);
+    mysqli_stmt_close($statement);
+
+    return $leaders;
+}
+
+function updateAdminFamily($conn, $familyId, $name, $fatherUserId, $motherUserId)
+{
+    foreach ([['id' => $fatherUserId, 'gender' => 'male'], ['id' => $motherUserId, 'gender' => 'female']] as $parent) {
+        if ($parent['id'] === null) {
+            continue;
+        }
+
+        $check = mysqli_prepare($conn, 'SELECT id FROM users WHERE id = ? AND role = "leader" AND gender = ? LIMIT 1');
+        mysqli_stmt_bind_param($check, 'is', $parent['id'], $parent['gender']);
+        mysqli_stmt_execute($check);
+        mysqli_stmt_store_result($check);
+        $isLeader = mysqli_stmt_num_rows($check) > 0;
+        mysqli_stmt_close($check);
+        if (!$isLeader) {
+            return false;
+        }
+    }
+
+    $statement = mysqli_prepare($conn, 'UPDATE families SET name = ?, father_user_id = ?, mother_user_id = ? WHERE id = ?');
+    mysqli_stmt_bind_param($statement, 'siii', $name, $fatherUserId, $motherUserId, $familyId);
+    $updated = mysqli_stmt_execute($statement);
+    mysqli_stmt_close($statement);
+
+    return $updated;
+}

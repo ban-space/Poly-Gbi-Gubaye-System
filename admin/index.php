@@ -37,7 +37,7 @@ $stats = [
         'tone' => 'green',
     ],
     [
-        'label' => 'ቤተሰብ ያልተመደባቸው',
+        'label' => 'ቤተሰብ ያልተመደቡ',
         'value' => $counts['unassigned_student_count'],
         'note' => 'ቤተሰብ የሚጠብቁ ተማሪዎች',
         'icon' => 'user',
@@ -78,7 +78,7 @@ $stats = [
                     <section class="admin-panel admin-unassigned-panel">
                         <div class="admin-panel__heading">
                             <div>
-                                <h2>ቤተሰብ ያልተመደባቸው ተማሪዎች</h2>
+                                <h2>ቤተሰብ ያልተመደቡ ተማሪዎች</h2>
                                 <p>ቤተሰብ የሚጠብቁ ተማሪዎች</p>
                             </div>
                             <a href="students.php">ሁሉንም ይመልከቱ</a>

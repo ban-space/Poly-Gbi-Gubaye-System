@@ -13,7 +13,8 @@
     width: 264px;
 }
 
-.admin-dashboard-menu {
+.admin-dashboard-menu,
+.admin-page-menu {
     position: fixed;
     z-index: 60;
     top: 14px;
@@ -351,7 +352,8 @@
         transform: none;
     }
 
-    .admin-dashboard-menu {
+    .admin-dashboard-menu,
+    .admin-page-menu {
         display: none;
     }
 

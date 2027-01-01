@@ -94,6 +94,24 @@ function getIcon($name)
         case "dashboard":
             return '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>';
 
+        case "plus":
+            return '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+
+        case "eye":
+            return '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+        case "edit":
+            return '<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="m16.5 3.5 4 4L8 20l-5 1 1-5Z"/></svg>';
+
+        case "trash":
+            return '<svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg>';
+
+        case "arrow-left":
+            return '<svg viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M5 12h14"/></svg>';
+
+        case "save":
+            return '<svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>';
+
         case "newspaper":
             return '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 1-2Z"/><path d="M7 8h4v4H7zM14 8h3M14 12h3M7 16h10"/></svg>';
 

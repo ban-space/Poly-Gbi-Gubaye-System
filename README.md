@@ -99,7 +99,9 @@ PolyCampus-Gibi-Gubaye/
 │   ├── setup.php
 │   ├── seed.php
 │   ├── family-data.php                Ancestor and family queries
-│   ├── content-data.php               Course and news queries
+│   ├── course-data.php                Course and enrollment queries
+│   ├── news-data.php                  News queries
+│   ├── user-data.php                  Sign-in and account queries
 │   ├── admin-data.php                 Admin dashboard queries
 │   └── migrations/                    One-time updates for existing local databases
 │       ├── 001-local-image-paths.sql
@@ -119,6 +121,7 @@ PolyCampus-Gibi-Gubaye/
 │       ├── sidebar.php
 │       ├── topbar.php
 │       ├── stat-card.php
+│       ├── course-row.php
 │       ├── unassigned-student-row.php
 │       └── course-progress.php
 ├── data/                              PHP data arrays
@@ -172,6 +175,8 @@ PolyCampus-Gibi-Gubaye/
     │   ├── modal.css                 Shared modal styles
     │   ├── admin.css                 Shared admin shell and navigation
     │   ├── admin-dashboard.css       Admin dashboard layout and cards
+    │   ├── admin-courses.css         Admin course list styles
+    │   ├── admin-course-form.css     Admin course create and edit form
     │   ├── ancestor.css               Ancestor pages
     │   ├── news.css                   News pages
     │   ├── news-card.css                 Shared news card styles
@@ -186,13 +191,14 @@ PolyCampus-Gibi-Gubaye/
     │   ├── signup.js                  Registration year selection
     │   ├── tabs.js                    Course detail tabs
     │   ├── modal.js                   Dialog and modal behavior
-    │   └── admin.js                   Admin interface behavior
+    │   ├── admin.js                   Shared admin shell behavior
+    │   └── admin-courses.js           Course list search
     └── images/                        Site images and logo marks
 ```
 
-The public homepage, family page, ancestor page, and family detail page read ancestors and families from MySQL through `database/family-data.php`. Family father and mother details come from the leader accounts referenced by `families.father_user_id` and `families.mother_user_id`. Student accounts use `users.family_id` for family membership. The family detail page also reads registered students from the `users` table. The leader page finds the signed-in leader through the family’s father or mother reference and lists students assigned to that family. Course and news pages, including the homepage sections, read from MySQL through `database/content-data.php`. Family and member counts come from the database. The PHP data files remain the initial seed source.
+The public homepage, family page, ancestor page, and family detail page read ancestors and families from MySQL through `database/family-data.php`. Family father and mother details come from the leader accounts referenced by `families.father_user_id` and `families.mother_user_id`. Student accounts use `users.family_id` for family membership. The family detail page also reads registered students from the `users` table. The leader page finds the signed-in leader through the family’s father or mother reference and lists students assigned to that family. Course pages use `database/course-data.php`, and news pages use `database/news-data.php`; the homepage includes both. Family and member counts come from the database. The PHP data files remain the initial seed source.
 
-Course detail loads its course, lessons, materials, and announcements through `database/content-data.php`. Enrollment uses the `enrollments` table and requires a signed-in user session. Sign-up and sign-in use the `users` table through the handlers in `handlers/`; new users have the student role and no family assignment. Profile photos are optional and saved under `uploads/users/`.
+Course detail loads its course, lessons, materials, and announcements through `database/course-data.php`. Enrollment uses the `enrollments` table and requires a signed-in user session. Sign-up and sign-in use the `users` table through `database/user-data.php`; new users have the student role and no family assignment. Profile photos are optional and saved under `uploads/users/`.
 
 The course filters and ancestor tabs use `components/filter-button.php`. Course buttons filter cards with JavaScript. Ancestor tabs and banners use the same images as the ancestor cards.
 
@@ -210,7 +216,7 @@ The course filters and ancestor tabs use `components/filter-button.php`. Course 
 
 ### Admin pages
 
-The admin area is being built as a separate set of PHP pages under `admin/`. `guard.php` limits those pages to signed-in admin accounts. The dashboard uses live database counts and lists students who have not yet been assigned to a family; the remaining admin screens are still placeholders.
+The admin area is being built as a separate set of PHP pages under `admin/`. `guard.php` limits those pages to signed-in admin accounts. The dashboard uses live database counts and lists students who have not yet been assigned to a family. The courses page lists database courses, supports title search, and links to a shared create/edit course form.
 
 ### CSS and JavaScript
 

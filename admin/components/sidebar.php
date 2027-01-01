@@ -9,11 +9,8 @@ $adminNavigation = [
     [
         'label' => 'ኮርሶች',
         'page' => 'courses',
+        'href' => 'courses.php',
         'icon' => 'stat-book',
-        'items' => [
-            ['label' => 'ሁሉም ኮርሶች', 'page' => 'courses', 'href' => 'courses.php'],
-            ['label' => 'አዲስ ኮርስ ጨምር', 'page' => 'course-form', 'href' => 'course-form.php'],
-        ],
     ],
     [
         'label' => 'ዜና',

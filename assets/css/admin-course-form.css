@@ -1,0 +1,211 @@
+.admin-course-form-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.admin-course-form-heading h2 {
+    margin: 0;
+    color: var(--royal-800);
+    font-family: var(--font-heading);
+    font-size: 22px;
+}
+
+.admin-course-form-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-course-form-back {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--royal-800);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-course-form-back:hover {
+    background: var(--royal-50);
+}
+
+.admin-course-form-back svg,
+.admin-course-form-actions svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.admin-course-form {
+    display: grid;
+    align-items: start;
+    gap: 20px;
+}
+
+.admin-course-form-main,
+.admin-course-form-side {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid rgb(26 35 126 / 7%);
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+}
+
+.admin-course-form-fields {
+    display: grid;
+    gap: 16px;
+}
+
+.admin-course-field {
+    display: grid;
+    min-width: 0;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-course-field input,
+.admin-course-field textarea,
+.admin-course-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #dedfe8;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.admin-course-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.admin-course-field input:focus,
+.admin-course-field textarea:focus,
+.admin-course-field select:focus {
+    border-color: var(--royal-600);
+    outline: 0;
+    box-shadow: 0 0 0 3px rgb(57 73 171 / 10%);
+}
+
+.admin-course-field input[type="file"] {
+    padding: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.admin-course-field small {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.admin-course-form-preview {
+    width: 100%;
+    max-height: 230px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.admin-course-form-actions {
+    display: flex;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.admin-course-form-actions a,
+.admin-course-form-actions button {
+    display: inline-flex;
+    min-height: 42px;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-course-form-actions a {
+    border-color: #dedfe8;
+    background: var(--white);
+    color: var(--royal-800);
+}
+
+.admin-course-form-actions button {
+    background: var(--royal-800);
+    color: var(--white);
+}
+
+.admin-course-form-actions button:hover {
+    background: var(--royal-700);
+}
+
+.admin-course-form-error {
+    margin: 0 0 16px;
+    padding: 12px 15px;
+    border: 1px solid #f0c9c6;
+    border-radius: 9px;
+    background: #fff0ef;
+    color: #922c2a;
+    font-size: 13px;
+}
+
+@media (min-width: 900px) {
+    .admin-course-form {
+        grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+        gap: 24px;
+    }
+
+    .admin-course-form-main,
+    .admin-course-form-side {
+        padding: 26px;
+    }
+
+    .admin-course-form-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-course-field--wide {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-course-form-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-course-form-heading h2 {
+        font-size: 19px;
+    }
+
+    .admin-course-form-main,
+    .admin-course-form-side {
+        padding: 16px;
+    }
+}

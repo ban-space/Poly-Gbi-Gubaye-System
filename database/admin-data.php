@@ -32,3 +32,56 @@ function getAdminOverview($conn)
         'courses' => mysqli_fetch_all($courses, MYSQLI_ASSOC),
     ];
 }
+
+function saveAdminCourse($conn, $courseId, $course)
+{
+    if ($courseId > 0) {
+        $statement = mysqli_prepare($conn, 'UPDATE courses SET title = ?, description = ?, long_description = ?, status = ?, duration = ?, schedule = ?, instructor = ?, capacity = ?, start_date = ?, image = ? WHERE id = ?');
+        mysqli_stmt_bind_param(
+            $statement,
+            'sssssssissi',
+            $course['title'],
+            $course['description'],
+            $course['long_description'],
+            $course['status'],
+            $course['duration'],
+            $course['schedule'],
+            $course['instructor'],
+            $course['capacity'],
+            $course['start_date'],
+            $course['image'],
+            $courseId
+        );
+    } else {
+        $statement = mysqli_prepare($conn, 'INSERT INTO courses (title, description, long_description, status, duration, schedule, instructor, capacity, enrolled_count, start_date, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)');
+        mysqli_stmt_bind_param(
+            $statement,
+            'sssssssiss',
+            $course['title'],
+            $course['description'],
+            $course['long_description'],
+            $course['status'],
+            $course['duration'],
+            $course['schedule'],
+            $course['instructor'],
+            $course['capacity'],
+            $course['start_date'],
+            $course['image']
+        );
+    }
+
+    $saved = mysqli_stmt_execute($statement);
+    mysqli_stmt_close($statement);
+
+    return $saved;
+}
+
+function deleteAdminCourse($conn, $courseId)
+{
+    $statement = mysqli_prepare($conn, 'DELETE FROM courses WHERE id = ?');
+    mysqli_stmt_bind_param($statement, 'i', $courseId);
+    $deleted = mysqli_stmt_execute($statement);
+    mysqli_stmt_close($statement);
+
+    return $deleted;
+}

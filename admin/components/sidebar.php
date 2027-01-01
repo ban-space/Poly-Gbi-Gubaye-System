@@ -21,20 +21,20 @@ $adminNavigation = [
     [
         'label' => 'ቤተሰቦች',
         'page' => 'families',
+        'href' => 'families.php',
         'icon' => 'heart',
-        'items' => [
-            ['label' => 'አያቶች', 'page' => 'ancestors', 'href' => 'ancestors.php'],
-            ['label' => 'ቤተሰቦች', 'page' => 'families', 'href' => 'families.php'],
-        ],
     ],
     [
-        'label' => 'ተጠቃሚዎች',
+        'label' => 'ተማሪዎች',
         'page' => 'students',
+        'href' => 'students.php',
         'icon' => 'users',
-        'items' => [
-            ['label' => 'ተማሪዎች', 'page' => 'students', 'href' => 'students.php'],
-            ['label' => 'መሪዎች', 'page' => 'leaders', 'href' => 'leaders.php'],
-        ],
+    ],
+    [
+        'label' => 'መሪዎች',
+        'page' => 'leaders',
+        'href' => 'leaders.php',
+        'icon' => 'user',
     ],
     [
         'label' => 'ማስታወቂያዎች',

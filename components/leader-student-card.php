@@ -3,13 +3,13 @@
 ?>
 <tr class="leader-student-card" data-modal-open="<?= htmlspecialchars($modalId) ?>">
     <td class="leader-student-card__name" data-label="ሙሉ ስም">
-        <span class="leader-student-card__avatar">
-            <?php if (!empty($member['photo'])): ?>
-                <img src="<?= htmlspecialchars($basePath . $member['photo']) ?>">
-            <?php else: ?>
-                <?= htmlspecialchars(mb_substr($member['full_name'], 0, 1, 'UTF-8')) ?>
-            <?php endif; ?>
-        </span>
+        <?php
+        $avatarName = $member['full_name'];
+        $avatarPhoto = !empty($member['photo']) ? $basePath . ltrim($member['photo'], '/') : '';
+        $avatarSize = 40;
+        $avatarClass = 'leader-student-card__avatar';
+        include __DIR__ . '/avatar.php';
+        ?>
         <span class="leader-student-card__info">
             <strong><?= htmlspecialchars($member['full_name']) ?></strong>
             <small><?= $member['gender'] === 'male' ? 'ወንድ' : 'ሴት' ?></small>

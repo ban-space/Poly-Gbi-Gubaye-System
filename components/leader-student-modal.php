@@ -4,11 +4,13 @@ ob_start();
 ?>
 <div class="leader-student-detail">
     <div class="leader-student-detail__profile">
-        <?php if (!empty($member['photo'])): ?>
-            <img src="<?= htmlspecialchars($basePath . $member['photo']) ?>">
-        <?php else: ?>
-            <span><?= htmlspecialchars(mb_substr($member['full_name'], 0, 1, 'UTF-8')) ?></span>
-        <?php endif; ?>
+        <?php
+        $avatarName = $member['full_name'];
+        $avatarPhoto = !empty($member['photo']) ? $basePath . ltrim($member['photo'], '/') : '';
+        $avatarSize = 40;
+        $avatarClass = 'leader-student-detail__avatar';
+        include __DIR__ . '/avatar.php';
+        ?>
         <div>
             <h4><?= htmlspecialchars($member['full_name']) ?></h4>
             <p><?= htmlspecialchars($member['department'] ?: 'ዲፓርትመንት አልተገለጸም') ?></p>

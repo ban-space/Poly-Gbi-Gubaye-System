@@ -177,8 +177,7 @@ body.leader-page {
 }
 
 .leader-student-card__avatar,
-.leader-student-detail__profile > img,
-.leader-student-detail__profile > span {
+.leader-student-detail__avatar {
     display: grid;
     width: 40px;
     height: 40px;

@@ -1,16 +1,16 @@
 <?php
-require_once __DIR__ . "/../config/conn.php";
+require_once __DIR__ . '/../config/conn.php';
 
 function getCourses($conn)
 {
-    $result = mysqli_query($conn, "SELECT * FROM courses ORDER BY id");
+    $result = mysqli_query($conn, 'SELECT * FROM courses ORDER BY id');
     return mysqli_fetch_all($result, MYSQLI_ASSOC);
 }
 
 function getCourseById($conn, $courseId)
 {
-    $statement = mysqli_prepare($conn, "SELECT * FROM courses WHERE id = ? LIMIT 1");
-    mysqli_stmt_bind_param($statement, "i", $courseId);
+    $statement = mysqli_prepare($conn, 'SELECT * FROM courses WHERE id = ? LIMIT 1');
+    mysqli_stmt_bind_param($statement, 'i', $courseId);
     mysqli_stmt_execute($statement);
     $result = mysqli_stmt_get_result($statement);
     $course = mysqli_fetch_assoc($result);
@@ -21,8 +21,8 @@ function getCourseById($conn, $courseId)
 
 function getOtherCourses($conn, $excludeCourseId, $limit = 3)
 {
-    $statement = mysqli_prepare($conn, "SELECT * FROM courses WHERE id != ? ORDER BY id LIMIT ?");
-    mysqli_stmt_bind_param($statement, "ii", $excludeCourseId, $limit);
+    $statement = mysqli_prepare($conn, 'SELECT * FROM courses WHERE id != ? ORDER BY id LIMIT ?');
+    mysqli_stmt_bind_param($statement, 'ii', $excludeCourseId, $limit);
     mysqli_stmt_execute($statement);
     $result = mysqli_stmt_get_result($statement);
     $courses = mysqli_fetch_all($result, MYSQLI_ASSOC);
@@ -33,8 +33,8 @@ function getOtherCourses($conn, $excludeCourseId, $limit = 3)
 
 function getCourseLessons($conn, $courseId)
 {
-    $statement = mysqli_prepare($conn, "SELECT * FROM course_lessons WHERE course_id = ? ORDER BY sort_order, id");
-    mysqli_stmt_bind_param($statement, "i", $courseId);
+    $statement = mysqli_prepare($conn, 'SELECT * FROM course_lessons WHERE course_id = ? ORDER BY sort_order, id');
+    mysqli_stmt_bind_param($statement, 'i', $courseId);
     mysqli_stmt_execute($statement);
     $result = mysqli_stmt_get_result($statement);
     $lessons = mysqli_fetch_all($result, MYSQLI_ASSOC);
@@ -45,8 +45,8 @@ function getCourseLessons($conn, $courseId)
 
 function getCourseMaterials($conn, $courseId)
 {
-    $statement = mysqli_prepare($conn, "SELECT * FROM course_materials WHERE course_id = ? ORDER BY sort_order, id");
-    mysqli_stmt_bind_param($statement, "i", $courseId);
+    $statement = mysqli_prepare($conn, 'SELECT * FROM course_materials WHERE course_id = ? ORDER BY sort_order, id');
+    mysqli_stmt_bind_param($statement, 'i', $courseId);
     mysqli_stmt_execute($statement);
     $result = mysqli_stmt_get_result($statement);
     $materials = mysqli_fetch_all($result, MYSQLI_ASSOC);
@@ -57,10 +57,8 @@ function getCourseMaterials($conn, $courseId)
 
 function getCourseAnnouncements($conn, $courseId)
 {
-    $statement = mysqli_prepare($conn,
-        "SELECT * FROM course_announcements WHERE course_id IS NULL OR course_id = ? ORDER BY published_date DESC, id DESC"
-    );
-    mysqli_stmt_bind_param($statement, "i", $courseId);
+    $statement = mysqli_prepare($conn, 'SELECT * FROM course_announcements WHERE course_id IS NULL OR course_id = ? ORDER BY published_date DESC, id DESC');
+    mysqli_stmt_bind_param($statement, 'i', $courseId);
     mysqli_stmt_execute($statement);
     $result = mysqli_stmt_get_result($statement);
     $announcements = mysqli_fetch_all($result, MYSQLI_ASSOC);
@@ -74,8 +72,9 @@ function isUserEnrolled($conn, $userId, $courseId)
     if (!$userId) {
         return false;
     }
-    $statement = mysqli_prepare($conn, "SELECT id FROM enrollments WHERE user_id = ? AND course_id = ? LIMIT 1");
-    mysqli_stmt_bind_param($statement, "ii", $userId, $courseId);
+
+    $statement = mysqli_prepare($conn, 'SELECT id FROM enrollments WHERE user_id = ? AND course_id = ? LIMIT 1');
+    mysqli_stmt_bind_param($statement, 'ii', $userId, $courseId);
     mysqli_stmt_execute($statement);
     mysqli_stmt_store_result($statement);
     $enrolled = mysqli_stmt_num_rows($statement) > 0;
@@ -105,30 +104,20 @@ function enrollUserInCourse($conn, $userId, $courseId)
 
     mysqli_begin_transaction($conn);
     try {
-        $stmtInsert = mysqli_prepare($conn, "INSERT INTO enrollments (user_id, course_id) VALUES (?, ?)");
-        mysqli_stmt_bind_param($stmtInsert, "ii", $userId, $courseId);
-        mysqli_stmt_execute($stmtInsert);
-        mysqli_stmt_close($stmtInsert);
+        $insert = mysqli_prepare($conn, 'INSERT INTO enrollments (user_id, course_id) VALUES (?, ?)');
+        mysqli_stmt_bind_param($insert, 'ii', $userId, $courseId);
+        mysqli_stmt_execute($insert);
+        mysqli_stmt_close($insert);
 
-        $stmtUpdate = mysqli_prepare($conn, "UPDATE courses SET enrolled_count = enrolled_count + 1 WHERE id = ?");
-        mysqli_stmt_bind_param($stmtUpdate, "i", $courseId);
-        mysqli_stmt_execute($stmtUpdate);
-        mysqli_stmt_close($stmtUpdate);
+        $update = mysqli_prepare($conn, 'UPDATE courses SET enrolled_count = enrolled_count + 1 WHERE id = ?');
+        mysqli_stmt_bind_param($update, 'i', $courseId);
+        mysqli_stmt_execute($update);
+        mysqli_stmt_close($update);
 
         mysqli_commit($conn);
         return ['ok' => true, 'message' => 'በተሳካ ሁኔታ ተመዝግበዋል!'];
-    } catch (Throwable $e) {
+    } catch (Throwable $error) {
         mysqli_rollback($conn);
         return ['ok' => false, 'message' => 'ምዝገባው አልተሳካም። እባክዎ ደግመው ይሞክሩ።'];
     }
-}
-
-function getNews($conn, $limit = null)
-{
-    $sql = "SELECT * FROM news ORDER BY published_date DESC, id DESC";
-    if ($limit !== null) {
-        $sql .= " LIMIT " . (int) $limit;
-    }
-    $result = mysqli_query($conn, $sql);
-    return mysqli_fetch_all($result, MYSQLI_ASSOC);
 }

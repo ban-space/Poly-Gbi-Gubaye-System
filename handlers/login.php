@@ -15,13 +15,8 @@ if ($phone === '' || $password === '') {
     exit;
 }
 
-require_once __DIR__ . '/../config/conn.php';
-$statement = mysqli_prepare($conn, 'SELECT id, full_name, photo, password_hash, role FROM users WHERE phone = ? LIMIT 1');
-mysqli_stmt_bind_param($statement, 's', $phone);
-mysqli_stmt_execute($statement);
-$result = mysqli_stmt_get_result($statement);
-$user = mysqli_fetch_assoc($result);
-mysqli_stmt_close($statement);
+require_once __DIR__ . '/../database/user-data.php';
+$user = getUserByPhone($conn, $phone);
 
 if (!$user || !password_verify($password, $user['password_hash'])) {
     $_SESSION['login_error'] = 'ስልክ ቁጥሩ ወይም የይለፍ ቃሉ ትክክል አይደለም።';

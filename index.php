@@ -5,7 +5,8 @@ require_once __DIR__ . '/database/family-data.php';
 $ancestors = getAncestors($conn);
 ?>
 <?php
-require_once __DIR__ . '/database/content-data.php';
+require_once __DIR__ . '/database/news-data.php';
+require_once __DIR__ . '/database/course-data.php';
 $newsData = getNews($conn, 4);
 $courseData = getCourses($conn);
 ?>

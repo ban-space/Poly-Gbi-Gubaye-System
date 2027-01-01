@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../utils/auth.php';
-require_once __DIR__ . '/../database/content-data.php';
+require_once __DIR__ . '/../database/news-data.php';
 $newsData = getNews($conn);
 ?>
 <?php require_once __DIR__ . "/../utils/icons.php"; ?>

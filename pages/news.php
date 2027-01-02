@@ -35,11 +35,8 @@ $newsData = getNews($conn);
     </section>
     <main id="news" class="news-area">
       <div class="container">
-        <?php if ($newsData): $newsStyle = 'listing'; $news = $newsData[0]; $featured = true; ?>
-        <?php include __DIR__ . '/../components/news-card.php'; ?>
-        <?php $featured = false; endif; ?>
         <section class="news-grid">
-          <?php foreach (array_slice($newsData, 1) as $news): ?>
+          <?php $newsStyle = 'listing'; foreach ($newsData as $news): ?>
             <?php include __DIR__ . '/../components/news-card.php'; ?>
           <?php endforeach; ?>
         </section>

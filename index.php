@@ -5,8 +5,10 @@ require_once __DIR__ . '/database/family-data.php';
 $ancestors = getAncestors($conn);
 ?>
 <?php
+require_once __DIR__ . '/database/home-data.php';
 require_once __DIR__ . '/database/news-data.php';
 require_once __DIR__ . '/database/course-data.php';
+$homeStats = getHomeStats($conn);
 $newsData = getNews($conn, 4);
 $courseData = getCourses($conn);
 ?>
@@ -84,31 +86,23 @@ $courseData = getCourses($conn);
       <section class="home-stats">
         <div class="home-stats__list">
           <article class="home-stat">
-            <span class="home-stat__icon"
-              ><?= getIcon("stat-users") ?></span>
             <span class="home-stat__details"
-              ><strong>747+</strong><span>ንቁ አባላት</span></span
+              ><strong><?= number_format((int) $homeStats['student_count']) ?></strong><span>የተመዘገቡ ተማሪዎች</span></span
             >
           </article>
           <article class="home-stat">
-            <span class="home-stat__icon"
-              ><?= getIcon("stat-book") ?></span>
             <span class="home-stat__details"
-              ><strong>7</strong><span>ንቁ ኮርሶች</span></span
+              ><strong><?= number_format((int) $homeStats['active_course_count']) ?></strong><span>ንቁ ኮርሶች</span></span
             >
           </article>
           <article class="home-stat">
-            <span class="home-stat__icon"
-              ><?= getIcon("heart") ?></span>
             <span class="home-stat__details"
-              ><strong>64</strong><span>መንፈሳዊ ቤተሰቦች</span></span
+              ><strong><?= number_format((int) $homeStats['family_count']) ?></strong><span>መንፈሳዊ ቤተሰቦች</span></span
             >
           </article>
           <article class="home-stat">
-            <span class="home-stat__icon"
-              ><?= getIcon("small-cross") ?></span>
             <span class="home-stat__details"
-              ><strong>8</strong><span>አያቶች</span></span
+              ><strong><?= number_format((int) $homeStats['ancestor_count']) ?></strong><span>አያቶች</span></span
             >
           </article>
         </div>

@@ -944,11 +944,11 @@
 }
 
 .home-stat {
-    display: flex;
+    display: grid;
     min-width: 0;
-    align-items: center;
-    gap: 12px;
+    place-items: center;
     padding: 18px 14px;
+    text-align: center;
 }
 
 .home-stat:nth-child(odd) {
@@ -959,31 +959,11 @@
     border-bottom: 1px solid #eeeeee;
 }
 
-.home-stat__icon {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
-    place-items: center;
-    border-radius: 12px;
-    background: var(--gold-100);
-    color: var(--gold-700);
-}
-
-.home-stat__icon svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.8;
-}
-
 .home-stat__details {
     display: grid;
     min-width: 0;
     gap: 3px;
+    justify-items: center;
 }
 
 .home-stat__details strong {
@@ -1009,12 +989,7 @@
     }
 
     .home-stat {
-        gap: 12px;
         padding: 22px 18px;
-    }
-
-    .home-stat:nth-child(odd) {
-        border-right: 1px solid #eeeeee;
     }
 
     .home-stat:nth-child(-n + 2) {

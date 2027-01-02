@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $phone = preg_replace('/[\s-]+/', '', $_POST['phone'] ?? '');
 $password = $_POST['password'] ?? '';
 
-if ($phone === '' || $password === '') {
+if (!preg_match('/^(09|07)\d{8}$/', $phone) || $password === '') {
     $_SESSION['login_error'] = 'ስልክ ቁጥርዎን እና የይለፍ ቃልዎን ያስገቡ።';
     header('Location: ../pages/login.php');
     exit;

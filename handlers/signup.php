@@ -30,7 +30,7 @@ $error = '';
 
 if ($fullName === '' || mb_strlen($fullName, 'UTF-8') > 200) {
     $error = 'እባክዎ ትክክለኛ ሙሉ ስም ያስገቡ።';
-} elseif (!preg_match('/^(09\d{8}|\+2519\d{8})$/', $phone)) {
+} elseif (!preg_match('/^(09|07)\d{8}$/', $phone)) {
     $error = 'ትክክለኛ የስልክ ቁጥር ያስገቡ።';
 } elseif ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $error = 'እባክዎ ትክክለኛ ኢሜይል ያስገቡ።';

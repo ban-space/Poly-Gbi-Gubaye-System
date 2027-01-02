@@ -42,7 +42,7 @@ $basePath = '../';
                 <div class="form-row">
                     <div class="form-group">
                         <label for="phone">ስልክ ቁጥር</label>
-                        <input type="tel" id="phone" name="phone" value="<?= htmlspecialchars($old['phone'] ?? '') ?>" placeholder="09xxxxxxxx" autocomplete="tel" required>
+                        <input type="tel" id="phone" name="phone" value="<?= htmlspecialchars($old['phone'] ?? '') ?>" placeholder="09xxxxxxxx or 07xxxxxxxx" autocomplete="tel" inputmode="numeric" pattern="(09|07)[0-9]{8}" minlength="10" maxlength="10" title="ስልክ ቁጥሩ በ09 ወይም 07 መጀመር እና 10 ቁጥር መሆን አለበት።" required>
                     </div>
                     <div class="form-group">
                         <label for="email">ኢሜይል <span class="optional">አማራጭ</span></label>

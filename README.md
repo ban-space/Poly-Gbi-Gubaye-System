@@ -36,26 +36,24 @@ The `design/` folder contains the Figma-generated React prototype. Treat it as t
 
 ## Current course stage
 
-The team is building the interface incrementally with HTML, CSS, JavaScript, and PHP. Pages now use `.php` so shared headers and footers can be included. Existing placeholder pages remain available for the team to implement.
-
-The `components/` directory contains the shared public header and footer. The `utils/icons.php` helper returns SVG markup through `getIcon("location")`. Load it with `require_once` before calling it. The landing, course, family, ancestor, news, and footer views use this helper for their inline icons. Add a named case in the helper when another icon is needed. The course and news data files each return one shared array. The homepage uses `array_slice` to show the first six courses and first three stories. The listing pages use the same data with the reusable card components. Admin screens remain planned placeholders.
-
-For database setup, configure the credentials in config/db.ubuntu.php or config/db.window.php. The setup script prefers the Ubuntu file when both exist. Run php database/setup.php from the project folder to create the database and its tables. Existing tables are left in place.
+The project includes a PHP and MySQL public site and admin area, reusable components, account registration and sign-in, family and leader pages, course enrollment, news, and admin management screens. The `design/` folder contains the Figma-generated React prototype used as a visual reference.
 
 Run the site locally from the project folder with `php -S localhost:8000`, then open `http://localhost:8000`.
 
-## Local database collaboration
+## Database setup
 
-For an existing local database, apply any new numbered migration in `database/migrations/` before running setup and seed. After that, run these commands from the project folder.
+The submission ZIP includes `polycampus_gibi_gubaye.sql` at the top level, next to the project folder. It is a complete database export with tables, constraints, and initial records. In phpMyAdmin, create a database named `polycampus_gibi_gubaye`, select it, and import that SQL file. The export does not create or select the database itself. Do not run setup or seed after importing the export.
+
+Alternatively, configure MySQL credentials in `config/db.window.php` (or create the ignored local `config/db.ubuntu.php`), then run the setup and seed scripts from the project folder:
 
 ```bash
 php database/setup.php
 php database/seed.php
 ```
 
-The seed script reads the PHP data arrays and inserts missing ancestors, families, courses, and news. Run it once per local database and again after new seed entries are added. Existing records are kept unchanged, so edits to existing seed entries do not automatically sync. Ancestors and families are matched by slug, courses and news by title. Coordinate title changes and database edits with the team.
+The seed script loads ancestors, families, users, courses, announcements, and news from `data/`. It creates 1 admin, 128 family leaders, and 64 students, with course enrollment counts initially set to zero. Existing records are not generally overwritten when the script is run again. The seeded admin account is phone `0927789173`, password `admin@123`.
 
-Seeded content images live in the tracked `uploads/defaults/` folder. User and future admin uploads go in the ignored `uploads/users/`, `uploads/news/`, or `uploads/courses/` folders, and their relative paths are stored in the database. For an existing database, run the SQL files in `database/migrations/` in number order before setup and seed. Migration `003-family-leaders-as-users.sql` links existing male and female leader accounts to family parent slots, then removes the sample parent name and photo fields. New databases use the current schema. News without a valid published_date is skipped until its date is corrected. The news cards use `utils/ethiopian-date.php` to display Gregorian dates in the Ethiopian calendar. No user accounts are seeded.
+Seed and site images are stored in `uploads/`. The local leader portraits are included under `uploads/users/`.
 
 ## Visual system
 
@@ -103,11 +101,6 @@ PolyCampus-Gibi-Gubaye/
 │   ├── news-data.php                  News queries
 │   ├── user-data.php                  Sign-in and account queries
 │   ├── admin-data.php                 Admin dashboard queries
-│   └── migrations/                    One-time updates for existing local databases
-│       ├── 001-local-image-paths.sql
-│       ├── 002-move-seeded-images-to-uploads.sql
-│       ├── 003-family-leaders-as-users.sql
-│       └── 004-remove-course-lessons-and-materials.sql
 ├── admin/                             Admin interface screens
 │   ├── guard.php                     Admin-only page check
 │   ├── index.php                     Dashboard overview
@@ -236,5 +229,3 @@ Keep common styles and interactions in the shared asset files described above. U
 3. Build the page structure in HTML, then style it with the shared visual system.
 4. Add JavaScript only for interactions represented in the design and covered in class.
 5. Commit a focused change with a message that explains what the team added.
-
-> **Reminder:** Some pages remain placeholders. Build them as the team covers the required concepts.

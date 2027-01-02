@@ -87,42 +87,7 @@ try {
             mysqli_stmt_close($statement);
         }
 
-        $hasLessons = findId($conn, "SELECT id FROM course_lessons WHERE course_id = ? LIMIT 1", (string) $courseId);
-        if ($hasLessons === null && !empty($course["lessons"])) {
-            $stmtLesson = mysqli_prepare($conn,
-                "INSERT INTO course_lessons (course_id, sort_order, title, lesson_date, location, is_done)
-                 VALUES (?, ?, ?, ?, ?, ?)"
-            );
-            foreach ($course["lessons"] as $index => $lesson) {
-                $order = $index + 1;
-                $location = $lesson["location"] ?? "አዳራሽ 3";
-                $isDone = !empty($lesson["is_done"]) ? 1 : 0;
-                $lessonDate = $lesson["lesson_date"] ?? null;
-                mysqli_stmt_bind_param($stmtLesson, "iisssi",
-                    $courseId, $order, $lesson["title"], $lessonDate, $location, $isDone
-                );
-                mysqli_stmt_execute($stmtLesson);
-            }
-            mysqli_stmt_close($stmtLesson);
-        }
 
-        $hasMaterials = findId($conn, "SELECT id FROM course_materials WHERE course_id = ? LIMIT 1", (string) $courseId);
-        if ($hasMaterials === null && !empty($course["materials"])) {
-            $stmtMaterial = mysqli_prepare($conn,
-                "INSERT INTO course_materials (course_id, sort_order, title, file_size, file_kind, file_url)
-                 VALUES (?, ?, ?, ?, ?, ?)"
-            );
-            foreach ($course["materials"] as $index => $material) {
-                $order = $index + 1;
-                $kind = $material["file_kind"] ?? "pdf";
-                $url = $material["file_url"] ?? "#";
-                mysqli_stmt_bind_param($stmtMaterial, "iissss",
-                    $courseId, $order, $material["title"], $material["file_size"], $kind, $url
-                );
-                mysqli_stmt_execute($stmtMaterial);
-            }
-            mysqli_stmt_close($stmtMaterial);
-        }
     }
 
     foreach ($courseAnnouncements as $announcement) {

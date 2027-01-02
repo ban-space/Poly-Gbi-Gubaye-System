@@ -21,8 +21,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 }
 
 $isEnrolled = $course && $userId ? isUserEnrolled($conn, $userId, $courseId) : false;
-$lessons = $course ? getCourseLessons($conn, $courseId) : [];
-$materials = $course ? getCourseMaterials($conn, $courseId) : [];
 $announcements = $course ? getCourseAnnouncements($conn, $courseId) : [];
 $otherCourses = $course ? getOtherCourses($conn, $courseId, 3) : [];
 
@@ -44,7 +42,6 @@ $basePath = '../';
     <link rel="stylesheet" href="../assets/css/modal.css">
     <link rel="stylesheet" href="../assets/css/footer.css">
     <script src="../assets/js/header.js" defer></script>
-    <script src="../assets/js/tabs.js" defer></script>
     <script src="../assets/js/modal.js" defer></script>
 </head>
 <body class="course-detail-page">
@@ -69,14 +66,6 @@ $basePath = '../';
             $remaining = max(0, $capacity - $enrolledCount);
             $startDateText = !empty($course['start_date']) ? formatEthiopianDate($course['start_date']) : '';
             $longDescription = !empty($course['long_description']) ? $course['long_description'] : $course['description'];
-
-            $nextLessonDate = '';
-            foreach ($lessons as $lesson) {
-                if (empty($lesson['is_done']) && !empty($lesson['lesson_date'])) {
-                    $nextLessonDate = formatEthiopianDate($lesson['lesson_date']);
-                    break;
-                }
-            }
 
             $infoItems = [
                 ['icon' => 'clock', 'label' => 'የቆይታ ጊዜ', 'value' => $course['duration']],
@@ -160,80 +149,29 @@ $basePath = '../';
                         </div>
                     </section>
 
-                    <!-- Enrolled Tabs OR Locked Notice -->
+                    <!-- Course Announcements -->
                     <?php if ($isEnrolled): ?>
-                        <section class="course-tabs-card" data-tabs>
-                            <div class="course-tabs-nav">
-                                <button type="button" class="course-tab-btn is-active" data-tab-target="syllabus">
-                                    <?= getIcon("calendar") ?>
-                                    <span>የትምህርት መርሐ ግብር</span>
-                                </button>
-                                <button type="button" class="course-tab-btn" data-tab-target="files">
-                                    <?= getIcon("file-text") ?>
-                                    <span>ቁሳቁሶች/ፋይሎች</span>
-                                </button>
-                                <button type="button" class="course-tab-btn" data-tab-target="news">
-                                    <?= getIcon("bell") ?>
-                                    <span>ማስታወቂያዎች</span>
-                                    <span class="course-tab-btn__badge"><?= count($announcements) ?></span>
-                                </button>
+                        <section class="course-announcements-card">
+                            <div class="course-announcements-heading">
+                                <h2>ማስታወቂያዎች</h2>
+                                <span><?= count($announcements) ?></span>
                             </div>
-
-                            <div class="course-tabs-panels">
-                                <div class="course-tab-panel is-active" data-tab-panel="syllabus">
-                                    <?php if (empty($lessons)): ?>
-                                        <p class="course-empty-tab">ለዚህ ኮርስ የትምህርት መርሐ ግብር ገና አልተጨመረም።</p>
-                                    <?php else: ?>
-                                        <ol class="lesson-list">
-                                            <?php
-                                            $foundCurrent = false;
-                                            $totalLessons = count($lessons);
-                                            foreach ($lessons as $lessonIndex => $lesson):
-                                                $isDone = !empty($lesson['is_done']);
-                                                $isCurrent = false;
-                                                if (!$isDone && !$foundCurrent) {
-                                                    $isCurrent = true;
-                                                    $foundCurrent = true;
-                                                }
-                                                $isLast = ($lessonIndex === $totalLessons - 1);
-                                                include __DIR__ . '/../components/course-lesson-item.php';
-                                            endforeach;
-                                            ?>
-                                        </ol>
-                                    <?php endif; ?>
-                                </div>
-
-                                <div class="course-tab-panel" data-tab-panel="files" hidden>
-                                    <?php if (empty($materials)): ?>
-                                        <p class="course-empty-tab">ለዚህ ኮርስ ፋይሎች ገና አልተጫኑም።</p>
-                                    <?php else: ?>
-                                        <ul class="material-list">
-                                            <?php foreach ($materials as $material):
-                                                include __DIR__ . '/../components/course-material-item.php';
-                                            endforeach; ?>
-                                        </ul>
-                                    <?php endif; ?>
-                                </div>
-
-                                <div class="course-tab-panel" data-tab-panel="news" hidden>
-                                    <?php if (empty($announcements)): ?>
-                                        <p class="course-empty-tab">ለዚህ ኮርስ ማስታወቂያ የለም።</p>
-                                    <?php else: ?>
-                                        <ul class="announcement-list">
-                                            <?php foreach ($announcements as $announcement):
-                                                include __DIR__ . '/../components/course-announcement-item.php';
-                                            endforeach; ?>
-                                        </ul>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
+                            <?php if (empty($announcements)): ?>
+                                <p class="course-empty-tab">ለዚህ ኮርስ ማስታወቂያ የለም።</p>
+                            <?php else: ?>
+                                <ul class="announcement-list">
+                                    <?php foreach ($announcements as $announcement):
+                                        include __DIR__ . '/../components/course-announcement-item.php';
+                                    endforeach; ?>
+                                </ul>
+                            <?php endif; ?>
                         </section>
                     <?php else: ?>
                         <div class="course-locked-notice">
                             <span class="course-locked-notice__icon"><?= getIcon("lock") ?></span>
                             <div>
-                                <div class="course-locked-notice__title">የትምህርት መርሐ ግብር፣ ፋይሎችና ማስታወቂያዎች</div>
-                                <p class="course-locked-notice__desc">እነዚህ ይዘቶች ለተመዘገቡ ተማሪዎች ብቻ ይታያሉ።</p>
+                                <div class="course-locked-notice__title">የኮርስ ማስታወቂያዎች</div>
+                                <p class="course-locked-notice__desc">ማስታወቂያዎች ለተመዘገቡ ተማሪዎች ብቻ ይታያሉ።</p>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -286,8 +224,6 @@ $basePath = '../';
 
                             <?php if (!$userId && !$isClosed): ?>
                                 <p class="enroll-card__note">ለመመዝገብ መለያ ያስፈልግዎታል</p>
-                            <?php elseif ($isEnrolled && $nextLessonDate !== ''): ?>
-                                <p class="enroll-card__note">ቀጣዩ ትምህርት፦ <?= htmlspecialchars($nextLessonDate) ?></p>
                             <?php endif; ?>
                         </div>
                     </div>

@@ -31,30 +31,6 @@ function getOtherCourses($conn, $excludeCourseId, $limit = 3)
     return $courses;
 }
 
-function getCourseLessons($conn, $courseId)
-{
-    $statement = mysqli_prepare($conn, 'SELECT * FROM course_lessons WHERE course_id = ? ORDER BY sort_order, id');
-    mysqli_stmt_bind_param($statement, 'i', $courseId);
-    mysqli_stmt_execute($statement);
-    $result = mysqli_stmt_get_result($statement);
-    $lessons = mysqli_fetch_all($result, MYSQLI_ASSOC);
-    mysqli_stmt_close($statement);
-
-    return $lessons;
-}
-
-function getCourseMaterials($conn, $courseId)
-{
-    $statement = mysqli_prepare($conn, 'SELECT * FROM course_materials WHERE course_id = ? ORDER BY sort_order, id');
-    mysqli_stmt_bind_param($statement, 'i', $courseId);
-    mysqli_stmt_execute($statement);
-    $result = mysqli_stmt_get_result($statement);
-    $materials = mysqli_fetch_all($result, MYSQLI_ASSOC);
-    mysqli_stmt_close($statement);
-
-    return $materials;
-}
-
 function getCourseAnnouncements($conn, $courseId)
 {
     $statement = mysqli_prepare($conn, 'SELECT * FROM course_announcements WHERE course_id IS NULL OR course_id = ? ORDER BY published_date DESC, id DESC');

@@ -33,16 +33,6 @@ export const IMG = {
   person: u("photo-1768590284178-9a6a32f3a1b5", 400),
 };
 
-export interface Lesson {
-  title: string;
-  date: string;
-  done?: boolean;
-}
-export interface Material {
-  name: string;
-  size: string;
-  kind: "pdf" | "doc" | "audio";
-}
 export interface Course {
   id: string;
   title: string;
@@ -56,26 +46,7 @@ export interface Course {
   enrolled: number;
   capacity: number;
   startDate: string;
-  lessons: Lesson[];
-  materials: Material[];
 }
-
-const defaultLessons = (topic: string): Lesson[] => [
-  { title: `መግቢያ፦ የ${topic} አጠቃላይ እይታ`, date: "መስከረም 18, 2017", done: true },
-  { title: "ታሪካዊ ዳራና መሠረታዊ ጽንሰ ሐሳቦች", date: "መስከረም 25, 2017", done: true },
-  { title: "የአበው ትውፊትና ትርጓሜ", date: "ጥቅምት 2, 2017", done: true },
-  { title: "በተግባር የተደገፈ ጥናት — ክፍል አንድ", date: "ጥቅምት 9, 2017" },
-  { title: "በተግባር የተደገፈ ጥናት — ክፍል ሁለት", date: "ጥቅምት 16, 2017" },
-  { title: "የቡድን ውይይትና ጥያቄና መልስ", date: "ጥቅምት 23, 2017" },
-  { title: "ማጠቃለያና የምዘና ፈተና", date: "ኅዳር 1, 2017" },
-];
-
-const defaultMaterials: Material[] = [
-  { name: "የትምህርቱ መመሪያ መጽሐፍ", size: "2.4 ሜ.ባ", kind: "pdf" },
-  { name: "የሳምንቱ ማስታወሻ — ክፍል 1", size: "860 ኪ.ባ", kind: "pdf" },
-  { name: "የንባብ ዝርዝርና ማጣቀሻዎች", size: "310 ኪ.ባ", kind: "doc" },
-  { name: "የክፍል ቅጂ ድምጽ", size: "18 ሜ.ባ", kind: "audio" },
-];
 
 export const COURSES: Course[] = [
   {
@@ -92,8 +63,6 @@ export const COURSES: Course[] = [
     enrolled: 45,
     capacity: 60,
     startDate: "ጥቅምት 10, 2017",
-    lessons: defaultLessons("መጽሐፍ ቅዱስ"),
-    materials: defaultMaterials,
   },
   {
     id: "mezmur",
@@ -109,8 +78,6 @@ export const COURSES: Course[] = [
     enrolled: 52,
     capacity: 55,
     startDate: "መስከረም 18, 2017",
-    lessons: defaultLessons("መዝሙር"),
-    materials: defaultMaterials,
   },
   {
     id: "geez",
@@ -126,8 +93,6 @@ export const COURSES: Course[] = [
     enrolled: 18,
     capacity: 40,
     startDate: "ኅዳር 2, 2017",
-    lessons: defaultLessons("ግዕዝ"),
-    materials: defaultMaterials,
   },
   {
     id: "timket",
@@ -143,8 +108,6 @@ export const COURSES: Course[] = [
     enrolled: 31,
     capacity: 80,
     startDate: "ታኅሣሥ 5, 2017",
-    lessons: defaultLessons("ጥምቀት"),
-    materials: defaultMaterials,
   },
   {
     id: "begena",
@@ -160,8 +123,6 @@ export const COURSES: Course[] = [
     enrolled: 25,
     capacity: 25,
     startDate: "መስከረም 10, 2017",
-    lessons: defaultLessons("በገና"),
-    materials: defaultMaterials,
   },
   {
     id: "kidase",
@@ -177,8 +138,6 @@ export const COURSES: Course[] = [
     enrolled: 38,
     capacity: 50,
     startDate: "መስከረም 25, 2017",
-    lessons: defaultLessons("ቅዳሴ"),
-    materials: defaultMaterials,
   },
   {
     id: "dogma",
@@ -194,8 +153,6 @@ export const COURSES: Course[] = [
     enrolled: 12,
     capacity: 60,
     startDate: "ኅዳር 15, 2017",
-    lessons: defaultLessons("ዶግማ"),
-    materials: defaultMaterials,
   },
   {
     id: "history",
@@ -211,8 +168,6 @@ export const COURSES: Course[] = [
     enrolled: 70,
     capacity: 70,
     startDate: "መስከረም 5, 2017",
-    lessons: defaultLessons("ታሪክ"),
-    materials: defaultMaterials,
   },
   {
     id: "sibket",
@@ -228,8 +183,6 @@ export const COURSES: Course[] = [
     enrolled: 22,
     capacity: 35,
     startDate: "ጥቅምት 20, 2017",
-    lessons: defaultLessons("ስብከት"),
-    materials: defaultMaterials,
   },
 ];
 

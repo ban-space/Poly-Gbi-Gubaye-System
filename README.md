@@ -83,7 +83,7 @@ PolyCampus-Gibi-Gubaye/
 ├── README.md                          Project guide for the team
 ├── pages/                             Public website pages
 │   ├── courses.php                   Course catalog
-│   ├── course-detail.php             One course with lessons, materials, and announcements
+│   ├── course-detail.php             One course with announcements
 │   ├── news.php                      News and article listing
 │   ├── news-detail.php               Full news article
 │   ├── family.php                    Fellowship family tree / ancestor listing
@@ -106,7 +106,8 @@ PolyCampus-Gibi-Gubaye/
 │   └── migrations/                    One-time updates for existing local databases
 │       ├── 001-local-image-paths.sql
 │       ├── 002-move-seeded-images-to-uploads.sql
-│       └── 003-family-leaders-as-users.sql
+│       ├── 003-family-leaders-as-users.sql
+│       └── 004-remove-course-lessons-and-materials.sql
 ├── admin/                             Admin interface screens
 │   ├── guard.php                     Admin-only page check
 │   ├── index.php                     Dashboard overview
@@ -150,8 +151,6 @@ PolyCampus-Gibi-Gubaye/
 │   ├── filter-button.php              Course filters and ancestor tabs
 │   ├── breadcrumb.php                 Course detail breadcrumb
 │   ├── course-info-item.php           Course summary item
-│   ├── course-lesson-item.php         Lesson row
-│   ├── course-material-item.php       Material row
 │   ├── course-announcement-item.php   Announcement row
 │   ├── progress-bar.php               Course enrollment progress
 │   ├── status-badge.php               Course status label
@@ -194,7 +193,6 @@ PolyCampus-Gibi-Gubaye/
     │   ├── filter.js                  Course search and status filtering
     │   ├── family-members.js          Family member search
     │   ├── signup.js                  Registration year selection
-    │   ├── tabs.js                    Course detail tabs
     │   ├── modal.js                   Dialog and modal behavior
     │   ├── admin.js                   Shared admin shell behavior
     │   ├── admin-courses.js           Course list search
@@ -205,7 +203,7 @@ PolyCampus-Gibi-Gubaye/
 
 The public homepage, family page, ancestor page, and family detail page read ancestors and families from MySQL through `database/family-data.php`. Family father and mother details come from the leader accounts referenced by `families.father_user_id` and `families.mother_user_id`. Student accounts use `users.family_id` for family membership. The family detail page also reads registered students from the `users` table. The leader page finds the signed-in leader through the family’s father or mother reference and lists students assigned to that family. Course pages use `database/course-data.php`, and news pages use `database/news-data.php`; the homepage includes both. Family and member counts come from the database. The PHP data files remain the initial seed source.
 
-Course detail loads its course, lessons, materials, and announcements through `database/course-data.php`. Enrollment uses the `enrollments` table and requires a signed-in user session. Sign-up and sign-in use the `users` table through `database/user-data.php`; new users have the student role and no family assignment. Profile photos are optional and saved under `uploads/users/`.
+Course detail loads course announcements through `database/course-data.php`. Enrollment uses the `enrollments` table and requires a signed-in user session. Sign-up and sign-in use the `users` table through `database/user-data.php`; new users have the student role and no family assignment. Profile photos are optional and saved under `uploads/users/`.
 
 The course filters and ancestor tabs use `components/filter-button.php`. Course buttons filter cards with JavaScript. Ancestor tabs and banners use the same images as the ancestor cards.
 
@@ -215,7 +213,7 @@ The course filters and ancestor tabs use `components/filter-button.php`. Course 
 
 - **Landing:** fellowship introduction, featured courses, family overview, and recent news.
 - **Courses:** course cards, status labels, search, and filtering.
-- **Course detail:** course description and lessons, materials, and announcements sections.
+- **Course detail:** course description and an announcements section for enrolled students.
 - **News:** article cards that lead to individual stories.
 - **Family:** ancestors, families under each ancestor, and family member details.
 - **Student and leader pages:** personal family information and leader tools as represented in the design.

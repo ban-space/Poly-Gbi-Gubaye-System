@@ -1,24 +1,5 @@
 <?php
 
-$buildLessons = function ($topic) {
-    return [
-        ['title' => "መግቢያ፦ የ{$topic} አጠቃላይ እይታ", 'lesson_date' => '2024-09-28', 'location' => 'አዳራሽ 3', 'is_done' => 1],
-        ['title' => 'ታሪካዊ ዳራና መሠረታዊ ጽንሰ ሐሳቦች', 'lesson_date' => '2024-10-05', 'location' => 'አዳራሽ 3', 'is_done' => 1],
-        ['title' => 'የአበው ትውፊትና ትርጓሜ', 'lesson_date' => '2024-10-12', 'location' => 'አዳራሽ 3', 'is_done' => 1],
-        ['title' => 'በተግባር የተደገፈ ጥናት — ክፍል አንድ', 'lesson_date' => '2024-10-19', 'location' => 'አዳራሽ 3', 'is_done' => 0],
-        ['title' => 'በተግባር የተደገፈ ጥናት — ክፍል ሁለት', 'lesson_date' => '2024-10-26', 'location' => 'አዳራሽ 3', 'is_done' => 0],
-        ['title' => 'የቡድን ውይይትና ጥያቄና መልስ', 'lesson_date' => '2024-11-02', 'location' => 'አዳራሽ 3', 'is_done' => 0],
-        ['title' => 'ማጠቃለያና የምዘና ፈተና', 'lesson_date' => '2024-11-10', 'location' => 'አዳራሽ 3', 'is_done' => 0],
-    ];
-};
-
-$defaultMaterials = [
-    ['title' => 'የትምህርቱ መመሪያ መጽሐፍ', 'file_size' => '2.4 ሜ.ባ', 'file_kind' => 'pdf', 'file_url' => '#'],
-    ['title' => 'የሳምንቱ ማስታወሻ — ክፍል 1', 'file_size' => '860 ኪ.ባ', 'file_kind' => 'pdf', 'file_url' => '#'],
-    ['title' => 'የንባብ ዝርዝርና ማጣቀሻዎች', 'file_size' => '310 ኪ.ባ', 'file_kind' => 'doc', 'file_url' => '#'],
-    ['title' => 'የክፍል ቅጂ ድምጽ', 'file_size' => '18 ሜ.ባ', 'file_kind' => 'audio', 'file_url' => '#'],
-];
-
 return [
     [
         'title' => 'ሃይማኖተ አበው መግቢያ',
@@ -35,8 +16,6 @@ return [
         'image' => 'uploads/defaults/books.webp',
         'link' => 'pages/course-detail.php?id=1',
         'nearlyFull' => false,
-        'lessons' => $buildLessons('ሃይማኖተ አበው'),
-        'materials' => $defaultMaterials,
     ],
     [
         'title' => 'ቅዱሳት መጻሕፍት ጥናት፦ የማቴዎስ ወንጌል',
@@ -53,8 +32,6 @@ return [
         'image' => 'uploads/defaults/books.webp',
         'link' => 'pages/course-detail.php?id=2',
         'nearlyFull' => false,
-        'lessons' => $buildLessons('ማቴዎስ ወንጌል'),
-        'materials' => $defaultMaterials,
     ],
     [
         'title' => 'የቤተ ክርስቲያን ታሪክ',
@@ -71,8 +48,6 @@ return [
         'image' => 'uploads/defaults/lalibela.jpg',
         'link' => 'pages/course-detail.php?id=3',
         'nearlyFull' => false,
-        'lessons' => $buildLessons('ቤተ ክርስቲያን ታሪክ'),
-        'materials' => $defaultMaterials,
     ],
     [
         'title' => 'የግዕዝ ቋንቋ መሠረታዊ ትምህርት',
@@ -89,8 +64,6 @@ return [
         'image' => 'uploads/defaults/books.webp',
         'link' => 'pages/course-detail.php?id=4',
         'nearlyFull' => false,
-        'lessons' => $buildLessons('ግዕዝ ቋንቋ'),
-        'materials' => $defaultMaterials,
     ],
     [
         'title' => 'ሥነ ምግባርና ክርስቲያናዊ ሕይወት',
@@ -107,8 +80,6 @@ return [
         'image' => 'uploads/defaults/beteseb.webp',
         'link' => 'pages/course-detail.php?id=5',
         'nearlyFull' => false,
-        'lessons' => $buildLessons('ክርስቲያናዊ ሥነ ምግባር'),
-        'materials' => $defaultMaterials,
     ],
     [
         'title' => 'ዘወትር ጸሎትና ሥርዓተ ኪዳን',
@@ -125,8 +96,6 @@ return [
         'image' => 'uploads/defaults/prayer.webp',
         'link' => 'pages/course-detail.php?id=6',
         'nearlyFull' => true,
-        'lessons' => $buildLessons('ዘወትር ጸሎት'),
-        'materials' => $defaultMaterials,
     ],
     [
         'title' => 'የአብነት ትምህርት መግቢያ',
@@ -143,8 +112,6 @@ return [
         'image' => '',
         'link' => 'pages/course-detail.php?id=7',
         'nearlyFull' => false,
-        'lessons' => $buildLessons('አብነት ትምህርት'),
-        'materials' => $defaultMaterials,
     ],
     [
         'title' => 'የአገልግሎት አመራር ሥልጠና',
@@ -161,8 +128,6 @@ return [
         'image' => '',
         'link' => 'pages/course-detail.php?id=8',
         'nearlyFull' => false,
-        'lessons' => $buildLessons('አገልግሎት አመራር'),
-        'materials' => $defaultMaterials,
     ],
     [
         'title' => 'የመዝሙርና ዜማ ሥልጠና',
@@ -179,7 +144,5 @@ return [
         'image' => '',
         'link' => 'pages/course-detail.php?id=9',
         'nearlyFull' => false,
-        'lessons' => $buildLessons('መዝሙርና ዜማ'),
-        'materials' => $defaultMaterials,
     ],
 ];

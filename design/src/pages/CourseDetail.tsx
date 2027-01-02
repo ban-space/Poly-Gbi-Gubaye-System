@@ -1,15 +1,10 @@
 import { useState } from "react";
 import {
-  Bell,
   CalendarDays,
   Check,
   CheckCircle2,
   Clock,
-  Download,
-  FileAudio,
-  FileText,
   Lock,
-  MapPin,
   Share2,
   User,
   Users,
@@ -27,13 +22,10 @@ import {
   cx,
 } from "../components/ui";
 
-type Tab = "syllabus" | "files" | "news";
-
 export default function CourseDetail({ id }: { id: string }) {
   const { courses, enrolled, enroll, role, announcements, notify } = useStore();
   const c = courses.find((x) => x.id === id);
   const loading = useFakeLoading("course-" + id, 550);
-  const [tab, setTab] = useState<Tab>("syllabus");
   const [confirm, setConfirm] = useState(false);
 
   if (!c)
@@ -143,147 +135,20 @@ export default function CourseDetail({ id }: { id: string }) {
           </div>
 
           {isEnrolled ? (
-            <div className="overflow-hidden rounded-2xl bg-white shadow-soft">
-              <div className="scrollbar-none flex overflow-x-auto border-b border-neutral-100 px-2">
-                {(
-                  [
-                    ["syllabus", "የትምህርት መርሐ ግብር", CalendarDays],
-                    ["files", "ቁሳቁሶች/ፋይሎች", FileText],
-                    ["news", "ማስታወቂያዎች", Bell],
-                  ] as const
-                ).map(([k, l, I]) => (
-                  <button
-                    key={k}
-                    onClick={() => setTab(k)}
-                    className={cx(
-                      "relative flex shrink-0 items-center gap-2 px-4 py-4 text-sm font-semibold transition md:px-6",
-                      tab === k ? "text-royal-800" : "text-neutral-500 hover:text-ink",
-                    )}
-                  >
-                    <I className="size-4" /> {l}
-                    {k === "news" && (
-                      <span className="rounded-full bg-st-closed px-1.5 text-[10px] text-white">
-                        {courseNews.length}
-                      </span>
-                    )}
-                    {tab === k && (
-                      <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-gold-500" />
-                    )}
-                  </button>
-                ))}
+            <section className="overflow-hidden rounded-2xl bg-white shadow-soft">
+              <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
+                <h2 className="font-serif text-lg font-bold text-royal-800">ማስታወቂያዎች</h2>
+                <span className="rounded-full bg-royal-50 px-2 py-0.5 text-xs font-semibold text-royal-800">
+                  {courseNews.length}
+                </span>
               </div>
               <div className="p-5 md:p-7">
-                {tab === "syllabus" && (
-                  <ol className="relative space-y-1">
-                    {c.lessons.map((l, i) => {
-                      const current = !l.done && (i === 0 || c.lessons[i - 1].done);
-                      return (
-                        <li
-                          key={i}
-                          className={cx(
-                            "relative flex gap-4 rounded-xl p-3",
-                            current && "bg-gold-100/60",
-                          )}
-                        >
-                          {i < c.lessons.length - 1 && (
-                            <span
-                              className={cx(
-                                "absolute top-12 bottom-[-8px] left-[29px] w-px",
-                                l.done ? "bg-st-open/40" : "bg-neutral-200",
-                              )}
-                            />
-                          )}
-                          <span
-                            className={cx(
-                              "relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-bold",
-                              l.done
-                                ? "bg-st-open text-white"
-                                : current
-                                  ? "bg-gold-500 text-royal-950"
-                                  : "bg-neutral-100 text-neutral-500",
-                            )}
-                          >
-                            {l.done ? <Check className="size-4" /> : i + 1}
-                          </span>
-                          <div className="flex-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span
-                                className={cx(
-                                  "font-semibold",
-                                  l.done ? "text-neutral-500" : "text-ink",
-                                )}
-                              >
-                                {l.title}
-                              </span>
-                              {current && (
-                                <span className="rounded-full bg-gold-500 px-2 py-0.5 text-[10px] font-bold text-royal-950">
-                                  ቀጣይ ትምህርት
-                                </span>
-                              )}
-                            </div>
-                            <div className="mt-0.5 flex items-center gap-3 text-xs text-neutral-500">
-                              <span className="flex items-center gap-1">
-                                <CalendarDays className="size-3.5" /> {l.date}
-                              </span>
-                              <span className="flex items-center gap-1">
-                                <MapPin className="size-3.5" /> አዳራሽ 3
-                              </span>
-                            </div>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                )}
-                {tab === "files" && (
-                  <ul className="space-y-3">
-                    {c.materials.map((m) => (
-                      <li
-                        key={m.name}
-                        className="flex items-center gap-4 rounded-xl p-3 ring-1 ring-neutral-100 transition hover:bg-royal-50/50"
-                      >
-                        <span
-                          className={cx(
-                            "flex size-11 shrink-0 items-center justify-center rounded-lg",
-                            m.kind === "pdf"
-                              ? "bg-red-50 text-st-closed"
-                              : m.kind === "audio"
-                                ? "bg-gold-100 text-gold-700"
-                                : "bg-royal-100 text-royal-800",
-                          )}
-                        >
-                          {m.kind === "audio" ? (
-                            <FileAudio className="size-5" />
-                          ) : (
-                            <FileText className="size-5" />
-                          )}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="truncate font-semibold text-ink">{m.name}</div>
-                          <div className="text-xs text-neutral-500">
-                            {m.kind === "pdf" ? "ፒዲኤፍ" : m.kind === "audio" ? "ድምጽ" : "ሰነድ"} ·{" "}
-                            {m.size}
-                          </div>
-                        </div>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => notify(`“${m.name}” በመውረድ ላይ...`)}
-                        >
-                          <Download className="size-4" />{" "}
-                          <span className="hidden sm:inline">አውርድ</span>
-                        </Button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {tab === "news" && (
+                {courseNews.length === 0 ? (
+                  <EmptyState title="ለዚህ ኮርስ ማስታወቂያ የለም" />
+                ) : (
                   <ul className="space-y-4">
                     {courseNews.map((a) => (
-                      <li
-                        key={a.id}
-                        className="rounded-xl border-l-4 border-gold-500 bg-cream/60 p-4"
-                      >
+                      <li key={a.id} className="rounded-xl border-l-4 border-gold-500 bg-cream/60 p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <h4 className="font-semibold text-royal-800">{a.title}</h4>
                           <span className="text-xs text-neutral-500">{a.date}</span>
@@ -294,15 +159,15 @@ export default function CourseDetail({ id }: { id: string }) {
                   </ul>
                 )}
               </div>
-            </div>
+            </section>
           ) : (
             <div className="flex items-center gap-4 rounded-2xl border border-dashed border-royal-800/20 bg-white/60 p-6">
               <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-royal-100 text-royal-800">
                 <Lock className="size-5" />
               </span>
               <div>
-                <div className="font-semibold text-ink">የትምህርት መርሐ ግብር፣ ፋይሎችና ማስታወቂያዎች</div>
-                <p className="text-sm text-neutral-500">እነዚህ ይዘቶች ለተመዘገቡ ተማሪዎች ብቻ ይታያሉ።</p>
+                <div className="font-semibold text-ink">የኮርስ ማስታወቂያዎች</div>
+                <p className="text-sm text-neutral-500">ማስታወቂያዎች ለተመዘገቡ ተማሪዎች ብቻ ይታያሉ።</p>
               </div>
             </div>
           )}
@@ -342,11 +207,6 @@ export default function CourseDetail({ id }: { id: string }) {
               </Button>
               {!role && !closed && (
                 <p className="pt-1 text-center text-xs text-neutral-500">ለመመዝገብ መለያ ያስፈልግዎታል</p>
-              )}
-              {isEnrolled && (
-                <p className="pt-1 text-center text-xs text-neutral-500">
-                  ቀጣዩ ትምህርት፦ {c.lessons.find((l) => !l.done)?.date}
-                </p>
               )}
             </div>
           </div>

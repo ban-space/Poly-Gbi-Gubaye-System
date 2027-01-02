@@ -132,7 +132,8 @@ PolyCampus-Gibi-Gubaye/
 │   ├── course-announcements.php       Initial course announcements
 │   ├── news.php                       Initial news data
 │   ├── ancestors.php                  Initial ancestor data
-│   └── families.php                   Initial family data
+│   ├── families.php                   Initial family data
+│   └── users.php                      Initial admin, leader, and student accounts
 ├── handlers/                          Sign-up, sign-in, and sign-out handlers
 │   ├── signup.php
 │   ├── login.php
@@ -163,7 +164,7 @@ PolyCampus-Gibi-Gubaye/
 ├── design/                            Figma design reference
 ├── uploads/                           Images used by the site
 │   ├── defaults/                      Tracked seed images
-│   └── users/                         Uploaded profile photos (ignored by Git)
+│   └── users/                         Seeded leader portraits and local profile photos
 └── assets/
     ├── css/
     │   ├── style.css                  Shared styles and design tokens

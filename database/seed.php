@@ -6,6 +6,7 @@ $families = require __DIR__ . "/../data/families.php";
 $courses = require __DIR__ . "/../data/courses.php";
 $courseAnnouncements = require __DIR__ . "/../data/course-announcements.php";
 $news = require __DIR__ . "/../data/news.php";
+$users = require __DIR__ . "/../data/users.php";
 
 function findId($conn, $sql, $value)
 {
@@ -57,12 +58,52 @@ try {
         mysqli_stmt_close($statement);
     }
 
+    foreach ($users as $user) {
+        $userId = findId($conn, "SELECT id FROM users WHERE phone = ? LIMIT 1", $user["phone"]);
+        if ($userId === null) {
+            $familyId = null;
+            if (!empty($user["family"])) {
+                $familyId = findId($conn, "SELECT id FROM families WHERE slug = ? LIMIT 1", $user["family"]);
+                if ($familyId === null) {
+                    throw new RuntimeException("Family missing for user " . $user["full_name"]);
+                }
+            }
+            $email = $user["email"] ?? null;
+            $department = $user["department"] ?? null;
+            $academicYear = $user["academic_year"] ?? null;
+            $passwordHash = password_hash($user["password"], PASSWORD_DEFAULT);
+            $photo = $user["photo"] ?? null;
+            $fullName = $user["full_name"];
+            $phone = $user["phone"];
+            $gender = $user["gender"];
+            $role = $user["role"];
+            $statement = mysqli_prepare($conn,
+                "INSERT INTO users (full_name, phone, email, gender, department, academic_year, password_hash, role, family_id, photo)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+            );
+            mysqli_stmt_bind_param($statement, "ssssssssis",
+                $fullName, $phone, $email, $gender, $department,
+                $academicYear, $passwordHash, $role, $familyId, $photo
+            );
+            mysqli_stmt_execute($statement);
+            $userId = mysqli_insert_id($conn);
+            mysqli_stmt_close($statement);
+        }
+
+        if (($user["role"] ?? "") === "leader" && !empty($user["family_role"])) {
+            $familyColumn = $user["family_role"] === "father" ? "father_user_id" : "mother_user_id";
+            $statement = mysqli_prepare($conn, "UPDATE families SET $familyColumn = ? WHERE slug = ?");
+            mysqli_stmt_bind_param($statement, "is", $userId, $user["family"]);
+            mysqli_stmt_execute($statement);
+            mysqli_stmt_close($statement);
+        }
+    }
+
     foreach ($courses as $course) {
         $courseId = findId($conn, "SELECT id FROM courses WHERE title = ? LIMIT 1", $course["title"]);
         if ($courseId === null) {
-            $students = explode("/", $course["students"]);
-            $enrolled = (int) $students[0];
-            $capacity = (int) ($students[1] ?? 0);
+            $enrolled = 0;
+            $capacity = (int) $course["capacity"];
             $longDesc = $course["long_description"] ?? null;
             $startDate = $course["start_date"] ?? null;
             $statement = mysqli_prepare($conn,

@@ -7,6 +7,7 @@
 !/uploads/users/
 /uploads/users/*
 !/uploads/users/.gitkeep
+!/uploads/users/seed-*.jpg
 .DS_Store
 Thumbs.db
 /design/node_modules/

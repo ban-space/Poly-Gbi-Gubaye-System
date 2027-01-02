@@ -140,6 +140,7 @@ PolyCampus-Gibi-Gubaye/
 ├── components/                        Shared header, footer, and cards
 │   ├── header.php
 │   ├── footer.php
+│   ├── page-banner.php                Shared public page title and breadcrumb banner
 │   ├── course-card.php                Reusable course card
 │   ├── news-card.php                  Reusable news card
 │   ├── ancestor-card.php              Reusable ancestor card

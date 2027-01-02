@@ -14,6 +14,7 @@ $courseData = getCourses($conn);
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/header.css">
     <link rel="stylesheet" href="../assets/css/courses.css">
+    <link rel="stylesheet" href="../assets/css/page-banner.css">
     <link rel="stylesheet" href="../assets/css/footer.css">
     <script src="../assets/js/header.js" defer></script>
 </head>
@@ -23,19 +24,15 @@ $courseData = getCourses($conn);
     <?php $activePage = "courses.php"; $basePath = "../"; include __DIR__ . "/../components/header.php"; ?>
 
     <main>
-        <!-- ===== PAGE BANNER ===== -->
-        <section class="page-hero">
-            <div class="page-hero__inner">
-                <nav class="breadcrumb">
-                    <ol>
-                        <li><a href="../index.php">መነሻ</a></li>
-                        <li>ኮርሶች</li>
-                    </ol>
-                </nav>
-                <h1>ሁሉም ኮርሶች</h1>
-                <p>ለመንፈሳዊ ዕድገትዎ የተዘጋጁ ትምህርቶችንና ስልጠናዎችን ያስሱ፣ ያጣሩና ይመዝገቡ።</p>
-            </div>
-        </section>
+        <?php
+        $pageBannerTitle = 'ሁሉም ኮርሶች';
+        $pageBannerDescription = 'ለመንፈሳዊ ዕድገትዎ የተዘጋጁ ትምህርቶችንና ስልጠናዎችን ያስሱ፣ ያጣሩና ይመዝገቡ።';
+        $pageBannerBreadcrumbs = [
+            ['label' => 'መነሻ', 'href' => '../index.php'],
+            ['label' => 'ኮርሶች'],
+        ];
+        include __DIR__ . '/../components/page-banner.php';
+        ?>
 
         <!-- ===== FILTER BAR ===== -->
         <div class="filter-bar">

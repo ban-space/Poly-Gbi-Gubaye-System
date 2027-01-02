@@ -3,7 +3,6 @@ require_once __DIR__ . '/../utils/auth.php';
 require_once __DIR__ . '/../database/news-data.php';
 $newsData = getNews($conn);
 ?>
-<?php require_once __DIR__ . "/../utils/icons.php"; ?>
 <!-- Build the news listing page with article cards and links to full stories. -->
 <!doctype html>
 <html lang="en">
@@ -18,21 +17,21 @@ $newsData = getNews($conn);
     <link rel="stylesheet" href="../assets/css/news-card.css" />
     <link rel="stylesheet" href="../assets/css/footer.css" />
     <link rel="stylesheet" href="../assets/css/news.css" />
+    <link rel="stylesheet" href="../assets/css/page-banner.css" />
     <script src="../assets/js/carousel.js" defer></script>
       <script src="../assets/js/header.js" defer></script>
 </head>
   <body>
     <?php $activePage = "news.php"; $basePath = "../"; include __DIR__ . "/../components/header.php"; ?>
-    <section class="page-banner">
-      <?= getIcon("decorative-cross") ?>
-      <div class="container">
-        <div class="top-nav">
-          <a href="../index.php">መነሻ</a><span>></span><span>ዜና</span>
-        </div>
-        <h1>ዜና</h1>
-        <p>ከግቢ ጉባኤያችን የሚወጡ ወቅታዊ ዜናዎች፣ የበዓላት ዘገባዎችና የአገልግሎት መረጃዎች።</p>
-      </div>
-    </section>
+    <?php
+    $pageBannerTitle = 'ዜና';
+    $pageBannerDescription = 'ከግቢ ጉባኤያችን የሚወጡ ወቅታዊ ዜናዎች፣ የበዓላት ዘገባዎችና የአገልግሎት መረጃዎች።';
+    $pageBannerBreadcrumbs = [
+        ['label' => 'መነሻ', 'href' => '../index.php'],
+        ['label' => 'ዜና'],
+    ];
+    include __DIR__ . '/../components/page-banner.php';
+    ?>
     <main id="news" class="news-area">
       <div class="container">
         <section class="news-grid">

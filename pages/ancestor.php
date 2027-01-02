@@ -33,6 +33,7 @@ $families = getFamilies($conn, $currentId);
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/header.css">
   <link rel="stylesheet" href="../assets/css/family.css">
+  <link rel="stylesheet" href="../assets/css/page-banner.css">
   <link rel="stylesheet" href="../assets/css/footer.css">
     <script src="../assets/js/header.js" defer></script>
 </head>
@@ -42,28 +43,25 @@ $families = getFamilies($conn, $currentId);
   <?php $activePage = "ancestor.php"; $basePath = "../"; include __DIR__ . "/../components/header.php"; ?>
 
   <main id="main-content">
-    <!-- ============ PAGE BANNER ============ -->
-    <section class="page-banner">
-      <div class="container">
-        <nav class="breadcrumb">
-          <ol>
-            <li><a href="../index.php">መነሻ</a></li>
-            <li><a href="family.php">ቤተሰብ</a></li>
-            <li><?= htmlspecialchars($ancestor['name']) ?></li>
-          </ol>
-        </nav>
-
-        <h1 id="page-title"><?= htmlspecialchars($ancestor['name']) ?></h1>
-        <p>ቤተሰብ ይምረጡ፤ አባላቱን ይመልከቱ።</p>
-
-        <div class="banner-meta">
-          <img class="banner-icon" src="<?= htmlspecialchars($basePath . $ancestor['image']) ?>" alt="">
-          <span><?= (int) $ancestor['family_count'] . ' ቤተሰቦች' ?></span>
-          <span class="dot">•</span>
-          <span><?= (int) $ancestor['member_count'] . ' አባላት' ?></span>
-        </div>
-      </div>
-    </section>
+    <?php
+    $pageBannerTitle = $ancestor['name'];
+    $pageBannerDescription = 'ቤተሰብ ይምረጡ፤ አባላቱን ይመልከቱ።';
+    $pageBannerClass = 'page-banner--ancestor';
+    $pageBannerBreadcrumbs = [
+        ['label' => 'መነሻ', 'href' => '../index.php'],
+        ['label' => 'ቤተሰብ', 'href' => 'family.php'],
+        ['label' => $ancestor['name']],
+    ];
+    $pageBannerMeta = [
+        'image' => $basePath . $ancestor['image'],
+        'items' => [
+            (int) $ancestor['family_count'] . ' ቤተሰቦች',
+            (int) $ancestor['member_count'] . ' አባላት',
+        ],
+    ];
+    include __DIR__ . '/../components/page-banner.php';
+    unset($pageBannerClass, $pageBannerMeta);
+    ?>
 
     <!-- ============ ANCESTOR TABS ============ -->
     <nav class="ancestor-tabs">

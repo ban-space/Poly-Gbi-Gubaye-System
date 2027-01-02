@@ -20,6 +20,7 @@ $ancestors = getAncestors($conn);
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/header.css">
   <link rel="stylesheet" href="../assets/css/family.css">
+  <link rel="stylesheet" href="../assets/css/page-banner.css">
   <link rel="stylesheet" href="../assets/css/footer.css">
     <script src="../assets/js/header.js" defer></script>
 </head>
@@ -29,19 +30,15 @@ $ancestors = getAncestors($conn);
   <?php $activePage = "family.php"; $basePath = "../"; include __DIR__ . "/../components/header.php"; ?>
 
   <main id="main-content">
-    <!-- ============ PAGE BANNER ============ -->
-    <section class="page-banner">
-      <div class="container">
-        <nav class="breadcrumb">
-          <ol>
-            <li><a href="../index.php">መነሻ</a></li>
-            <li>ቤተሰብ</li>
-          </ol>
-        </nav>
-        <h1 id="page-title">የቤተሰብ ዛፍ</h1>
-        <p>ግቢ ጉባኤያችን በስምንት አያቶች ሥር በተደራጁ 64 መንፈሳዊ ቤተሰቦች የተዋቀረ ነው። አያት ይምረጡ፤ ቤተሰቦችን ይቃኙ።</p>
-      </div>
-    </section>
+    <?php
+    $pageBannerTitle = 'የቤተሰብ ዛፍ';
+    $pageBannerDescription = 'ግቢ ጉባኤያችን በስምንት አያቶች ሥር በተደራጁ 64 መንፈሳዊ ቤተሰቦች የተዋቀረ ነው። አያት ይምረጡ፤ ቤተሰቦችን ይቃኙ።';
+    $pageBannerBreadcrumbs = [
+        ['label' => 'መነሻ', 'href' => '../index.php'],
+        ['label' => 'ቤተሰብ'],
+    ];
+    include __DIR__ . '/../components/page-banner.php';
+    ?>
 
     <!-- ============ FAMILY TREE ============ -->
     <section class="tree-section">

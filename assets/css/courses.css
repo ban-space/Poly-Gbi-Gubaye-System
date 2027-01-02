@@ -20,38 +20,6 @@
     border: 0;
 }
 
-/* ---------- Header over the banner (same as index.html) ---------- */
-/* ---------- Page banner ---------- */
-.page-hero {
-    padding: 144px 20px 56px;
-    border-bottom: 3px solid var(--gold-500);
-    background:
-        radial-gradient(60rem 20rem at 90% -10%, rgb(201 162 39 / 18%), transparent 60%),
-        linear-gradient(160deg, var(--royal-950), var(--royal-800));
-    color: var(--white);
-}
-
-.page-hero__inner {
-    width: min(100%, 1280px);
-    margin-inline: auto;
-}
-
-.page-hero h1 {
-    margin: 14px 0 10px;
-    font-family: var(--font-heading);
-    font-size: clamp(30px, 4vw, 44px);
-    font-weight: 700;
-    line-height: 1.35;
-}
-
-.page-hero p {
-    max-width: 640px;
-    margin: 0;
-    color: rgb(255 255 255 / 82%);
-    font-size: 16px;
-    line-height: 1.9;
-}
-
 .breadcrumb ol {
     display: flex;
     flex-wrap: wrap;
@@ -531,11 +499,6 @@
 
 /* ---------- Larger screens ---------- */
 @media (min-width: 640px) {
-    .page-hero {
-        padding-right: 32px;
-        padding-left: 32px;
-    }
-
     .filter-bar__inner,
     .courses-section {
         width: min(calc(100% - 64px), 1280px);

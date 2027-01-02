@@ -31,6 +31,37 @@
     color: var(--white);
 }
 
+.family-detail-hero .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: rgb(255 255 255 / 70%);
+    font-size: 14px;
+}
+
+.family-detail-hero .breadcrumb li + li::before {
+    margin-right: 8px;
+    color: var(--gold-400);
+    content: "/";
+}
+
+.family-detail-hero .breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.family-detail-hero .breadcrumb a:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+.family-detail-hero .breadcrumb li:last-child {
+    color: var(--gold-200);
+}
+
 .family-detail-hero h1 {
     margin: 20px 0 4px;
     color: var(--white);

@@ -4,8 +4,20 @@ require_once __DIR__ . '/../database/admin-data.php';
 require_once __DIR__ . '/../utils/icons.php';
 require_once __DIR__ . '/../utils/ethiopian-date.php';
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['assign_student'])) {
+    $studentId = (int) ($_POST['student_id'] ?? 0);
+    $familyId = (int) ($_POST['family_id'] ?? 0);
+    if ($studentId > 0 && $familyId > 0 && assignAdminStudentToFamily($conn, $studentId, $familyId)) {
+        header('Location: index.php?assigned=1');
+    } else {
+        header('Location: index.php?assigned=0');
+    }
+    exit;
+}
+
 $activeAdminPage = 'dashboard';
 $overview = getAdminOverview($conn);
+$families = getAdminFamilyDirectory($conn);
 $counts = $overview['counts'];
 $quickActions = [
     ['label' => 'ሁሉም ኮርሶች', 'href' => 'courses.php', 'icon' => 'stat-book'],
@@ -66,6 +78,12 @@ $stats = [
                     <?php endforeach; ?>
                 </section>
 
+                <?php if (isset($_GET['assigned'])): ?>
+                    <p class="admin-assignment-message<?= $_GET['assigned'] === '1' ? ' is-success' : ' is-error' ?>">
+                        <?= $_GET['assigned'] === '1' ? 'ተማሪው ወደ ቤተሰቡ ተመድቧል።' : 'ተማሪውን መመደብ አልተቻለም፤ እባክዎ ዳግም ይሞክሩ።' ?>
+                    </p>
+                <?php endif; ?>
+
                 <div class="admin-dashboard-grid">
                     <section class="admin-panel admin-unassigned-panel">
                         <div class="admin-panel__heading">
@@ -73,7 +91,6 @@ $stats = [
                                 <h2>ቤተሰብ ያልተመደቡ ተማሪዎች</h2>
                                 <p>ቤተሰብ የሚጠብቁ ተማሪዎች</p>
                             </div>
-                            <a href="students.php">ሁሉንም ይመልከቱ</a>
                         </div>
 
                         <?php if ($overview['unassigned_students']): ?>

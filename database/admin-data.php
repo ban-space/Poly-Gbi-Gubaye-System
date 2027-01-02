@@ -16,7 +16,6 @@ function getAdminOverview($conn)
         FROM users u
         WHERE role = 'student' AND family_id IS NULL
         ORDER BY u.created_at DESC, u.id DESC
-        LIMIT 6
     ");
 
     $courses = mysqli_query($conn, "
@@ -31,6 +30,29 @@ function getAdminOverview($conn)
         'unassigned_students' => mysqli_fetch_all($unassignedStudents, MYSQLI_ASSOC),
         'courses' => mysqli_fetch_all($courses, MYSQLI_ASSOC),
     ];
+}
+
+function assignAdminStudentToFamily($conn, $studentId, $familyId)
+{
+    $familyCheck = mysqli_prepare($conn, 'SELECT id FROM families WHERE id = ? LIMIT 1');
+    mysqli_stmt_bind_param($familyCheck, 'i', $familyId);
+    mysqli_stmt_execute($familyCheck);
+    $familyExists = mysqli_stmt_get_result($familyCheck)->num_rows === 1;
+    mysqli_stmt_close($familyCheck);
+    if (!$familyExists) {
+        return false;
+    }
+
+    $statement = mysqli_prepare($conn, '
+        UPDATE users
+        SET family_id = ?
+        WHERE id = ? AND role = "student" AND family_id IS NULL
+    ');
+    mysqli_stmt_bind_param($statement, 'ii', $familyId, $studentId);
+    $saved = mysqli_stmt_execute($statement) && mysqli_stmt_affected_rows($statement) === 1;
+    mysqli_stmt_close($statement);
+
+    return $saved;
 }
 
 function saveAdminCourse($conn, $courseId, $course)

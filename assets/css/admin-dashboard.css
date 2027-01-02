@@ -88,6 +88,8 @@
 
 .admin-unassigned-list {
     display: grid;
+    max-height: 560px;
+    overflow-y: auto;
 }
 
 .admin-unassigned-student {
@@ -128,6 +130,49 @@
 .admin-unassigned-student__date {
     flex: 0 0 auto;
     text-align: right;
+}
+
+.admin-unassigned-student__assign {
+    display: flex;
+    flex: 0 1 320px;
+    gap: 8px;
+}
+
+.admin-unassigned-student__assign select {
+    min-width: 0;
+    flex: 1;
+    padding: 9px 10px;
+    border: 1px solid var(--line, #d9dce8);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+}
+
+.admin-unassigned-student__assign button {
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--royal-800);
+    color: var(--white);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-assignment-message {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+}
+
+.admin-assignment-message.is-success {
+    background: #e8f5ec;
+    color: #176333;
+}
+
+.admin-assignment-message.is-error {
+    background: #fcebea;
+    color: #9e2822;
 }
 
 .admin-quick-actions__links {
